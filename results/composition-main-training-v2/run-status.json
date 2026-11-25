@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-11-23T14:23:37.418515+00:00",
+  "stage": "full_training_launched",
+  "container": "quantum-composition-train-main-v1",
+  "container_id": "532a3830626fbd052e81876a887ef564b79f95dde755882ded70df57fc516a68",
+  "output": "runs/composition-ft-v1",
+  "dataset": "results/composition-main-training-v2",
+  "train": 970,
+  "validation": 50,
+  "configured_epochs": 2,
+  "optimizer_steps": 122,
+  "smoke_passed": true,
+  "smoke_val_loss": 0.3173,
+  "smoke_peak_vram_gb": 4.83,
+  "initialization": "fresh original Qwen2.5-Coder-1.5B-Instruct base, not ft-v2 or smoke",
+  "network": "none",
+  "teacher_api_spend_added_usd": 0,
+  "benchmark_inference_performed": false,
+  "completion_verified": false
+}

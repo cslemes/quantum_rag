@@ -1,0 +1,557 @@
+{
+  "test_a_01": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "marked": 0
+  },
+  "test_a_02": {
+    "shift": 1,
+    "mask": 1
+  },
+  "test_a_03": {
+    "angle_numerator": 1,
+    "angle_denominator": 17
+  },
+  "test_a_04": {
+    "inverse": true
+  },
+  "test_a_05": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "marked": 1
+  },
+  "test_a_06": {
+    "shift": 2,
+    "mask": 2
+  },
+  "test_a_07": {
+    "angle_numerator": 3,
+    "angle_denominator": 17
+  },
+  "test_a_08": {
+    "inverse": true
+  },
+  "test_a_09": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "marked": 2
+  },
+  "test_a_10": {
+    "shift": 3,
+    "mask": 3
+  },
+  "test_a_11": {
+    "angle_numerator": 5,
+    "angle_denominator": 17
+  },
+  "test_a_12": {
+    "inverse": true
+  },
+  "test_a_13": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "marked": 3
+  },
+  "test_a_14": {
+    "shift": 4,
+    "mask": 4
+  },
+  "test_a_15": {
+    "angle_numerator": 7,
+    "angle_denominator": 17
+  },
+  "test_a_16": {
+    "inverse": true
+  },
+  "test_a_17": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "marked": 4
+  },
+  "test_a_18": {
+    "shift": 5,
+    "mask": 5
+  },
+  "test_a_19": {
+    "angle_numerator": 9,
+    "angle_denominator": 17
+  },
+  "test_a_20": {
+    "inverse": true
+  },
+  "dev_a_01": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "marked": 5
+  },
+  "dev_a_02": {
+    "shift": 6,
+    "mask": 6
+  },
+  "dev_a_03": {
+    "angle_numerator": 11,
+    "angle_denominator": 17
+  },
+  "dev_a_04": {
+    "inverse": false
+  },
+  "dev_a_05": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "marked": 6
+  },
+  "dev_a_06": {
+    "shift": 7,
+    "mask": 7
+  },
+  "dev_a_07": {
+    "angle_numerator": 13,
+    "angle_denominator": 17
+  },
+  "dev_a_08": {
+    "inverse": false
+  },
+  "dev_a_09": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "marked": 7
+  },
+  "dev_a_10": {
+    "shift": 1,
+    "mask": 8
+  },
+  "test_b_01": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "test_b_02": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "test_b_03": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "test_b_04": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "test_b_05": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "test_b_06": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "test_b_07": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "test_b_08": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "test_b_09": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "test_b_10": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "test_b_11": {
+    "variant": 2,
+    "angle_numerator": 5,
+    "angle_denominator": 11
+  },
+  "test_b_12": {
+    "variant": 2,
+    "angle_numerator": 5,
+    "angle_denominator": 11
+  },
+  "test_b_13": {
+    "variant": 2,
+    "angle_numerator": 5,
+    "angle_denominator": 11
+  },
+  "test_b_14": {
+    "variant": 2,
+    "angle_numerator": 5,
+    "angle_denominator": 11
+  },
+  "test_b_15": {
+    "variant": 2,
+    "angle_numerator": 5,
+    "angle_denominator": 11
+  },
+  "test_b_16": {
+    "variant": 3,
+    "angle_numerator": 7,
+    "angle_denominator": 11
+  },
+  "test_b_17": {
+    "variant": 3,
+    "angle_numerator": 7,
+    "angle_denominator": 11
+  },
+  "test_b_18": {
+    "variant": 3,
+    "angle_numerator": 7,
+    "angle_denominator": 11
+  },
+  "test_b_19": {
+    "variant": 3,
+    "angle_numerator": 7,
+    "angle_denominator": 11
+  },
+  "test_b_20": {
+    "variant": 3,
+    "angle_numerator": 7,
+    "angle_denominator": 11
+  },
+  "dev_b_01": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "dev_b_02": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "dev_b_03": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "dev_b_04": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "dev_b_05": {
+    "variant": 0,
+    "angle_numerator": 1,
+    "angle_denominator": 11
+  },
+  "dev_b_06": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "dev_b_07": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "dev_b_08": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "dev_b_09": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "dev_b_10": {
+    "variant": 1,
+    "angle_numerator": 3,
+    "angle_denominator": 11
+  },
+  "test_c_01": {
+    "marked": 1,
+    "rounds": 1
+  },
+  "test_c_02": {
+    "phase_numerator": 1,
+    "precision": 3
+  },
+  "test_c_03": {
+    "marked": 3,
+    "rounds": 1
+  },
+  "test_c_04": {
+    "phase_numerator": 1,
+    "precision": 4
+  },
+  "test_c_05": {
+    "marked": 5,
+    "rounds": 1
+  },
+  "test_c_06": {
+    "phase_numerator": 1,
+    "precision": 5
+  },
+  "test_c_07": {
+    "marked": 7,
+    "rounds": 1
+  },
+  "test_c_08": {
+    "phase_numerator": 1,
+    "precision": 6
+  },
+  "test_c_09": {
+    "marked": 9,
+    "rounds": 1
+  },
+  "test_c_10": {
+    "phase_numerator": 1,
+    "precision": 7
+  },
+  "test_c_11": {
+    "marked": 3,
+    "rounds": 2
+  },
+  "test_c_12": {
+    "phase_numerator": 3,
+    "precision": 3
+  },
+  "test_c_13": {
+    "marked": 13,
+    "rounds": 2
+  },
+  "test_c_14": {
+    "phase_numerator": 3,
+    "precision": 4
+  },
+  "test_c_15": {
+    "marked": 15,
+    "rounds": 2
+  },
+  "test_c_16": {
+    "phase_numerator": 3,
+    "precision": 5
+  },
+  "test_c_17": {
+    "marked": 17,
+    "rounds": 2
+  },
+  "test_c_18": {
+    "phase_numerator": 3,
+    "precision": 6
+  },
+  "test_c_19": {
+    "marked": 19,
+    "rounds": 2
+  },
+  "test_c_20": {
+    "phase_numerator": 3,
+    "precision": 7
+  },
+  "dev_c_01": {
+    "angle_numerator": 1,
+    "angle_denominator": 13
+  },
+  "dev_c_02": {
+    "angle_numerator": 1,
+    "angle_denominator": 13
+  },
+  "dev_c_03": {
+    "angle_numerator": 3,
+    "angle_denominator": 13
+  },
+  "dev_c_04": {
+    "angle_numerator": 3,
+    "angle_denominator": 13
+  },
+  "dev_c_05": {
+    "angle_numerator": 5,
+    "angle_denominator": 13
+  },
+  "dev_c_06": {
+    "angle_numerator": 5,
+    "angle_denominator": 13
+  },
+  "dev_c_07": {
+    "angle_numerator": 7,
+    "angle_denominator": 13
+  },
+  "dev_c_08": {
+    "angle_numerator": 7,
+    "angle_denominator": 13
+  },
+  "dev_c_09": {
+    "angle_numerator": 9,
+    "angle_denominator": 13
+  },
+  "dev_c_10": {
+    "angle_numerator": 9,
+    "angle_denominator": 13
+  }
+}

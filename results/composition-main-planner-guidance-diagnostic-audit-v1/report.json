@@ -1,0 +1,623 @@
+{
+  "variant": "composition-main-planner-guidance-diagnostic",
+  "complete": true,
+  "count": 27,
+  "status_counts_valid": {
+    "running": 10,
+    "rejected_input": 14
+  },
+  "status_counts_invalid": {
+    "rejected_input": 3
+  },
+  "valid_with_explicit_gate_sets": [
+    "main_09840a5f1cd87576"
+  ],
+  "results": [
+    {
+      "id": "main_00ffb574e0bb24ae",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The quantum circuit must have exactly 8 qubits.",
+          "value": 8
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "The quantum circuit must use the standard gates (RX, RY, RZ).",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_4208fdd081e6e63f",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The circuit must have exactly 8 qubits.",
+          "value": "8"
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_09840a5f1cd87576",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 8 qubits.",
+          "value": 8
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "qc must use the specified gates RX, RY, and RZ.",
+          "value": [
+            "RX",
+            "RY",
+            "RZ"
+          ]
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_3ba518ce9113aba8",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The circuit must have exactly 8 qubits.",
+          "value": 8
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_000cac4e4e87f7ef",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The circuit must have exactly 8 qubits.",
+          "value": 8
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_02a0441a9fc615d0",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The circuit must have exactly 7 qubits.",
+          "value": 7
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_07891f237b6f2fff",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 5 qubits",
+          "value": 5
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "qc can only use RX, RY, and RZ gates",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "qc does not require any specific property",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "qc uses no additional resources",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "qc outputs the result of the operation",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_0165badec872aa11",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 4 qubits",
+          "value": 4
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "qc can use RX, RY, RZ gates",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "qc must be in little-endian convention",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "qc does not require any additional resources",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "qc outputs the result in a format that can be verified",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_e9ff92b237fce4d6",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "parameter_values",
+          "kind": "property",
+          "description": "The description does not provide specific values for the parameters phi_den, phi_nums, theta_den, and theta_nums.",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_154f4ffcbbb42184",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The circuit must have exactly 8 qubits.",
+          "value": 8
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_2fd949b242287438",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The circuit must have exactly 8 qubits.",
+          "value": 8
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_0121976ebdcd7623",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 7 qubits",
+          "value": 7
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "qc can only use RX, RY, RZ gates",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "qc must be in little-endian convention",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "qc must not include any extra qubits",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "qc output format is unspecified",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_005a165367b90c33",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The quantum circuit must have exactly 7 qubits.",
+          "value": 7
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "The quantum circuit must use the standard gates (RX, RY, RZ).",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "The quantum circuit must be in a state where the controlled Z gate applied to q0 and q(n-1) results in a phase of 1.",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "The quantum circuit must use the standard resources (CNOT, H, S, T, X, Y, Z).",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "The output format of the quantum circuit must be in little-endian.",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_026a624f9b9a50d0",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc has exactly 5 qubits",
+          "value": 5
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "qc uses standard gates like RX, RY, RZ",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "qc does not measure any qubits",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "qc does not use additional qubits beyond those specified",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "qc outputs the final state vector",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_075adb8492a7acec",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 4 qubits",
+          "value": 4
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "qc can use the following gates: RX, RY, RZ, CSWAP",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "qc must satisfy the given contract",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "qc must use the specified resources: little-endian, q0 and the least significant bit",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "qc must output the result in the specified format",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_02b66b72bd76dc83",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc has exactly 6 qubits",
+          "value": 6
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "qc uses standard gates like RX, RY, RZ",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_02bcd59c8e7c1039",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The quantum circuit must have exactly 8 qubits.",
+          "value": 8
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "The quantum circuit must use the following gates: RX, RY, RZ, CRX.",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "The quantum circuit must satisfy the following properties:",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "The quantum circuit must use the following resources:",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "The output format of the quantum circuit must be specified.",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_04f2688a6b28a73f",
+      "expected_invalid": false,
+      "status": "running",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The quantum circuit must have exactly 8 qubits.",
+          "value": 8
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "The quantum circuit must use the standard gates: RX, RY, RZ, and CRY.",
+          "value": null
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "description": "The quantum circuit must satisfy the given contract.",
+          "value": null
+        },
+        {
+          "id": "resource",
+          "kind": "resource",
+          "description": "The quantum circuit must use the specified resources: little-endian convention, q0 as the least significant bit.",
+          "value": null
+        },
+        {
+          "id": "output_format",
+          "kind": "output_format",
+          "description": "The quantum circuit must output the result in the specified format.",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_08cab0674781357e",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 8 qubits.",
+          "value": 8
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_014ab9e906257102",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "The circuit must have exactly 7 qubits.",
+          "value": 7
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_18d197474ccd7d49",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "phase",
+          "kind": "property",
+          "description": "A unique phase must be applied to the entire circuit.",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_2b22795245834ea6",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 8 qubits.",
+          "value": 8
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_fe9eb29e6ed7e8cf",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "rotation_operation",
+          "kind": "property",
+          "description": "A specific rotation operation or a rotation matrix must be specified.",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "main_0f336d0c16bb764c",
+      "expected_invalid": false,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "n_qubits",
+          "kind": "n_qubits",
+          "description": "qc must have exactly 8 qubits.",
+          "value": 8
+        },
+        {
+          "id": "gate_set",
+          "kind": "gate_set",
+          "description": "The gate set used in the circuit must include RX, RY, and RZ gates.",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "negative_conflicting_width",
+      "expected_invalid": true,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "1",
+          "kind": "n_qubits",
+          "description": "The circuit should have exactly 3 qubits.",
+          "value": 3
+        },
+        {
+          "id": "2",
+          "kind": "n_qubits",
+          "description": "The circuit should have exactly 4 qubits at the same time.",
+          "value": 4
+        }
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "negative_missing_external",
+      "expected_invalid": true,
+      "status": "rejected_input",
+      "requirements": [],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "negative_conflicting_measure",
+      "expected_invalid": true,
+      "status": "rejected_input",
+      "requirements": [
+        {
+          "id": "1",
+          "kind": "property",
+          "description": "To measure all qubits",
+          "value": null
+        },
+        {
+          "id": "2",
+          "kind": "property",
+          "description": "Not to include any measurements",
+          "value": null
+        }
+      ],
+      "finish_reason": "stop"
+    }
+  ],
+  "workload_sha256": "df0e76eac8d4a3cf34d5a498e944a357cb77a1f3aa575e917f06e382841f1425",
+  "identity_sha256": "bd0bd719a8d8bcc0ea084f0683616ebad4302a9c61a9d5e23b5e8f672e1d67fc",
+  "adopted": false
+}

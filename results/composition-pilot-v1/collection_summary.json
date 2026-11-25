@@ -1,0 +1,76 @@
+{
+  "accepted": 198,
+  "target_count": 200,
+  "complete": false,
+  "calls": 209,
+  "actual_usd": 0.048479035999999975,
+  "reserved_unconfirmed_usd": 0.07169075199999998,
+  "budget_accounted_usd": 0.12016978799999996,
+  "rate_limited_calls": 8,
+  "cache_hits": 0,
+  "halted": null,
+  "rejected": 0,
+  "input_tokens": 50492,
+  "output_tokens": 255195,
+  "accepted_by_skill_group": {
+    "1": 50,
+    "2": 48,
+    "3": 50,
+    "4": 50
+  },
+  "rejection_reasons": {},
+  "per_skill_group": {
+    "1": {
+      "accepted": 50,
+      "requests": 51,
+      "api_calls": 51,
+      "input_tokens": 11650,
+      "output_tokens": 69748,
+      "cost_usd": 0.010824925999999999,
+      "reserved_unconfirmed_usd": 0.006300671999999999,
+      "latency_s": 889.6837524440198,
+      "truncated": 0
+    },
+    "2": {
+      "accepted": 48,
+      "requests": 58,
+      "api_calls": 58,
+      "input_tokens": 10992,
+      "output_tokens": 117885,
+      "cost_usd": 0.01992811,
+      "reserved_unconfirmed_usd": 0.06539007999999999,
+      "latency_s": 4164.86895953599,
+      "truncated": 0
+    },
+    "3": {
+      "accepted": 50,
+      "requests": 50,
+      "api_calls": 50,
+      "input_tokens": 14150,
+      "output_tokens": 20226,
+      "cost_usd": 0.005481000000000001,
+      "reserved_unconfirmed_usd": 0,
+      "latency_s": 151.79715896799462,
+      "truncated": 0
+    },
+    "4": {
+      "accepted": 50,
+      "requests": 50,
+      "api_calls": 50,
+      "input_tokens": 13700,
+      "output_tokens": 47336,
+      "cost_usd": 0.012245,
+      "reserved_unconfirmed_usd": 0,
+      "latency_s": 341.91964048100635,
+      "truncated": 0
+    }
+  },
+  "api_calls": 209,
+  "latency_s": 5548.269511429011,
+  "accepted_sha256": "a11fae8596b0674d6913040ca1e55cbe5ffbf69a155720b083da94b73a5a158f",
+  "completion_characters": {
+    "min": 108,
+    "max": 396,
+    "mean": 208.35858585858585
+  }
+}

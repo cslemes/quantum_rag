@@ -1,0 +1,40 @@
+{
+ "base": "/cache/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct/snapshots/2e1fd397ee46e1388853d2af2c993145b0f1098a",
+ "args": {
+  "train": "results/composition-main-training-v2/train.jsonl",
+  "out": "runs/composition-ft-v1-smoke",
+  "base": "/cache/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct/snapshots/2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "frozen_split": "results/composition-main-training-v2/split.json",
+  "frozen_split_sha256": "22546aa6d44507339972139dc8cd28027a8808d5656b8eb59784f24dff984592",
+  "val_fraction": "0.05",
+  "seed": "1",
+  "epochs": "2",
+  "lr": "0.0002",
+  "rank": "16",
+  "alpha": "32",
+  "dropout": "0.05",
+  "grad_accum": "4",
+  "max_len": "11776",
+  "eval_every": "25",
+  "max_drop_fraction": "0.0",
+  "smoke": "True"
+ },
+ "train_file_sha256": "1673ecd696434e238fdc0524d6c080ade1a6776df47bfb111c86aa7aea0ecf94",
+ "split": {
+  "mode": "frozen",
+  "source_sha256": "22546aa6d44507339972139dc8cd28027a8808d5656b8eb59784f24dff984592",
+  "source_path": "results/composition-main-training-v2/split.json",
+  "seed": null
+ },
+ "n_train": 64,
+ "n_val": 8,
+ "best_val_loss": 0.3173,
+ "libs": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.21.0",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.50.2",
+  "accelerate": "1.15.0"
+ },
+ "note": "adapter-best = lowest validation loss; adapter-last = final step"
+}

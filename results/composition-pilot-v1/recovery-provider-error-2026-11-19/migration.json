@@ -1,0 +1,13 @@
+{
+  "reason": "Preserve provider error evidence and conservative reservation; no inferred zero cost",
+  "original_config_sha256": "0182d17d9fbdccbee65a6a680c0432311cf0316598d9fc087d3ecd61f1c24073",
+  "new_config_sha256": "ca5ab8f4d22e4ba2e49244e8a6da2e052b85f791fccf2b471e07dd4781c13722",
+  "changed_sources": [
+    "bench/composition/collection.py"
+  ],
+  "reservation_usd": 0.006300671999999999,
+  "authorization_usd": 10,
+  "prepared": "bench/composition/pilot-ready-v4",
+  "tests": "53 passed; Ruff passed",
+  "scientific_parameters_unchanged": true
+}

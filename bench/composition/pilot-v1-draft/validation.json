@@ -1,0 +1,30 @@
+{
+  "tests": 186,
+  "passed": 186,
+  "failures": [],
+  "exit_code": 0,
+  "lint": "passed",
+  "test_files": [
+    "tests/unit/test_composition_catalog.py",
+    "tests/unit/test_composition_channels.py",
+    "tests/unit/test_composition_dataset.py",
+    "tests/unit/test_composition_embeddings.py",
+    "tests/unit/test_composition_mutations.py",
+    "tests/unit/test_composition_oracles.py",
+    "tests/unit/test_composition_partitions.py",
+    "tests/unit/test_composition_pilot.py",
+    "tests/unit/test_composition_provenance.py",
+    "tests/unit/test_composition_qpe.py",
+    "tests/unit/test_composition_schema.py",
+    "tests/integration/test_composition_blind_run.py",
+    "tests/unit/test_transformers_client.py",
+    "tests/unit/test_subspace.py",
+    "tests/unit/test_role_clients.py",
+    "tests/unit/test_routing.py",
+    "tests/unit/test_planner_malformed_response.py",
+    "tests/unit/test_generator_rendering.py",
+    "tests/unit/test_generator_profiles.py",
+    "tests/unit/test_distill_export.py",
+    "tests/unit/test_distill_gate.py"
+  ]
+}

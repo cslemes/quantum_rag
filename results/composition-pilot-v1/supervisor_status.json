@@ -1,0 +1,10 @@
+{
+  "status": "stopped",
+  "cycle": 0,
+  "updated_at": "2026-11-19T18:35:01.303187+00:00",
+  "exit_code": 2,
+  "accepted": 198,
+  "halted": null,
+  "confirmed_usd": 0.048479035999999975,
+  "reserved_unconfirmed_usd": 0.07169075199999998
+}

@@ -1,0 +1,123 @@
+{
+  "counts_by_schema": {
+    "and_ry_clean_ancilla": {
+      "train": 95,
+      "validation": 5
+    },
+    "biased_cat_then_relative_phase": {
+      "train": 92,
+      "validation": 5
+    },
+    "controlled_add_then_data_rotate": {
+      "train": 0,
+      "validation": 0
+    },
+    "controlled_rx_then_target_rz": {
+      "train": 95,
+      "validation": 5
+    },
+    "controlled_ry_then_spectator_rz": {
+      "train": 95,
+      "validation": 5
+    },
+    "controlled_rz_then_target_rx": {
+      "train": 95,
+      "validation": 5
+    },
+    "controlled_swap_then_target_ry": {
+      "train": 76,
+      "validation": 4
+    },
+    "exact_weight_ry_clean_ancilla": {
+      "train": 8,
+      "validation": 0
+    },
+    "mixed_control_ry_then_spectator_rx": {
+      "train": 95,
+      "validation": 5
+    },
+    "modular_add_then_xor": {
+      "train": 20,
+      "validation": 0
+    },
+    "nonuniform_product_then_path_cz": {
+      "train": 0,
+      "validation": 0
+    },
+    "odd_multiply_then_xor": {
+      "train": 0,
+      "validation": 0
+    },
+    "or_rx_clean_ancilla": {
+      "train": 89,
+      "validation": 4
+    },
+    "parity_rx_target_clean_ancilla": {
+      "train": 94,
+      "validation": 5
+    },
+    "pattern_exchange_rotation_clean_ancilla": {
+      "train": 0,
+      "validation": 0
+    },
+    "product_ry_then_local_rz": {
+      "train": 0,
+      "validation": 0
+    },
+    "scaled_register_add_then_xor": {
+      "train": 1,
+      "validation": 0
+    },
+    "threshold_rz_clean_ancilla": {
+      "train": 4,
+      "validation": 1
+    },
+    "triangular_affine_then_xor": {
+      "train": 0,
+      "validation": 0
+    },
+    "two_controls_shared_target_rx_ry": {
+      "train": 93,
+      "validation": 5
+    },
+    "vacuum_plus_single_excitation": {
+      "train": 4,
+      "validation": 0
+    },
+    "weighted_double_excitation": {
+      "train": 0,
+      "validation": 0
+    },
+    "weighted_single_excitation": {
+      "train": 13,
+      "validation": 1
+    },
+    "xor_then_cyclic_permutation": {
+      "train": 1,
+      "validation": 0
+    }
+  },
+  "missing_train_schemas": [
+    "controlled_add_then_data_rotate",
+    "nonuniform_product_then_path_cz",
+    "odd_multiply_then_xor",
+    "pattern_exchange_rotation_clean_ancilla",
+    "product_ry_then_local_rz",
+    "triangular_affine_then_xor",
+    "weighted_double_excitation"
+  ],
+  "missing_validation_schemas": [
+    "controlled_add_then_data_rotate",
+    "exact_weight_ry_clean_ancilla",
+    "modular_add_then_xor",
+    "nonuniform_product_then_path_cz",
+    "odd_multiply_then_xor",
+    "pattern_exchange_rotation_clean_ancilla",
+    "product_ry_then_local_rz",
+    "scaled_register_add_then_xor",
+    "triangular_affine_then_xor",
+    "vacuum_plus_single_excitation",
+    "weighted_double_excitation",
+    "xor_then_cyclic_permutation"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "parent_bundle": "bench/composition/pilot-ready-v7",
+  "parent_manifest_sha256": "c57968a798ad9d07155be5a5768a3d1d55591a1ae0724634621022d5f82b01d6",
+  "parent_report_sha256": "3a85a0e46e35d4933ec0be86e6279d552f94c2eb8359e53ec56e63fa3b0b5816",
+  "parent_accounted_usd": 0.12016978799999996,
+  "allocation_usd": 0.02,
+  "aggregate_authorization_usd": 10,
+  "reason": "Infrastructure-only supplement: six explicit HTTP 429 responses, no generated candidates for these two tasks. Original three-call round retained without alteration.",
+  "request_ids": [
+    "pilot_84f3a1f6d86da1cf",
+    "pilot_e1fd452a09ff986a"
+  ]
+}

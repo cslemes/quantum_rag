@@ -1,0 +1,18 @@
+{
+  "status": "offline_design_reviewed_not_semantic_clearance",
+  "reviewer": "main_dataset_builder_check, fresh context",
+  "findings_resolved": [
+    "explicit skills matrix",
+    "three transport sends per task and cumulative reservations",
+    "A06 finite capacity corrected before generation"
+  ],
+  "remaining_gates": [
+    "24 independent oracle/reference implementations",
+    "negative controls",
+    "complete-schema exclusion review",
+    "exact instance equivalence audits",
+    "capacity and quota feasibility",
+    "workspace/inverse coverage in eventual teacher responses"
+  ],
+  "paid_collection_started": false
+}

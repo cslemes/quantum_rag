@@ -1,0 +1,40 @@
+{
+  "accepted": 2,
+  "target_count": 2,
+  "complete": true,
+  "calls": 2,
+  "actual_usd": 0.00092499,
+  "reserved_unconfirmed_usd": 0,
+  "budget_accounted_usd": 0.00092499,
+  "rate_limited_calls": 0,
+  "cache_hits": 0,
+  "halted": null,
+  "rejected": 0,
+  "input_tokens": 458,
+  "output_tokens": 3645,
+  "accepted_by_skill_group": {
+    "2": 2
+  },
+  "rejection_reasons": {},
+  "per_skill_group": {
+    "2": {
+      "accepted": 2,
+      "requests": 2,
+      "api_calls": 2,
+      "input_tokens": 458,
+      "output_tokens": 3645,
+      "cost_usd": 0.00092499,
+      "reserved_unconfirmed_usd": 0,
+      "latency_s": 20.150088827009313,
+      "truncated": 0
+    }
+  },
+  "api_calls": 2,
+  "latency_s": 20.150088827009313,
+  "accepted_sha256": "08b6371c42687ef57e3c55366e7470cec7156a333ae80e47dcc6310e0b8862a5",
+  "completion_characters": {
+    "min": 253,
+    "max": 339,
+    "mean": 296.0
+  }
+}

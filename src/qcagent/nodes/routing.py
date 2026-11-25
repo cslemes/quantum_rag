@@ -40,6 +40,8 @@ def route_after_planner(state: AgentState) -> str:
     status = state.get("status")
     if status == "infrastructure_error":
         return "infrastructure_error"
+    if status == "aborted":
+        return "aborted"
     if status == "rejected_input":
         return "rejected_input"
     return "retriever"

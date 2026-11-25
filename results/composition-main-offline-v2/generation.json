@@ -1,0 +1,13 @@
+{
+  "raw_candidates": 9931,
+  "unique_candidates": 9720,
+  "identical_repeats_removed": 211,
+  "repeats_by_contract": {
+    "R02": 22,
+    "R03": 28,
+    "R04": 95,
+    "R05": 22,
+    "R06": 44
+  },
+  "angle_schedule": "sha256-seed1-contract-index-width-v2"
+}

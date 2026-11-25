@@ -1,0 +1,25 @@
+{
+  "reason": "Select explicitly the approved Flex price endpoint; no tariff increase",
+  "changed_sources": [
+    "bench/composition/budget.py",
+    "bench/composition/collection.py"
+  ],
+  "original_config_sha256": "7f8cd086442acbcf8461270235462db97a7e53442d3be49ceddc36c550bea513",
+  "new_config_sha256": "1d4a49dbaada37f19187f13cc49f5b14479a6c81b81e3d07475ef8d31427eccd",
+  "prepared": "bench/composition/pilot-ready-v7",
+  "tests": "55 passed; Ruff passed",
+  "provider_options": {
+    "enforce_distillable_text": true,
+    "max_price": {
+      "prompt": 0.042,
+      "completion": 0.25,
+      "request": 0
+    },
+    "only": [
+      "particle-ai/us/flex"
+    ],
+    "allow_fallbacks": false
+  },
+  "scientific_parameters_unchanged": true,
+  "documentation": "https://github.com/OpenRouterTeam/docs/blob/main/guides/routing/provider-selection.mdx"
+}

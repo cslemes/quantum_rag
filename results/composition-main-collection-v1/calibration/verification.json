@@ -1,0 +1,16 @@
+{
+  "status": "verified",
+  "accepted": 96,
+  "unique": 96,
+  "per_contract": 4,
+  "main_dataset_verified_so_far": 296,
+  "pending_main_responses": 2104,
+  "calibration_actual_usd": 0.08021492,
+  "experiment_confirmed_usd": 0.12961894599999996,
+  "experiment_reserved_unconfirmed_usd": 0.07169075199999998,
+  "experiment_accounted_usd": 0.20130969799999998,
+  "remaining_authorized_usd": 9.798690302,
+  "preparation_sha256": "5c03eb4b1294af6f918bd9b207185d7d6f7f7fbb5b936b60ab325744d0e33887",
+  "accepted_sha256": "e95e278dcc655f0284d679739c3146cdb15cfb0e03f57b2687cb5db3494ba614",
+  "training_started": false
+}

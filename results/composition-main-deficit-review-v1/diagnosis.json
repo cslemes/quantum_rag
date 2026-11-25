@@ -1,0 +1,87 @@
+{
+  "missing_id": "main_85ef60d05d3fe844",
+  "partition": "train",
+  "contract": "A06",
+  "attempts": [
+    {
+      "request_id": "main_85ef60d05d3fe844:0",
+      "max_abs_difference": 0.8240627616881298,
+      "input11_expected": {
+        "11": [
+          0.911169655552536,
+          0.0
+        ],
+        "19": [
+          0.4120313808440722,
+          0.0
+        ]
+      },
+      "input11_actual": {
+        "11": [
+          0.9111696555525034,
+          -1.457167719820518e-14
+        ],
+        "19": [
+          -0.4120313808440576,
+          7.702172233337023e-15
+        ]
+      }
+    },
+    {
+      "request_id": "main_85ef60d05d3fe844:1",
+      "max_abs_difference": 0.4120313808440722,
+      "input11_expected": {
+        "11": [
+          0.911169655552536,
+          0.0
+        ],
+        "19": [
+          0.4120313808440722,
+          0.0
+        ]
+      },
+      "input11_actual": {
+        "11": [
+          0.911169655552536,
+          0.0
+        ],
+        "19": [
+          0.4120313808440722,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_id": "main_85ef60d05d3fe844:2",
+      "max_abs_difference": 0.8240627616881298,
+      "input11_expected": {
+        "11": [
+          0.911169655552536,
+          0.0
+        ],
+        "19": [
+          0.4120313808440722,
+          0.0
+        ]
+      },
+      "input11_actual": {
+        "11": [
+          0.9111696555525034,
+          -1.457167719820518e-14
+        ],
+        "19": [
+          -0.4120313808440576,
+          7.702172233337023e-15
+        ]
+      }
+    }
+  ],
+  "diagnosis": "Attempts0and2 exchange rotation has reversed sine signs (target ordering). Attempt1 controlled RY also mixes undesired states. Original rejection retained; no extra call or replacement.",
+  "dataset_accepted": 2399,
+  "effective_train_available": 2279,
+  "validation_available": 120,
+  "total_confirmed_usd": 2.1703269659999997,
+  "total_conservative_usd": 2.242017718,
+  "remaining_global_usd": 7.757982282,
+  "ready_for_training": false
+}

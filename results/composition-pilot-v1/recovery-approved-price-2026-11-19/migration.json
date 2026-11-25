@@ -1,0 +1,29 @@
+{
+  "reason": "Explicit user approval: output cap .25/M, input .042/M, total ceiling $10 unchanged",
+  "changed_sources": [
+    "bench/composition/collection.py",
+    "bench/composition/teacher_quote_cheap.json",
+    "results/composition-pilot-v1/quote-after-404.json"
+  ],
+  "original_config_sha256": "ca5ab8f4d22e4ba2e49244e8a6da2e052b85f791fccf2b471e07dd4781c13722",
+  "new_config_sha256": "7f8cd086442acbcf8461270235462db97a7e53442d3be49ceddc36c550bea513",
+  "prepared": "bench/composition/pilot-ready-v6",
+  "tests": "54 passed",
+  "old_provider_options": {
+    "enforce_distillable_text": true,
+    "max_price": {
+      "prompt": 0.042,
+      "completion": 0.18,
+      "request": 0
+    }
+  },
+  "new_provider_options": {
+    "enforce_distillable_text": true,
+    "max_price": {
+      "prompt": 0.042,
+      "completion": 0.25,
+      "request": 0
+    }
+  },
+  "scientific_parameters_unchanged": true
+}

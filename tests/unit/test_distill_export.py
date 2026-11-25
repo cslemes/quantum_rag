@@ -80,7 +80,11 @@ def test_rows_have_the_harness_shape_and_only_labelled_records(work: Path) -> No
     assert set(row) == {"id", "family", "messages", "completion"}
     system, user = row["messages"]
     assert system == {"role": "system", "content": GENERATOR_SYSTEM_PROMPT}
-    assert user["role"] == "user" and user["content"].startswith("## Requirements")
+    entries = StatementRegistry(work / "registry.jsonl").entries()
+    statement = next(entry["statement"] for entry in entries if entry["id"] == row["id"])
+    assert user["role"] == "user" and user["content"].startswith("## Task")
+    assert statement in user["content"]
+    assert user["content"].index(statement) < user["content"].index("## Requirements")
     assert "## Retrieved context" in user["content"]
     assert row["completion"].startswith("```python\n") and row["completion"].endswith("\n```")
 

@@ -1,0 +1,13 @@
+version: composition-v1-draft
+seed: 1
+max_attempts: 3
+max_new_tokens: 2048
+planner_max_tokens: 2048
+critic_max_tokens: 2048
+context_length: 16384
+decoding: greedy
+dtype: bf16
+profiles: {}
+versions: {}
+hashes: {}
+partitions: {}

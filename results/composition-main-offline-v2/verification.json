@@ -1,0 +1,17 @@
+{
+  "admitted": 2400,
+  "reused_pilot": 200,
+  "new_requests": 2200,
+  "groups": {
+    "1": 600,
+    "2": 600,
+    "3": 600,
+    "4": 600
+  },
+  "rejections": {
+    "quota_full": 5590,
+    "functional_duplicate": 1770,
+    "benchmark_overlap": 160
+  },
+  "source_and_artifact_hashes": "verified"
+}

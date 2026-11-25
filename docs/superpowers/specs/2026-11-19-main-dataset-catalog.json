@@ -1,0 +1,404 @@
+{
+  "status": "design_candidate_not_collection_authorization",
+  "target_examples": 2400,
+  "pilot_reuse": 200,
+  "new_examples": 2200,
+  "seed": 1,
+  "contracts": [
+    {
+      "id": "S01",
+      "skill_group": "1",
+      "schema_id": "biased_cat_then_relative_phase",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 50,
+      "new_examples": 50,
+      "contract": "cos(theta/2)|0^n> + exp(i*phi)sin(theta/2)|1^n>; preparacao enviesada, emaranhamento e fase.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "preparacao enviesada",
+        "correlacao multipartite",
+        "fase relativa"
+      ]
+    },
+    {
+      "id": "S02",
+      "skill_group": "1",
+      "schema_id": "weighted_single_excitation",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "Sum_j w_j exp(i*phi_j)|2^j>/sqrt(sum_j w_j^2), pesos positivos; distribuir uma excitacao e fases.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "distribuicao coerente de uma excitacao",
+        "fases relativas"
+      ]
+    },
+    {
+      "id": "S03",
+      "skill_group": "1",
+      "schema_id": "weighted_double_excitation",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "Sum_{j<k} w_jk exp(i*phi_jk)|2^j+2^k>/sqrt(sum w_jk^2), pesos positivos; preparar peso dois e fases.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "distribuicao coerente de duas excitacoes",
+        "fases relativas"
+      ]
+    },
+    {
+      "id": "S04",
+      "skill_group": "1",
+      "schema_id": "vacuum_plus_single_excitation",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "a|0^n> + sqrt(1-a^2) Sum_j w_j exp(i*phi_j)|2^j>/sqrt(sum w_j^2), 0<a<1; vacuo, excitacao distribuida e fases.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "superposicao vacuo-excitacao",
+        "distribuicao de excitacao",
+        "fases relativas"
+      ]
+    },
+    {
+      "id": "S05",
+      "skill_group": "1",
+      "schema_id": "nonuniform_product_then_path_cz",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "Produto de RY(theta_j)|0>, depois CZ nas arestas 0-1-...-(n-1), nenhum theta_j=pi/2; amplitudes nao uniformes e emaranhamento.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "preparacao local nao uniforme",
+        "emaranhamento por grafo"
+      ]
+    },
+    {
+      "id": "S06",
+      "skill_group": "1",
+      "schema_id": "product_ry_then_local_rz",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "Tensor_j RZ(phi_j) RY(theta_j)|0>; amplitude e fase locais.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "preparacao de amplitudes locais",
+        "fases locais"
+      ]
+    },
+    {
+      "id": "R01",
+      "skill_group": "2",
+      "schema_id": "xor_then_cyclic_permutation",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 50,
+      "new_examples": 50,
+      "contract": "y=rotate_n(x XOR mask,s), sem fases relativas; XOR e permutacao de fios.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "XOR constante",
+        "permutacao de fios"
+      ]
+    },
+    {
+      "id": "R02",
+      "skill_group": "2",
+      "schema_id": "triangular_affine_then_xor",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "y=A*x XOR b sobre GF(2); A triangular inferior com diagonal 1 e mistura nao trivial, b nao zero; mistura e mascara.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "mistura linear reversivel",
+        "XOR constante"
+      ]
+    },
+    {
+      "id": "R03",
+      "skill_group": "2",
+      "schema_id": "modular_add_then_xor",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "y=((x+k) mod 2^n) XOR b, k,b nao nulos; soma modular e mascara.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "soma modular",
+        "XOR constante"
+      ]
+    },
+    {
+      "id": "R04",
+      "skill_group": "2",
+      "schema_id": "controlled_add_then_data_rotate",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "q0=c preservado; dados q1..q(n-1) recebem rotate_{n-1}((d+c*k) mod 2^(n-1),s); soma controlada e permutacao.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "aritmetica controlada",
+        "permutacao do registrador de dados"
+      ]
+    },
+    {
+      "id": "R05",
+      "skill_group": "2",
+      "schema_id": "scaled_register_add_then_xor",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "Separe a=x mod 2^split nos bits baixos e b=floor(x/2^split) nos altos. Primeiro preserve a e produza b_new=(b+multiplier*a) mod 2^(n-split). Depois aplique XOR mask ao inteiro concatenado. 1<=split<=n-2, multiplier positivo impar menor que 2^(n-split), mask nao zero.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "aritmetica reversivel entre registradores",
+        "XOR constante"
+      ],
+      "capacity_note": "Substitui troca por padrao + mascara so nos alvos: no maximo 50 classes por permutacao de fios nas larguras 4..8, antes de embeddings. Nova capacidade requer auditoria."
+    },
+    {
+      "id": "R06",
+      "skill_group": "2",
+      "schema_id": "odd_multiply_then_xor",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "y=(k*x mod 2^n) XOR b, k impar diferente de 1 e b nao zero; multiplicacao reversivel e mascara.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "multiplicacao modular reversivel",
+        "XOR constante"
+      ]
+    },
+    {
+      "id": "U01",
+      "skill_group": "3",
+      "schema_id": "controlled_ry_then_spectator_rz",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 50,
+      "new_examples": 50,
+      "contract": "CRY(theta) q0->q(n-1), depois RZ(phi) em q1; controle e fase disjunta.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "rotacao controlada",
+        "fase espectadora"
+      ]
+    },
+    {
+      "id": "U02",
+      "skill_group": "3",
+      "schema_id": "controlled_rx_then_target_rz",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "CRX(theta) q0->q(n-1), depois RZ(phi) nesse alvo; controle e fase nao comutante.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "rotacao controlada",
+        "fase no alvo"
+      ]
+    },
+    {
+      "id": "U03",
+      "skill_group": "3",
+      "schema_id": "mixed_control_ry_then_spectator_rx",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "RY(theta) no ultimo qubit se q0=0 e q1=1; depois RX(phi) em q2 disjunto; controle misto e rotacao espectadora.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "controle misto",
+        "rotacao condicionada",
+        "rotacao espectadora"
+      ]
+    },
+    {
+      "id": "U04",
+      "skill_group": "3",
+      "schema_id": "controlled_rz_then_target_rx",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "CRZ(theta) q0->q(n-1), depois RX(phi) nesse alvo; fase controlada e rotacao nao comutante.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "fase controlada",
+        "rotacao no alvo"
+      ]
+    },
+    {
+      "id": "U05",
+      "skill_group": "3",
+      "schema_id": "two_controls_shared_target_rx_ry",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "CRX(theta) q0->q(n-1), depois CRY(phi) q1->q(n-1); duas condicoes e rotacoes nao comutantes.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "rotacao RX controlada",
+        "rotacao RY com outro controle"
+      ]
+    },
+    {
+      "id": "U06",
+      "skill_group": "3",
+      "schema_id": "controlled_swap_then_target_ry",
+      "n_qubits_min": 3,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "CSWAP q0 controla q(n-2),q(n-1); depois RY(theta) em q(n-1); troca controlada e rotacao.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "troca controlada",
+        "rotacao local"
+      ]
+    },
+    {
+      "id": "A01",
+      "skill_group": "4",
+      "schema_id": "parity_rx_target_clean_ancilla",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 50,
+      "new_examples": 50,
+      "contract": "x0 XOR x1 controla RX(theta) em q2; ancilla q(n-1) inicia e termina em zero; demais dados preservados, exatamente como piloto.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "predicado de paridade",
+        "rotacao RX condicionada"
+      ],
+      "functional_requirement": "Ultima ancilla inicia/termina zero; propriedade funcional nao prova uso efetivo de compute/uncompute."
+    },
+    {
+      "id": "A02",
+      "skill_group": "4",
+      "schema_id": "and_ry_clean_ancilla",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "AND dos bits q0..q(n-3) controla RY(theta) em q(n-2); ultima ancilla limpa.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "predicado de conjuncao",
+        "rotacao RY condicionada"
+      ],
+      "functional_requirement": "Ultima ancilla inicia/termina zero; propriedade funcional nao prova uso efetivo de compute/uncompute."
+    },
+    {
+      "id": "A03",
+      "skill_group": "4",
+      "schema_id": "or_rx_clean_ancilla",
+      "n_qubits_min": 4,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "OR dos bits q0..q(n-3) controla RX(theta) em q(n-2); ultima ancilla limpa.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "predicado de disjuncao",
+        "rotacao RX condicionada"
+      ],
+      "functional_requirement": "Ultima ancilla inicia/termina zero; propriedade funcional nao prova uso efetivo de compute/uncompute."
+    },
+    {
+      "id": "A04",
+      "skill_group": "4",
+      "schema_id": "exact_weight_ry_clean_ancilla",
+      "n_qubits_min": 5,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "[sum(x_pred)=k] controla RY(theta) em q(n-2); m=n-2 bits predicados, 1<=k<m; ultima ancilla limpa.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "predicado de peso exato",
+        "rotacao RY condicionada"
+      ],
+      "functional_requirement": "Ultima ancilla inicia/termina zero; propriedade funcional nao prova uso efetivo de compute/uncompute."
+    },
+    {
+      "id": "A05",
+      "skill_group": "4",
+      "schema_id": "threshold_rz_clean_ancilla",
+      "n_qubits_min": 5,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "[sum(x_pred)>=k] controla RZ(theta) em q(n-2); m=n-2 bits predicados, 2<=k<m; ultima ancilla limpa.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "predicado de limiar",
+        "rotacao RZ condicionada"
+      ],
+      "functional_requirement": "Ultima ancilla inicia/termina zero; propriedade funcional nao prova uso efetivo de compute/uncompute."
+    },
+    {
+      "id": "A06",
+      "skill_group": "4",
+      "schema_id": "pattern_exchange_rotation_clean_ancilla",
+      "n_qubits_min": 5,
+      "n_qubits_max": 8,
+      "target_examples": 100,
+      "pilot_reuse": 0,
+      "new_examples": 100,
+      "contract": "Primeiros n-3 bits iguais a p controlam E(theta) nos alvos q(n-3),q(n-2): E|01>=cos(theta)|01>+sin(theta)|10>, E|10>=-sin(theta)|01>+cos(theta)|10>; E preserva |00>,|11>. Par escrito como |bit do alvo alto, bit do alvo baixo>. Ancilla q(n-1) inicia/termina zero. theta racional multiplo de pi nao degenerado.",
+      "status": "candidate_pending_audits",
+      "skills": [
+        "predicado de igualdade",
+        "troca parcial coerente condicionada"
+      ],
+      "functional_requirement": "Ultima ancilla inicia/termina zero; propriedade funcional nao prova uso efetivo de compute/uncompute.",
+      "capacity_note": "Substitui SWAP fixo, que teria apenas 60 padroes brutos em n=5..8. Parametro continuo remove esse teto, mas capacidade apos equivalencias ainda exige auditoria."
+    }
+  ]
+}

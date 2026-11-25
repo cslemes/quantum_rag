@@ -1,0 +1,148 @@
+{
+  "observed_at": "2026-11-19T18:40:33.372491+00:00",
+  "status": "round_finished_two_infrastructure_exhaustions",
+  "summary": {
+    "accepted": 198,
+    "target_count": 200,
+    "complete": false,
+    "calls": 209,
+    "actual_usd": 0.048479035999999975,
+    "reserved_unconfirmed_usd": 0.07169075199999998,
+    "budget_accounted_usd": 0.12016978799999996,
+    "rate_limited_calls": 8,
+    "cache_hits": 0,
+    "halted": null,
+    "rejected": 0,
+    "input_tokens": 50492,
+    "output_tokens": 255195,
+    "accepted_by_skill_group": {
+      "1": 50,
+      "2": 48,
+      "3": 50,
+      "4": 50
+    },
+    "rejection_reasons": {},
+    "per_skill_group": {
+      "1": {
+        "accepted": 50,
+        "requests": 51,
+        "api_calls": 51,
+        "input_tokens": 11650,
+        "output_tokens": 69748,
+        "cost_usd": 0.010824925999999999,
+        "reserved_unconfirmed_usd": 0.006300671999999999,
+        "latency_s": 889.6837524440198,
+        "truncated": 0
+      },
+      "2": {
+        "accepted": 48,
+        "requests": 58,
+        "api_calls": 58,
+        "input_tokens": 10992,
+        "output_tokens": 117885,
+        "cost_usd": 0.01992811,
+        "reserved_unconfirmed_usd": 0.06539007999999999,
+        "latency_s": 4164.86895953599,
+        "truncated": 0
+      },
+      "3": {
+        "accepted": 50,
+        "requests": 50,
+        "api_calls": 50,
+        "input_tokens": 14150,
+        "output_tokens": 20226,
+        "cost_usd": 0.005481000000000001,
+        "reserved_unconfirmed_usd": 0,
+        "latency_s": 151.79715896799462,
+        "truncated": 0
+      },
+      "4": {
+        "accepted": 50,
+        "requests": 50,
+        "api_calls": 50,
+        "input_tokens": 13700,
+        "output_tokens": 47336,
+        "cost_usd": 0.012245,
+        "reserved_unconfirmed_usd": 0,
+        "latency_s": 341.91964048100635,
+        "truncated": 0
+      }
+    },
+    "api_calls": 209,
+    "latency_s": 5548.269511429011,
+    "accepted_sha256": "a11fae8596b0674d6913040ca1e55cbe5ffbf69a155720b083da94b73a5a158f",
+    "completion_characters": {
+      "min": 108,
+      "max": 396,
+      "mean": 208.35858585858585
+    }
+  },
+  "missing": [
+    {
+      "id": "pilot_84f3a1f6d86da1cf",
+      "skill_group": "2",
+      "attempts": [
+        {
+          "request_id": "pilot_84f3a1f6d86da1cf:0",
+          "state": "rate_limited",
+          "reason": null,
+          "detail": null
+        },
+        {
+          "request_id": "pilot_84f3a1f6d86da1cf:1",
+          "state": "rate_limited",
+          "reason": null,
+          "detail": null
+        },
+        {
+          "request_id": "pilot_84f3a1f6d86da1cf:2",
+          "state": "rate_limited",
+          "reason": null,
+          "detail": null
+        }
+      ]
+    },
+    {
+      "id": "pilot_e1fd452a09ff986a",
+      "skill_group": "2",
+      "attempts": [
+        {
+          "request_id": "pilot_e1fd452a09ff986a:0",
+          "state": "rate_limited",
+          "reason": null,
+          "detail": null
+        },
+        {
+          "request_id": "pilot_e1fd452a09ff986a:1",
+          "state": "rate_limited",
+          "reason": null,
+          "detail": null
+        },
+        {
+          "request_id": "pilot_e1fd452a09ff986a:2",
+          "state": "rate_limited",
+          "reason": null,
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "response_states": {
+    "responded": 198,
+    "rate_limited": 8,
+    "provider_error": 1,
+    "routing_refused": 2
+  },
+  "distinct_accepted_schemas": 4,
+  "widths": {
+    "3": 18,
+    "4": 33,
+    "5": 32,
+    "6": 38,
+    "7": 39,
+    "8": 38
+  },
+  "checks": "198 unique exported rows; hash matches; original statement retained; all calls reconciled; no in-flight call; missing cases only infrastructure failures",
+  "authorization_usd": 10,
+  "prepared": "bench/composition/pilot-ready-v7"
+}

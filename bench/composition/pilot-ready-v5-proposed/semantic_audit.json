@@ -1,0 +1,33 @@
+{
+  "source_sha256": {
+    "bench/composition/pilot_semantic.py": "0a25d346b66303b7d3d7456fa12f8a1d355d155471cf59ee2c6e9f268fe24b51",
+    "bench/composition/pilot.py": "c6d35052389993d9acb54951be6b469adcdb3286a8e78a309078ea0e3b2a331d",
+    "bench/composition/builders.py": "563b78062d4ab80693d94dfa27af8651fab722b0e8e997088bfa611972f1ee8f",
+    "bench/composition/affine.py": "59d93ad9c839829fcb5b6ab9321427422a55bba90a7759fae490ec75cbae38c3",
+    "bench/composition/embeddings.py": "e21510e270b680b34d96bb63956f7b8a3b4bfcbf46168598669e0edad0fb4e52",
+    "bench/composition/schema.py": "a1dfaec28b8b7260c27a3d65860ff61c267931331cdbf80957fedbf26ac9a7c3",
+    "src/qcagent/validators/subspace.py": "0add0b7af39ae7a9cfe80a652a5d3c53404ed2a1d436451fad65f81d32e160a4"
+  },
+  "runtime_versions": {
+    "numpy": "1.26.4",
+    "qiskit": "1.2.4",
+    "pydantic": "2.13.4"
+  },
+  "status": "pass",
+  "overlaps": [],
+  "duplicates": [],
+  "failures": [],
+  "scope": "Pure states and computational-input partial isometries through eight qubits; all wire injections and permutations, in both width directions. States use zero spectators; transforms use zero or arbitrary identity spectators. Equal or nested authorized domains are compared on the entire smaller domain with one global phase across all columns. Incomparable domains, arbitrary changes of basis, channels and distributions are outside scope.",
+  "counts": {
+    "pilot_rows": 200,
+    "catalog_tasks": 90,
+    "comparisons": 37900
+  },
+  "hashes": {
+    "rows_sha256": "ab6416d364d1867ff4637cdf93f26ad258a42100eb6680c22769f993e220334c",
+    "catalog_sha256": "5a1784b27784f5a7b9ab068d7416247fb636a743d85a22d2717473c17576aa7a",
+    "parameters_sha256": "0f9c805a323a800537ab42887e5437d6fefa91c94e2f85c2790f0465368f863e",
+    "audit_source_sha256": "0a25d346b66303b7d3d7456fa12f8a1d355d155471cf59ee2c6e9f268fe24b51"
+  },
+  "elapsed_s": 4.658
+}

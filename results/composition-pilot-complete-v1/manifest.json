@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-11-19T19:48:52.361064+00:00",
+  "complete": true,
+  "accepted": 200,
+  "groups": {
+    "1": 50,
+    "2": 50,
+    "3": 50,
+    "4": 50
+  },
+  "calls": 211,
+  "actual_usd": 0.049404025999999976,
+  "reserved_unconfirmed_usd": 0.07169075199999998,
+  "budget_accounted_usd": 0.12109477799999996,
+  "authorization_usd": 10,
+  "input_tokens": 50950,
+  "output_tokens": 258840,
+  "solution_rejections": 0,
+  "accepted_sha256": "3fb6841666b5dd78ad0ab6b711eced32db8fa74cd2f04c2adfaa22b8eb6252b1",
+  "lineage_sha256": "ca81d89539235fdcbff64c04cf7a52392edce9dc61eea1558814be6f59e3ed4b",
+  "sources": {
+    "composition-pilot-v1": {
+      "accepted_sha256": "a11fae8596b0674d6913040ca1e55cbe5ffbf69a155720b083da94b73a5a158f",
+      "summary_sha256": "db56c0c05bd821a27e51f48e732d3f143c422b2bb89c4f590300c8fccb496c37",
+      "journal_sha256": "e3ddaba32d77c1306ce2bcab3fabe1fea23e3b6f335c79ac7767a964d3d9fa35"
+    },
+    "composition-pilot-recovery-v1": {
+      "accepted_sha256": "08b6371c42687ef57e3c55366e7470cec7156a333ae80e47dcc6310e0b8862a5",
+      "summary_sha256": "2c2cb2aed426a35b948092d00b5fc2c04496acb117b1c632874fb5aff6f30c34",
+      "journal_sha256": "8580a6ef2be3ba9c9e83f09a43af14f50a6d6ff8e1292c71f78986849657f59f"
+    }
+  },
+  "distinct_schemas": 4,
+  "recovery_note": "Original round: 198/200 under three transport attempts per request. Supplement: two tasks with three HTTP 429 refusals each and zero candidates, one extra transport call each; both first actual candidates accepted. Original round preserved.",
+  "training_started": false
+}

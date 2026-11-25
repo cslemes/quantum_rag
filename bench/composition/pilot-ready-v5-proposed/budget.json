@@ -1,0 +1,19 @@
+{
+  "price_upper_usd_per_mtok": [
+    0.042,
+    0.25
+  ],
+  "total_output_token_cap": 34048,
+  "per_call_upper_usd": 0.008684032,
+  "all_calls_upper_usd": 5.2104192,
+  "max_calls": 600,
+  "max_input_tokens": 4096,
+  "max_tokens": 2048,
+  "headroom": 32000,
+  "pricing_policy": "capped_routes",
+  "eligible_providers": [
+    "Particle AI"
+  ],
+  "basis": "Enforced routing price caps",
+  "excludes": "Credit purchase fees/taxes; not charged by inference collector"
+}

@@ -1,0 +1,183 @@
+{
+  "version": "composition-training-v1",
+  "dataset_manifest_sha256": "aee2fbdc74c34286849c4a4fecc293e5e4a9b5d7f228327b9b64f9c358004825",
+  "train_file_sha256": "1673ecd696434e238fdc0524d6c080ade1a6776df47bfb111c86aa7aea0ecf94",
+  "split_sha256": "22546aa6d44507339972139dc8cd28027a8808d5656b8eb59784f24dff984592",
+  "length_report_sha256": "1de3ce2a1fcd6c2edb97500ebc9124ca4417ab969d07a70b6404456075cb4d8c",
+  "base": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "base_artifact_sha256": "36de7e9f51d9978a26d0e7afc33cff6eecaa204d4b80bb71e1fcc1ce25aabc91",
+  "base_snapshot": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "initialization": "fresh base, never ft-v2 or smoke adapter",
+  "recipe": {
+    "epochs": 2,
+    "seed": 1,
+    "lr": 0.0002,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "micro_batch": 1,
+    "grad_accum": 16,
+    "max_len": 11776,
+    "max_drop_fraction": 0,
+    "quantization": "NF4 double quantization",
+    "compute_dtype": "bf16",
+    "checkpoint": "lowest conditional validation loss",
+    "trainable_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "counts": {
+    "train": 970,
+    "validation": 50,
+    "teacher_accepted": 2399,
+    "original_target": 2400,
+    "original_train_target": 2280,
+    "original_validation_target": 120
+  },
+  "coverage": {
+    "counts_by_schema": {
+      "and_ry_clean_ancilla": {
+        "train": 95,
+        "validation": 5
+      },
+      "biased_cat_then_relative_phase": {
+        "train": 92,
+        "validation": 5
+      },
+      "controlled_add_then_data_rotate": {
+        "train": 0,
+        "validation": 0
+      },
+      "controlled_rx_then_target_rz": {
+        "train": 95,
+        "validation": 5
+      },
+      "controlled_ry_then_spectator_rz": {
+        "train": 95,
+        "validation": 5
+      },
+      "controlled_rz_then_target_rx": {
+        "train": 95,
+        "validation": 5
+      },
+      "controlled_swap_then_target_ry": {
+        "train": 76,
+        "validation": 4
+      },
+      "exact_weight_ry_clean_ancilla": {
+        "train": 8,
+        "validation": 0
+      },
+      "mixed_control_ry_then_spectator_rx": {
+        "train": 95,
+        "validation": 5
+      },
+      "modular_add_then_xor": {
+        "train": 20,
+        "validation": 0
+      },
+      "nonuniform_product_then_path_cz": {
+        "train": 0,
+        "validation": 0
+      },
+      "odd_multiply_then_xor": {
+        "train": 0,
+        "validation": 0
+      },
+      "or_rx_clean_ancilla": {
+        "train": 89,
+        "validation": 4
+      },
+      "parity_rx_target_clean_ancilla": {
+        "train": 94,
+        "validation": 5
+      },
+      "pattern_exchange_rotation_clean_ancilla": {
+        "train": 0,
+        "validation": 0
+      },
+      "product_ry_then_local_rz": {
+        "train": 0,
+        "validation": 0
+      },
+      "scaled_register_add_then_xor": {
+        "train": 1,
+        "validation": 0
+      },
+      "threshold_rz_clean_ancilla": {
+        "train": 4,
+        "validation": 1
+      },
+      "triangular_affine_then_xor": {
+        "train": 0,
+        "validation": 0
+      },
+      "two_controls_shared_target_rx_ry": {
+        "train": 93,
+        "validation": 5
+      },
+      "vacuum_plus_single_excitation": {
+        "train": 4,
+        "validation": 0
+      },
+      "weighted_double_excitation": {
+        "train": 0,
+        "validation": 0
+      },
+      "weighted_single_excitation": {
+        "train": 13,
+        "validation": 1
+      },
+      "xor_then_cyclic_permutation": {
+        "train": 1,
+        "validation": 0
+      }
+    },
+    "missing_train_schemas": [
+      "controlled_add_then_data_rotate",
+      "nonuniform_product_then_path_cz",
+      "odd_multiply_then_xor",
+      "pattern_exchange_rotation_clean_ancilla",
+      "product_ry_then_local_rz",
+      "triangular_affine_then_xor",
+      "weighted_double_excitation"
+    ],
+    "missing_validation_schemas": [
+      "controlled_add_then_data_rotate",
+      "exact_weight_ry_clean_ancilla",
+      "modular_add_then_xor",
+      "nonuniform_product_then_path_cz",
+      "odd_multiply_then_xor",
+      "pattern_exchange_rotation_clean_ancilla",
+      "product_ry_then_local_rz",
+      "scaled_register_add_then_xor",
+      "triangular_affine_then_xor",
+      "vacuum_plus_single_excitation",
+      "weighted_double_excitation",
+      "xor_then_cyclic_permutation"
+    ]
+  },
+  "limitations": [
+    "Planner/retriever-conditional training population, not all requested tasks",
+    "7/24 contracts absent from training;12/24 absent from internal validation",
+    "No evidence of benchmark accuracy or generalization yet"
+  ],
+  "evaluation_constraints": {
+    "planner_and_critic": "unchanged base in both arms",
+    "guidance_variant_adopted": false,
+    "retrieval_points_sha256": "91d3bb147343b2778fffed0e14762f6d813c1d1a71049b388ca7005363b73449",
+    "context_length": 16384,
+    "generation_budget": 2048,
+    "dtype": "bf16",
+    "decoding": "greedy",
+    "all_pipeline_failures_remain_in_denominator": true,
+    "benchmark_inference_performed": false
+  },
+  "trainer_sha256": "208b76d8136e933e8a29063babcf49a481c2a3eb71c2c816df1c27f561ca39c4"
+}

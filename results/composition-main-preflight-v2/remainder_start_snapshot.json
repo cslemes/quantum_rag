@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-11-21T16:01:07.368627+00:00",
+  "status": "in_progress_snapshot",
+  "target": 2104,
+  "reserved": 66,
+  "responses": 65,
+  "accepted": 65,
+  "rejected": 0,
+  "batch_accounted_usd": 0.032280510000000005,
+  "container": "quantum-main-remainder-v2",
+  "global_ceiling_usd": 10,
+  "baseline_before_batch_usd": 0.201309698,
+  "operational_sha256": "5bb26f3ddf103c55e32d56fafb92ec4925f0482f7c3c33b67e056ebe24b4d941",
+  "training_started": false
+}

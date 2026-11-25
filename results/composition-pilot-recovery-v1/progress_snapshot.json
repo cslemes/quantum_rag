@@ -1,0 +1,6 @@
+{
+  "status": "completed_with_separate_infrastructure_recovery",
+  "combined_accepted": 200,
+  "combined_manifest": "results/composition-pilot-complete-v1/manifest.json",
+  "original_round_preserved": true
+}
