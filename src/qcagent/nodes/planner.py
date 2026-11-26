@@ -70,7 +70,47 @@ def _parse_planner_response(text: str) -> tuple[bool, str | None, list[Requireme
         raise ValueError(f"planner response contains no JSON object: {text!r}")
     payload = json.loads(match.group(0))
     requirements = [Requirement.model_validate(r) for r in payload["requirements"]]
-    return bool(payload["satisfiable"]), payload.get("rejection_reason"), requirements
+    return (
+        bool(payload["satisfiable"]),
+        payload.get("rejection_reason"),
+        _recover_n_qubits(requirements),
+    )
+
+
+_WIDTH_PHRASE = re.compile(
+    r"(?<![\w])exa(?:ctly|tamente)\s+(\d+)\s+(?:total\s+)?qubits?(?![\w])", re.IGNORECASE
+)
+
+
+def _recover_n_qubits(requirements: list[Requirement]) -> list[Requirement]:
+    """Adds the integer n_qubits requirement a planner wrote only as text.
+
+    A small planner sometimes states the width inside another requirement ("exactly 8 qubits,
+    no extra qubits", kind "property") and emits no integer n_qubits; every deterministic width
+    check then sees no width at all. Recovered only when no integer n_qubits exists and every
+    "exactly N qubits" phrase names the same N (tests/unit/test_planner_width_recovery.py has
+    the evidence). A numeric STRING in an n_qubits requirement is still not interpreted.
+    """
+    if _extracted_n_qubits(requirements) is not None:
+        return requirements
+    found = {
+        int(m.group(1))
+        for r in requirements
+        for text in (r.description, r.value if isinstance(r.value, str) else "")
+        for m in _WIDTH_PHRASE.finditer(text)
+    }
+    if len(found) != 1:
+        return requirements
+    (n,) = found
+    return [
+        *requirements,
+        Requirement(
+            id="n_qubits_recovered",
+            kind="n_qubits",
+            description=f"exactly {n} qubits (recovered from the planner's own text)",
+            value=n,
+        ),
+    ]
 
 
 def _extracted_n_qubits(requirements: list[Requirement]) -> int | None:
