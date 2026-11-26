@@ -28,13 +28,43 @@ def main() -> None:
     p.add_argument("--split", default="results/composition-main-training-v2/split.json")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--max-new", type=int, default=2048)
+    p.add_argument("--split-sha256", default=SPLIT_SHA256)
+    p.add_argument(
+        "--role", choices=("all", "generator", "planner"), default="all",
+        help="generator: validation rows without the __planner suffix; planner: the planner "
+        "prompt of EVERY statement in --population's validation (also those whose teacher "
+        "answer failed the audit), read from the planner workload",
+    )
+    p.add_argument("--population", default="results/composition-main-training-v3/population-split.json")
+    p.add_argument("--workload", default="results/composition-main-planner-workload-v1/requests.jsonl")
+    p.add_argument("--requests", default="bench/composition/main-ready-v1/requests.jsonl")
     a = p.parse_args()
 
     split_bytes = Path(a.split).read_bytes()
-    if hashlib.sha256(split_bytes).hexdigest() != SPLIT_SHA256:
+    if hashlib.sha256(split_bytes).hexdigest() != a.split_sha256:
         raise SystemExit("split.json does not match the frozen split used for training")
     val = json.loads(split_bytes)["validation"]
-    rows = {r["id"]: r for r in map(json.loads, Path(a.data).read_text("utf-8").splitlines())}
+    if a.role == "planner":
+        val = json.loads(Path(a.population).read_text("utf-8"))["validation"]
+        workload = {r["id"]: r for r in map(json.loads, Path(a.workload).read_text("utf-8").splitlines())}
+        reqs = {r["id"]: r for r in map(json.loads, Path(a.requests).read_text("utf-8").splitlines())}
+        rows = {
+            i: {
+                "schema_id": reqs[i]["schema_id"],
+                "messages": [
+                    {"role": "system", "content": workload[i]["system"]},
+                    {"role": "user", "content": workload[i]["prompt"]},
+                ],
+            }
+            for i in val
+        }
+    else:
+        if a.role == "generator":
+            val = [i for i in val if not i.endswith("__planner")]
+        rows = {r["id"]: r for r in map(json.loads, Path(a.data).read_text("utf-8").splitlines())}
+        for r in rows.values():
+            if "schema_id" not in r:  # planner rows carry it only in family "planner:<schema>"
+                r["schema_id"] = r["family"].split(":", 1)[1]
     missing = [i for i in val if i not in rows]
     if missing:
         raise SystemExit(f"{len(missing)} validation ids not in the data file")

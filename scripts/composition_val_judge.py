@@ -29,6 +29,7 @@ def main() -> None:
     p.add_argument("--requests", default="bench/composition/main-ready-v1/requests.jsonl")
     p.add_argument("--data", default="results/composition-main-training-v2/train.jsonl")
     p.add_argument("--split", default="results/composition-main-training-v2/split.json")
+    p.add_argument("--teacher-out", default="runs/composition-ft-v1/eval/val-teacher.judged.jsonl")
     a = p.parse_args()
     if bool(a.generated) == a.teacher:
         raise SystemExit("give a generated file or --teacher, not both")
@@ -36,12 +37,13 @@ def main() -> None:
     requests = {r["id"]: r for r in map(json.loads, Path(a.requests).read_text("utf-8").splitlines())}
     if a.teacher:
         val = json.loads(Path(a.split).read_text("utf-8"))["validation"]
+        val = [i for i in val if not i.endswith("__planner")]  # generator rows only
         data = {r["id"]: r for r in map(json.loads, Path(a.data).read_text("utf-8").splitlines())}
         answers = [
             {"id": i, "schema_id": data[i]["schema_id"], "finish": "stop", "text": data[i]["completion"]}
             for i in val
         ]
-        out = Path("runs/composition-ft-v1/eval/val-teacher.judged.jsonl")
+        out = Path(a.teacher_out)
     else:
         answers = [json.loads(x) for x in a.generated.read_text("utf-8").splitlines() if x.strip()]
         out = a.generated.with_suffix(".judged.jsonl")
