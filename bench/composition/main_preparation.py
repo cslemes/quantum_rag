@@ -97,10 +97,22 @@ def _rows(path):
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
 
 
+def _line_ending_shas(path):
+    """sha256 of the file as read, with LF endings and with CRLF endings.
+
+    The recorded hashes were taken on a Windows checkout where some files had CRLF and others LF
+    (core.autocrlf); a fresh clone has LF everywhere (.gitattributes). Line endings are not
+    content, so any of the three spellings matches; any other byte change still fails.
+    """
+    raw = Path(path).read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    return {hashlib.sha256(b).hexdigest() for b in (raw, lf, lf.replace(b"\n", b"\r\n"))}
+
+
 def _check_hashes(base, hashes):
     for name, expected in hashes.items():
         target = (base / name).resolve()
-        if not target.is_relative_to(base.resolve()) or _sha(target) != expected:
+        if not target.is_relative_to(base.resolve()) or expected not in _line_ending_shas(target):
             raise ValueError(f"Source/artifact hash mismatch: {name}")
 
 

@@ -32,6 +32,10 @@ def test_prepared_bundle_rejects_modified_requests(tmp_path, monkeypatch):
 
     from bench.composition.main_preparation import prepare_main, verify_main
 
+    candidates = ROOT / "results/composition-main-offline-v2/candidates.jsonl"
+    if not candidates.exists():  # 13 MB data artifact, not in git (see README, data artifacts)
+        pytest.skip(f"data artifact missing: {candidates.relative_to(ROOT)}")
+
     output = tmp_path / "ready"
     prepared = prepare_main(output)
     assert prepared["counts"] == {"all": 2400, "new": 2200, "calibration": 96, "remainder": 2104}
