@@ -1,131 +1,153 @@
-# Quantum-RAG (`qcagent`)
-### Síntese Verificada de Circuitos Quânticos Assistida por IA
+# Agente com Loop de Validação Executável e RAG Versionado para Síntese de Circuitos Quânticos com um Modelo de 1,5B
 
-> **Projeto de Especialização em Inteligência Artificial — PUC-Rio**  
-> **Autor:** Cristiano da Silva Lemes  
-> **Licença:** Apache-2.0
+#### Aluno: [Cristiano da Silva Lemes](https://github.com/cslemes)
+#### Orientador(a): a definir
 
 ---
 
-## 1. Visão Geral
+Trabalho apresentado ao curso [GenAI e LLM MASTER](https://ica.ele.puc-rio.br/cursos/ia-generativa-large-language-models/) como pré-requisito para conclusão de curso e obtenção de crédito na disciplina "Projetos de Sistemas Inteligentes de Apoio à Decisão".
 
-O **Quantum-RAG** (`qcagent`) é um sistema autônomo para síntese, validação e reparo iterativo de circuitos quânticos em **Qiskit** a partir de descrições em linguagem natural e asserções verificáveis.
+- [Link para o código](https://github.com/cslemes/quantum_rag).
 
-Diferente de abordagens genéricas de geração de código onde a corretude depende de testes manuais ou de avaliações subjetivas (*LLM-as-judge*), este projeto explora uma propriedade fundamental da computação quântica: **a existência de oráculos matemáticos determinísticos e automatizáveis**.
-
-### Princípios Fundamentais
-1. **Determinismo Estrito na Verificação:** Nenhum modelo de linguagem atua no caminho de julgamento ou veredito. Todo circuito é validado por execução isolada e simulação física.
-2. **Cascata em 4 Camadas:**
-   - **Camada 1 (Sintática/Estrutural):** Parsing AST, execução segura em sandbox, e transpilação para a topologia alvo.
-   - **Camada 2 (Semântica Exata):** Equivalência unitária (`Operator(qc).equiv()`), comparação de statevectors ou validação contra oráculo de asserção.
-   - **Camada 3 (Estatística/Distribuição):** Medição de fidelidade, dispersão de autoestados e suporte de base.
-   - **Camada 4 (Recursos de Hardware):** Limites de profundidade, contagem de portas de 2 qubits (CX/CZ) e compatibilidade com `coupling_map`.
-3. **Loop de Diagnóstico e Reparo:** Falhas estruturadas geram mensagens de erro direcionadas (erros de API acionam re-recuperação no RAG; erros lógicos acionam reescrita semântica; excesso de portas aciona otimização).
-4. **Relatório de Garantia Honesto:** O sistema declara explicitamente o que foi verificado, como foi verificado e, crucialmente, **o que NÃO foi verificado** (evitando falsa sensação de segurança quando não há asserção formal).
+- Trabalhos relacionados:
+    - [Qiskit HumanEval: An Evaluation Benchmark For Quantum Code Generative Models](https://arxiv.org/abs/2406.14712).
+    - [Qiskit Code Assistant: Training LLMs for generating Quantum Computing Code](https://arxiv.org/abs/2405.19495).
+    - [QuanBench: Benchmarking Quantum Code Generation with Large Language Models](https://arxiv.org/abs/2510.16779).
 
 ---
 
-## 2. Estrutura do Repositório
+### Resumo
 
-```
-Quantum-RAG/
-├── src/qcagent/           # Código-fonte principal
-│   ├── assertions/        # Gramática e avaliador de asserções reference-free
-│   ├── distill/           # Seleção de famílias e exportação de datasets de treino
-│   ├── llm/               # Clientes (Ollama, Anthropic, OpenAI, Groq) com contagem de tokens
-│   ├── nodes/             # Grafo de estados (planner, retriever, generator, critic)
-│   ├── retrieval/         # RAG híbrido (BM25 + Qdrant) com metadados versionados de API
-│   ├── ui/                # Interface interativa (FastAPI + HTMX)
-│   └── validators/        # Execução isolada, transpilação e simulação determinística
-│
-├── bench/                 # Suíte de regressão e medição
-│   ├── oracles/           # Implementações independentes de oráculos matemáticos
-│   ├── tasks/             # 120 tarefas (60 canônicas + 60 perturbadas) divididas em 4 tiers
-│   └── runner.py          # Runner determinístico com run_id, sementes e persistência JSONL
-│
-├── docs/
-│   ├── relatorio/         # 🎓 Relatório Final da Especialização (PUC-Rio)
-│   │   ├── 00-esqueleto.md       # Estrutura mestra do documento
-│   │   ├── 05-resultados.md      # Capítulo 5: Resultados Medidos e Baselines
-│   │   ├── 06-achados.md         # Capítulo 6: Achados de Engenharia (F1 a F28)
-│   │   ├── bibliografia.md       # Referências bibliográficas completas
-│   │   └── glossario.md          # Glossário de termos e desambiguações
-│   │
-│   └── archive/           # 📦 Histórico e snapshots arquivados
-│       ├── estado-e-aprendizados.md      # Snapshot histórico da migração v1→v2
-│       ├── roteiro-orientador-v2.md      # Roteiro histórico de orientação
-│       ├── reference-pitch-v1.md         # Pitch conceitual original (Ago/2026)
-│       └── distill-family-selection-v1.md
-│
-├── specs/001-qcircuit-agent/ # Especificações técnicas de engenharia
-│   ├── spec.md                   # Requisitos e escopo do produto v2
-│   ├── plan.md                   # Plano de arquitetura técnica
-│   ├── data-model.md             # Modelos de dados e contratos Pydantic
-│   ├── research.md               # Log de decisões de design (D1 a D...)
-│   ├── report-notes.md           # Caderno de laboratório e notas append-only
-│   ├── distill-family-selection-v2.md # Seleção de famílias para destilação QLoRA
-│   └── training-handoff.md       # Runbook de treinamento de adaptadores em GPU local
-│
-├── configs/               # Arquivos de configuração de rodadas (Groq, OpenAI, Ollama, etc.)
-├── config.yaml            # Configuração padrão ativa para `make eval`
-├── generator_profiles.yaml# Definição e pinagem de perfis de modelos (temperaturas, URLs)
-├── Makefile               # Automação de tarefas
-└── pyproject.toml         # Dependências do projeto (gerenciadas via uv)
-```
+Modelos de linguagem geram código Qiskit plausível, mas frequentemente errado: usam APIs removidas entre versões e produzem circuitos que executam sem implementar a operação pedida. Este trabalho constrói um agente (`qcagent`) que transforma um enunciado em linguagem natural num circuito Qiskit 1.2.4 e só o aceita depois de verificá-lo de forma determinística: execução isolada, transpilação e comparação analítica do operador do circuito com a operação pedida. Nenhum modelo de linguagem participa do veredito.
 
----
+O agente é um grafo LangGraph com quatro etapas: planejador (extrai requisitos verificáveis do enunciado), recuperador (RAG híbrido sobre a documentação do Qiskit 1.2.4, num índice Qdrant com versão fixada), gerador e verificador. A restrição central do projeto é usar o menor modelo possível: Qwen2.5-Coder-1.5B-Instruct, ajustado com QLoRA numa GPU de 8 GB.
 
-## 3. Instalação e Execução
+Num conjunto de 120 enunciados de validação (24 contratos de circuito, 5 enunciados cada, nunca vistos no treino), o modelo base de 1,5B não produz nenhum circuito correto de ponta a ponta (0/120; o planejador recusa 70 enunciados). O mesmo modelo, ajustado por destilação de um professor verificado, chega a 90/120 (ft-v3; a rodada ft-v4 está em avaliação), usando o próprio planejador, o recuperador e o gerador. Os ganhos vieram tanto de dados quanto de código: respostas canônicas determinísticas para os contratos difíceis, uma pequena biblioteca de blocos reversíveis importável pelo código gerado e recuperação da largura do circuito a partir do texto do planejador.
 
-### Pré-requisitos
-- Python 3.11
-- [`uv`](https://docs.astral.sh/uv/) instalado
-- Docker e Docker Compose (para o container do Qdrant e ambiente isolado)
+### Abstract
 
-### Instalação
+Language models write plausible but often wrong Qiskit code: deprecated APIs and circuits that run without implementing the requested operation. This work builds an agent (`qcagent`) that turns a natural-language statement into a Qiskit 1.2.4 circuit and accepts it only after deterministic verification (sandboxed execution, transpilation, and analytic comparison of the circuit operator with the requested operation); no language model takes part in the verdict. The agent is a LangGraph pipeline (planner, versioned hybrid RAG over the Qiskit 1.2.4 documentation, generator, verifier) running on the smallest practical model, Qwen2.5-Coder-1.5B-Instruct, fine-tuned with QLoRA on an 8 GB GPU. On 120 held-out validation statements (24 circuit contracts), the base 1.5B model solves 0/120 end to end; the distilled model solves 90/120 (ft-v3; the ft-v4 round is being evaluated).
+
+### 1. Introdução
+
+Gerar código quântico com LLMs tem dois problemas que se somam. O primeiro é a deriva de API: o Qiskit mudou bastante entre as versões 0.x e 1.x, e modelos treinados em código antigo usam funções que não existem mais (Wang et al., 2024; Guo et al., 2025). O segundo é o problema do oráculo (Barr et al., 2015): em código comum, saber se a saída está correta exige testes escritos à mão ou um juiz subjetivo. Em circuitos pequenos isso não acontece: a operação implementada por um circuito é uma matriz que pode ser calculada e comparada exatamente com a pedida.
+
+O projeto explora essa propriedade. Em vez de confiar no modelo ou num segundo modelo como juiz, o agente verifica cada circuito por simulação e devolve diagnósticos estruturados ao gerador quando algo falha. A segunda pergunta do trabalho é até onde um modelo pequeno, executável localmente, chega nesse cenário. Por isso a restrição é corrigir o modelo de 1,5B com treino, dados e código, nunca trocá-lo por um maior.
+
+### 2. Modelagem
+
+**Arquitetura do agente** (`src/qcagent/`):
+
+1. **Planejador** (`nodes/planner.py`): converte o enunciado em requisitos verificáveis (largura do circuito, asserções). Rejeita enunciados insatisfazíveis.
+2. **Recuperador** (`retrieval/`): busca híbrida (densa + esparsa) na documentação do Qiskit 1.2.4, indexada no Qdrant com modelos de embedding e pontos com hash fixado, verificado antes e depois de cada avaliação.
+3. **Gerador** (`nodes/generator.py`): produz o código a partir do enunciado, dos requisitos e dos trechos recuperados.
+4. **Verificador** (`validators/`): cascata determinística executada num processo isolado. (a) estática: AST, execução e transpilação; (b) semântica: equivalência do operador no subespaço de entradas válidas, aceitando uma fase global; (c) recursos: profundidade e portas de dois qubits.
+
+**Benchmark de composição** (`bench/composition/`): 24 contratos paramétricos de circuitos (aritmética reversível, predicados com ancilla limpa, rotações controladas, excitações). Cada contrato tem uma referência construída independentemente (`main_references.py`) e um avaliador analítico. Foram geradas 2400 instâncias, com enunciados em português, e divididas antes de qualquer treino: 2279 de treino e 120 de validação (5 por contrato).
+
+**Destilação (QLoRA)**:
+
+- Professor: DeepSeek V4.1 Flash via API, cujas respostas foram aceitas apenas quando aprovadas pelo verificador (115/115 na validação).
+- Aluno: Qwen2.5-Coder-1.5B-Instruct, NF4, LoRA r=16/α=32, LR 2e-4, 2 épocas, lote efetivo 16, contexto até 12.800 tokens, RTX 3070 8 GB (cerca de 8 h por treino).
+- Multitarefa: um único adapter faz o papel de planejador e de gerador.
+
+**Iterações** (cada uma motivada por uma análise das falhas da anterior):
+
+| Rodada | Mudança | Motivo medido |
+|---|---|---|
+| ft-v2 | treino multitarefa (planejador + gerador) | o planejador base recusava 70/120 enunciados |
+| correção de código | recuperar a largura do circuito do texto do planejador | 15 respostas escreviam a largura só por extenso |
+| ft-v3 | uma resposta canônica por contrato, gerada por código, nos 7 contratos que falhavam | o professor usava de 11 a 29 construções diferentes por contrato e escrevia bits já decodificados |
+| ft-v4 | blocos reversíveis em `qcagent.kit`; o código gerado só chama as funções | o 1,5B corrompia auxiliares longas copiadas literalmente |
+
+### 3. Resultados
+
+Validação: 120 enunciados nunca usados no treino. Ponta a ponta = o próprio modelo faz o planejamento, o recuperador busca no índice fixado e o mesmo modelo gera o código, que precisa ser aprovado pelo verificador. Geração gulosa, primeira tentativa, pesos em bf16 via transformers.
+
+| Modelo (1,5B) | Planejador | Gerador (requisitos do professor) | **Ponta a ponta** |
+|---|---|---|---|
+| Base, sem ajuste | 50/120 | 2/115 | **0/120** |
+| ft-v2 (multitarefa) | 120/120* | 78/115 | **83/120** |
+| ft-v3 (respostas canônicas) | 120/120 | 90/115 | **90/120** |
+| ft-v4 (kit de blocos reversíveis) | em avaliação | em avaliação | **em avaliação** |
+| Professor (referência) | — | 115/115 | — |
+
+\* 105/120 antes da correção de código da largura.
+
+Na suíte original de 120 tarefas abertas (Bell, GHZ, QFT, Grover, QPE, QAOA, Hamiltonianos e topologia restrita), com loop de reparo, os modelos locais sem ajuste específico ficaram perto do piso: 7B com 4 a 7/120 e 1,5B com 0 a 1/120. Um ajuste genérico anterior (ft-v1) levou a primeira tentativa que compila de 18 para 109/120, mas o sucesso funcional ficou em 1/120. Os detalhes estão em `docs/relatorio/05-resultados.md`.
+
+**Limitações**:
+
+- Os 120 enunciados de validação também orientaram a escolha das iterações, então o número final é um pouco otimista. Uma medição única num conjunto novo, gerado com outra semente dos mesmos contratos, está planejada.
+- Os contratos de validação são os mesmos do treino, com parâmetros e enunciados novos. O resultado mede generalização dentro da família de contratos, não para tarefas quânticas arbitrárias.
+- A avaliação usa os pesos via transformers. A versão servida (GGUF/Ollama) ainda não foi medida.
+- O código gerado com `qcagent.kit` depende desse módulo para rodar fora do agente.
+
+### 4. Conclusões
+
+A verificação determinística tornou possível iterar com segurança: cada mudança foi medida pelo mesmo critério objetivo, sem juiz humano nem LLM. Com ela, um modelo de 1,5B, que sem ajuste não resolvia nenhum enunciado, passou a resolver 90 de 120 de ponta a ponta, rodando numa GPU de consumo.
+
+Os maiores ganhos não vieram de mais dados nem de um modelo maior. Vieram de tornar a tarefa mais fácil de aprender: uma única forma canônica por contrato, aritmética binária feita pelo Python em vez do modelo, e auxiliares reutilizáveis numa biblioteca em vez de copiadas a cada resposta. A lição prática é que, para modelos pequenos, a consistência dos dados de treino pesa mais que a quantidade.
+
+Na suíte aberta, com tarefas fora da família de treino, o modelo pequeno continua perto do piso. Ampliar a cobertura de contratos e medir num conjunto selado são os próximos passos.
+
+### 5. Referências
+
+- Barr, E. T.; Harman, M.; McMinn, P.; Shahbaz, M.; Yoo, S. *The Oracle Problem in Software Testing: A Survey.* IEEE Transactions on Software Engineering 41(5), 507–525, 2015.
+- Chen, M. et al. *Evaluating Large Language Models Trained on Code.* arXiv:2107.03374, 2021.
+- Dettmers, T.; Pagnoni, A.; Holtzman, A.; Zettlemoyer, L. *QLoRA: Efficient Finetuning of Quantized LLMs.* arXiv:2305.14314, 2023.
+- Dupuis, N. et al. *Qiskit Code Assistant: Training LLMs for generating Quantum Computing Code.* arXiv:2405.19495, 2024.
+- Guo, X.; Wang, M.; Zhao, J. *QuanBench: Benchmarking Quantum Code Generation with Large Language Models.* arXiv:2510.16779, 2025.
+- Hu, E. J. et al. *LoRA: Low-Rank Adaptation of Large Language Models.* arXiv:2106.09685, 2021.
+- Hui, B. et al. *Qwen2.5-Coder Technical Report.* arXiv:2409.12186, 2024.
+- Lewis, P. et al. *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.* NeurIPS, 2020.
+- Vishwakarma, S. et al. *Qiskit HumanEval: An Evaluation Benchmark For Quantum Code Generative Models.* arXiv:2406.14712, 2024.
+- Wang, C. et al. *LLMs Meet Library Evolution: Evaluating Deprecated API Usage in LLM-based Code Completion.* arXiv:2406.09834, 2024 (ICSE 2025).
+
+### 6. Instalação
+
+Pré-requisitos: Python 3.11, [`uv`](https://docs.astral.sh/uv/), Docker com Docker Compose e, para treino ou inferência local, GPU NVIDIA com 8 GB.
+
 ```bash
-# Sincronizar dependências e hooks de commit
-make install
-
-# Baixar revisões fixadas de modelos de embedding offline (fastembed)
-make models
+make install        # dependências (uv) e hooks
+make models         # baixa as revisões fixadas dos modelos de embedding (única etapa com rede)
+docker compose up -d qdrant
+make index          # indexa a documentação do Qiskit 1.2.4 no Qdrant
 ```
 
-### Comandos Rápidos
+Os pesos dos adapters (74 MB cada) e os conjuntos de treino (até 86 MB por arquivo) não estão no git; os manifests registram o sha256 de cada um. Para treinar e avaliar é preciso a imagem Docker com GPU (`quantum-composition-planner`) e o snapshot do modelo base `Qwen/Qwen2.5-Coder-1.5B-Instruct` no cache do Hugging Face.
+
+### 7. Como executar
+
 ```bash
-# Executar a suíte de testes unitários, contratuais e de integração (870+ testes)
-make test
-
-# Subir a interface gráfica (FastAPI + HTMX)
-make ui
-
-# Validar todos os 120 oráculos de forma independente
-make validate-oracles
-
-# Executar a suíte completa de regressão com o modelo configurado em config.yaml
-make eval
-
-# Avaliar apenas a recuperação do RAG (recall@8 e MRR sobre queries de teste)
-make eval-retrieval
+make test                                              # testes unitários, de contrato e de integração
+make ui                                                # interface web em http://localhost:8000
+make run TASK=bench/tasks/t1_primitives/ghz_3q.json    # uma tarefa pelo grafo, com o perfil local
+make eval                                              # suíte de 120 tarefas com o modelo de config.yaml
 ```
 
+Treino e avaliação do modelo de composição (dentro dos containers; `DS` = `results/composition-main-training-multitask-v3`):
+
+```bash
+# treino QLoRA (cerca de 8 h numa RTX 3070)
+python scripts/train_qlora.py --train $DS/train.jsonl --frozen-split $DS/split.json     --frozen-split-sha256 <sha do split> --base <snapshot do Qwen2.5-Coder-1.5B-Instruct>     --max-len 12800 --grad-accum 16 --epochs 2 --lr 0.0002 --rank 16 --alpha 32 --out runs/composition-ft-v4
+
+# planejador e gerador nos enunciados de validação
+python scripts/composition_val_generate.py --role planner   --adapter runs/composition-ft-v4/adapter-best ... --out runs/.../plan-tuned.jsonl
+python scripts/composition_val_generate.py --role generator --adapter runs/composition-ft-v4/adapter-best ... --out runs/.../gen-tuned.jsonl
+python scripts/composition_val_judge_planner.py runs/.../plan-tuned.jsonl
+python scripts/composition_val_judge.py runs/.../gen-tuned.jsonl
+
+# ponta a ponta: respostas do próprio planejador -> nó planejador -> recuperador fixado -> gerador
+python scripts/composition_e2e_prompts.py --answers runs/.../plan-tuned.jsonl --out runs/.../e2e/prompts-tuned
+```
+
+Os resultados de cada rodada (respostas geradas, vereditos e resumo) estão em `runs/composition-ft-v*/eval` e `runs/composition-ft-v*/e2e`. A descrição técnica completa do sistema está em [docs/visao-geral-tecnica.md](docs/visao-geral-tecnica.md).
+
 ---
 
-## 4. O Benchmark de 120 Tarefas
+Matrícula: 252.100.246
 
-O sistema é avaliado contra 120 tarefas calibradas e verificadas por construção independente:
-- **T1 — Primitivas (18 tarefas):** Bell, GHZ, W-state, QFT, Deutsch-Jozsa, Aritmética Booleana Reversível.
-- **T2 — Algoritmos (18 tarefas):** Bernstein-Vazirani, Simon, Grover, QPE, QAOA MaxCut, VQE $H_2$.
-- **T3 — Formulação Hamiltoniana (12 tarefas):** Ising ponderado, acoplamentos multicorpo, QUBO $\to$ Ising.
-- **T4 — Hardware Restrito (12 tarefas):** Subconjuntos dos tiers anteriores mapeados sob topologia restrita (`linear_5`).
-- **60 Variantes Perturbadas:** Tarefas com perturbações semânticas que impedem memorização trivial por modelos de linguagem.
+Pontifícia Universidade Católica do Rio de Janeiro
 
----
-
-## 5. Destilação e Fine-Tuning Local (QLoRA)
-
-O projeto investiga o alinhamento de modelos compactos de código (**Qwen2.5-Coder 1.5B**) através de destilação supervisionada (QLoRA):
-- Geração de dados sintéticos verificados via oráculos matemáticos usando modelos de fronteira como professores.
-- Treinamento local via adaptadores LoRA (4-bit bitsandbytes em GPU de 8 GB).
-- Fusão e quantização GGUF para inferência no Ollama (`runs/ft-v1`, `runs/ft-v2`).
-- Comparação direta de desempenho contra modelos base e modelos 7B sob penalidade de repetição.
+Curso de Pós Graduação *Inteligência Artificial Generativa & Large Language Models*
