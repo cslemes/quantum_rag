@@ -70,7 +70,22 @@ de função — eram instrumento de medida, viraram garantia contra degradação
 ### 1.5 Contribuições
 
 1. O sistema
-2. A suíte de 120 tarefas com referências verificadas independentemente
+2. **Um método de construção de referências, medido numa suíte de 120 tarefas.** A construção independente em dupla de
+   cada referência pegou **cinco erros de método** durante a construção das 120 referências. **Nenhuma taxa é afirmada:**
+   uma versão anterior deste item trazia "4,2%" e um intervalo de Wilson; foram retirados, porque o par numerador-
+   denominador nunca foi estabelecido, e o denominador foi removido de vez (nunca foi contado exatamente). Os cinco
+   erros se dividem em duas categorias que não se somam: o erro 5 foi pego **antes** de a referência ser commitada
+   (rendimento do processo, a melhor instância da lista); os outros quatro, na leitura do autor, em referências já
+   commitadas (qualidade do artefato; estado de commit não verificado no git). Ver o capítulo 6, §6.2 e §6.5, item 11.
+   **Não se afirma** ser o primeiro, o único, nem que nenhum outro
+   benchmark verifica de forma independente. O que se afirma é a diferença de método: o Qiskit HumanEval descreve revisão
+   por painel de especialistas e não descreve verificação independente das soluções de referência; o QuanBench validou
+   as referências com casos de teste contra os programas originais; nenhum dos dois é uma segunda construção
+   independente. **Largura da afirmação:** nos benchmarks examinados não encontramos descrição de construção dupla
+   independente das referências. Examinados: **três**, dois pelo texto (Qiskit HumanEval, QuanBench) e um só pelo
+   resumo (QCircuitBench, **não caracterizado**: o método dele não foi lido); mais a revisão de escopo de Merilehto,
+   que **não lista o QuanBench** e portanto é incompleta. Nada se afirma sobre os demais. (Fontes e limites:
+   `docs/relatorio/bibliografia.md`.)
 3. Os achados de engenharia (capítulo 6)
 
 ### 1.6 Estrutura do documento
@@ -85,7 +100,10 @@ produto, pode ser curta.*
 - Geração de código por LLM e seus modos de falha
 - *Test oracles* e o *oracle problem*
 - Deriva de API como causa de falha em código gerado
-- Ausência de benchmark público para geração de circuitos quânticos
+- Benchmarks públicos de geração de código quântico que **existem** (Qiskit HumanEval, QuanBench, QCircuitBench) e como
+  cada um estabelece a correção de suas referências, descritivamente e sem afirmar ausência
+  (`docs/relatorio/bibliografia.md`, resultado da área 4). *A redação anterior deste item, "ausência de benchmark
+  público para geração de circuitos quânticos", era falsa: foi afirmada sem busca e foi retirada em 2026-10-29 UTC.*
 
 **[PREENCHER]** Levantamento bibliográfico — é o que menos existe pronto hoje.
 
@@ -288,6 +306,8 @@ instâncias, todas de **estado ambiente herdado**.
   (F16 + F29: o par)
 - Reconhecer o padrão esperado não é evidência (cometido duas vezes)
 - N fontes de não-determinismo em série
+- **Uma medida bem medida do objeto errado** (instância movida para o capítulo, `docs/relatorio/06-achados.md`,
+  §6.5; escolha de instrumento, não julgamento de alegação).
 - Teste fora do regime de produção passa, por melhor que seja — e o regime
   tem de corresponder à pergunta, não só ao ambiente: o piso zero foi medido
   em produção, mas por replay, e a pergunta era independência (F19, F28)
@@ -415,9 +435,17 @@ uma rodada. [FONTE: `report-notes.md`, apêndice já escrito]
 
 ## Notas de preenchimento
 
-**O que já existe escrito**: capítulos 3, 4, 5, 6, 7 e os apêndices estão
-essencialmente prontos nos artefatos. É organização e redação de ligação, não
-redação nova.
+**O que já existe escrito — correção de 2026-10-29.** A redação anterior desta nota ("capítulos 3, 4, 5, 6, 7 e os
+apêndices essencialmente prontos nos artefatos") descrevia ponteiros como se fossem capítulos. Há arquivo de capítulo
+para **dois de oito**: o 5 (`specs/001-qcircuit-agent/relatorio-cap5-resultados.md`) e o 6
+(`docs/relatorio/06-achados.md`). Os capítulos **1, 2, 3, 4, 7 e 8 não têm arquivo**; seu conteúdo está apenas
+indicado neste esqueleto por `[FONTE: ...]`. (Verificado: a listagem de `specs/001-qcircuit-agent/` não tem arquivo
+desses capítulos; a de `docs/relatorio/` não pôde ser listada nesta sessão, e a ausência ali é a afirmação do autor; só o
+`06-achados.md` está confirmado nesse diretório, por leitura. A listagem fica não verificada até haver shell.)
+
+**Layout aprovado (2026-10-29), ainda não executado:** `docs/relatorio/`, um `NN-nome.md` por capítulo, e este
+esqueleto vira o índice nesse diretório. Exige um `git mv` do lado do host (o shell da sessão não escreve); fica
+retido até lá.
 
 **O que precisa ser escrito do zero**: capítulo 2 (contexto e bibliografia) e as
 seções de abertura e fechamento.

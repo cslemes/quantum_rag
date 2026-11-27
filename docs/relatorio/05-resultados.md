@@ -15,9 +15,13 @@ sistema em que foi medida: a build do servidor *e* o estado do código (corpus,
 correções que já tinham entrado). Nenhuma cifra de um estado anterior a uma
 correção aparece no presente: ou é rotulada como histórica, com a execução e o
 denominador, ou é re-derivada no estado vigente. A regra existe porque ela foi
-violada: ver o capítulo 6, §6.5, "Uma cifra interna de antes da correção". Durações
+violada: ver o capítulo 6, §6.5, "Um fato interno obsoleto, citado no presente". Durações
 têm dois nomes fixos, tempo de relógio e tempo de execução, e nunca aparecem sem
 um deles (§5.6).
+
+**Fuso horário.** Toda data neste relatório (capítulos 5 e 6 e as notas que eles citam) está em **UTC**, porque os
+registros de execução estão em UTC. Uma data em UTC−3 (a hora local do autor) pode ser um dia antes à noite; quando
+uma data local for inevitável, vem rotulada.
 
 ---
 
@@ -481,6 +485,60 @@ de C, E, F e G foram reexecutados no executor corrigido (*workers* novos) e o
 veredito estático (`parsed`, `executed`, `transpiled`, tipo de erro) coincide em
 todos. Nenhum número deste capítulo é reapresentado, e nenhum foi medido
 sabendo-se isto.
+
+---
+
+## 5.8 Cobertura do espaço de habilidades: 119 de 120
+
+Resultado do desenho dos dados de treino, apurado antes de qualquer geração. Não vem de nenhuma execução do
+gerador: vem do histograma de habilidades sobre os **enunciados** das 120 tarefas (`bench/skill_histogram.json`,
+v2; nenhum circuito de referência é aberto). Estado: sete famílias de treino aprovadas (permutações de qubits,
+estados de grafo/estabilizadores, energia de Hamiltoniano de Pauli, fase diagonal de Ising, Bernstein-Vazirani e
+Deutsch-Jozsa, QAOA p=1, QFT), 350 exemplos cada, 2.450 no total.
+
+| definição de adjacência | tarefas adjacentes a ao menos uma família (de 120) | tamanho dos compartimentos por nº de famílias adjacentes (0 / 1 / 2 / 3+) |
+|---|---|---|
+| estrita (habilidade principal da família nomeada no enunciado) | 101 | 19 / 59 / 34 / 8 |
+| geral (habilidade principal ou secundária) | **119** | 1 / 71 / 26 / 22 |
+
+**Duas leituras, ambas verdadeiras.**
+
+1. *O espaço de habilidades deste domínio é pequeno.* Sete famílias com oráculos de forma fechada tocam 119 dos 120
+   enunciados do *benchmark*. Um domínio em que a verificação é exata permite que quase todo o espaço seja coberto
+   por dados sintéticos verificáveis, e isso faz do conjunto de dados uma contribuição independente de o
+   treinamento funcionar ou não (condicionada a ele ser gerado, passar nos dois portões e ser publicado com sua
+   identidade).
+2. *Não existe controle fora da distribuição dentro deste *benchmark*, sob nenhuma definição.* Na definição geral o
+   compartimento 0 tem **uma** tarefa (`w_state_5q_perturbed`); isso **não é um controle**. Na definição estrita
+   há 19 tarefas no compartimento 0, mas elas são exatamente as quatro famílias não escolhidas (Grover 5, Simon 5,
+   estado W 5, somadores e lógica booleana reversível 4): uma diferença entre o compartimento 0 e o resto é
+   indistinguível de "essas quatro famílias são diferentes", e a rodada-base não pode resolver isso. Isto é
+   propriedade do objeto, não falha de desenho, e limita toda afirmação que o resultado do treinamento puder fazer:
+   a afirmação final é "treinado para a distribuição deste *benchmark*", não generalização para fora dela.
+
+**O que "tocar" quer dizer.** Adjacência é "o enunciado nomeia uma habilidade que a família ensina", medida por um
+léxico de expressões regulares escrito a partir desses mesmos 120 enunciados. Não é "treinar nesta família resolve a
+tarefa". E o léxico foi ajustado aos dados, de modo que parte do quão pequeno o espaço parece é consequência de
+como as habilidades foram nomeadas; outro léxico poderia contar de outro jeito.
+
+**Desenho de análise (registrado antes do treinamento, `distill-family-selection-v2.md`).** Compartimentos da
+análise primária: 0 / 1 / 2+ (n = 19 / 59 / 42, estrita); o desdobramento em quatro compartimentos é só descrição, e
+o colapso do 3+ (n = 8) foi registrado antes de qualquer dado. Desfecho primário da dose-resposta: a profundidade
+ordinal que a tentativa 1 alcança na cascata (não analisou / analisou mas não executou / executou mas não
+transpilou / transpilou mas falhou no semântico / passou), por tarefa, derivada de `error_history`; secundário:
+`compila@1`; o sucesso é só descrição, porque não tem denominador nessas taxas. `sigma_code` é o **controle
+negativo**: a fase 1 treina só prompts da tentativa 1 e nunca mostra ao modelo o formato de nova tentativa (erros
+anteriores e instrução de edição), de modo que se prevê que não se mova; plano entre compartimentos e antes/depois
+confirma que o treino alcançou o comportamento da tentativa 1 e não o reparo, e um movimento com a adjacência
+indica atribuição errada. O contraste com poder (compartimento 0 contra os demais) é o confundido, e o gradiente
+sem confusão (1 contra 2+) é o que não tem poder; se apontam para o mesmo lado, é evidência convergente fraca; se
+discordam, nada se afirma. Fragilidade registrada: a separação entre "não analisou" e "analisou mas não executou"
+depende do formato da mensagem de `SyntaxError`, e há uma auditoria proposta que funde os dois níveis se mais de
+5% forem atribuídos ao nível errado.
+
+> **[PENDENTE — verificação por máquina]** As contagens desta seção foram derivadas à mão a partir do histograma
+> (o *shell* da sessão estava bloqueado). `analysis/adjacency_bins.py` é a autoridade e deve reproduzi-las
+> (estrita 101: 19/59/34/8; geral 119: 1/71/26/22). Remover esta nota quando reproduzidas, ou corrigir os números.
 
 ---
 

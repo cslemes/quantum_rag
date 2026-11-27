@@ -1,3 +1,15 @@
+> # DEFASADO em 2026-10-30. Não usar para se orientar sobre o estado atual.
+>
+> Este snapshot descreve o projeto logo após a migração v1→v2 (2026-09-11). Pelo menos uma de suas afirmações é
+> **falsa hoje**: a tabela de §1 diz "US6 — Não iniciada", mas `src/qcagent/ui/app.py` e
+> `src/qcagent/ui/static/index.html` estão em `main` e há cinco cenários ensaiados em
+> `specs/001-qcircuit-agent/demo-runbook.md`. As demais linhas de §1 e a lista de §8 (US3, US4, US7 "não iniciadas")
+> **não foram reconferidas** e não devem ser lidas como atuais. Também ficaram de fora deste texto: a destilação
+> (experimento registrado de base contra ajustado, `specs/001-qcircuit-agent/distill-pilot-families.md`) e as execuções
+> C, E, F, G, F-prime e 7B-rp. Estado atual: `specs/001-qcircuit-agent/report-notes.md` (append-only) e os capítulos em
+> `docs/relatorio/`. O texto abaixo é mantido como estava, como registro histórico; um snapshot novo parte do
+> estado atual, não deste.
+
 # Estado do projeto e aprendizados
 
 **Feature**: `001-qcircuit-agent` | **Período**: 11/08/2026 – presente

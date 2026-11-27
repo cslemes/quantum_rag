@@ -1,0 +1,142 @@
+[
+ {
+  "id": "e60608a8ff3d0fe7",
+  "family": "qubit_permutation",
+  "model": "qwen2.5-coder:1.5b",
+  "prompt_eval": 7585,
+  "done": "stop",
+  "eval": 88,
+  "text": "```python\nfrom qiskit import QuantumCircuit, ParameterVector\n\n# Define the permutation pattern\npattern = [2, 4, 3, 0, 1]\n\n# Create a quantum circuit with 3 qubits\nqc = QuantumCircuit(3)\n\n# Apply the permutation gate\nfor i in range(len(pattern)):\n    qc.cx(i, pattern[i])\n\n# Draw the circuit\nqc.draw()\n```",
+  "exact": false
+ },
+ {
+  "id": "e60608a8ff3d0fe7",
+  "family": "qubit_permutation",
+  "model": "qwen2.5-coder-ft:1.5b-v1",
+  "prompt_eval": 7585,
+  "done": "stop",
+  "eval": 30,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\nqc.swap(0, 1)\n```",
+  "exact": false
+ },
+ {
+  "id": "3c00240cd4c97815",
+  "family": "graph_state",
+  "model": "qwen2.5-coder:1.5b",
+  "prompt_eval": 6888,
+  "done": "stop",
+  "eval": 188,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\n# Define the number of qubits\nn_qubits = 5\n\n# Define the breakpoints and coefficients for the piecewise polynomial Pauli rotations\nbreakpoints = [0, 2]\ncoeffs = [[0, -1.2], [-1, 1, 3]]\n\n# Create a QuantumCircuit with the specified number of qubits\nqc = QuantumCircuit(n_qubits)\n\n# Apply Hadamard gates to all qubits\nfor i in range(n_qubits):\n    qc.h(i)\n\n# Append the PiecewisePolynomialPauliRotations gate to the circuit\npoly_r = PiecewisePolynomialPauliRotations(num_state_qubits=n_qubits, breakpoints=breakpoints, coeffs=coeffs)\nqc.append(poly_r.to_instruction(), list(range(qc.num_qubits)))\n\n# Draw the circuit\nqc.draw()\n```",
+  "exact": false
+ },
+ {
+  "id": "3c00240cd4c97815",
+  "family": "graph_state",
+  "model": "qwen2.5-coder-ft:1.5b-v1",
+  "prompt_eval": 6888,
+  "done": "stop",
+  "eval": 80,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(5)\n\nfor i in range(5):\n    qc.h(i)\n\nedges = [(0, 2), (1, 3), (1, 4), (2, 3), (2, 4)]\nfor i, j in edges:\n    qc.cz(i, j)\n```",
+  "exact": false
+ },
+ {
+  "id": "12f7137b8659c88d",
+  "family": "pauli_hamiltonian_energy",
+  "model": "qwen2.5-coder:1.5b",
+  "prompt_eval": 6499,
+  "done": "stop",
+  "eval": 116,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\n# Create a quantum circuit with 3 qubits\nqc = QuantumCircuit(3)\n\n# Apply the CU3 gate to the first two qubits\nqc.cu(np.pi/2, np.pi/4, np.pi/6, 0, 1)\n\n# Apply the CH gate to the last two qubits\nqc.ch(1, 2)\n\n# Apply a Hadamard gate to the first qubit\nqc.h(0)\n\n# Draw the circuit\nqc.draw()\n```",
+  "exact": false
+ },
+ {
+  "id": "12f7137b8659c88d",
+  "family": "pauli_hamiltonian_energy",
+  "model": "qwen2.5-coder-ft:1.5b-v1",
+  "prompt_eval": 6499,
+  "done": "stop",
+  "eval": 67,
+  "text": "```python\nimport numpy as np\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\nqc.h(0)\nqc.h(1)\nqc.cx(0, 2)\nqc.rz(np.arctan2(1.5, -1.75), 2)\n```",
+  "exact": false
+ },
+ {
+  "id": "968e60f595e99bce",
+  "family": "diagonal_phase_ising",
+  "model": "qwen2.5-coder:1.5b",
+  "prompt_eval": 9407,
+  "done": "stop",
+  "eval": 185,
+  "text": "```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.circuit.library import GroverOperator\n\n# Define the number of qubits\nn_qubits = 3\n\n# Create a quantum circuit with the specified number of qubits\nqc = QuantumCircuit(n_qubits)\n\n# Initialize the qubits to |0>\nqc.initialize([1 / np.sqrt(2), -1 / np.sqrt(2)], range(n_qubits))\n\n# Define the phase oracle\noracle = QuantumCircuit(n_qubits)\noracle.z(range(n_qubits))  # Good state is first qubit is |1>\n\n# Create the Grover operator\ngrover_op = GroverOperator(oracle, insert_barriers=True)\n\n# Apply the Grover operator to the quantum circuit\nqc.append(grover_op, range(n_qubits))\n\n# Draw the resulting circuit\nqc.draw(\"mpl\")\n```",
+  "exact": false
+ },
+ {
+  "id": "968e60f595e99bce",
+  "family": "diagonal_phase_ising",
+  "model": "qwen2.5-coder-ft:1.5b-v1",
+  "prompt_eval": 9407,
+  "done": "stop",
+  "eval": 220,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\n\n# Prepare uniform superposition\nfor i in range(3):\n    qc.h(i)\n\n# exp(-i * 1.25 * Z_0)\nqc.rz(2.5, 0)\n\n# exp(-i * (-1) * Z_0 Z_1)\nqc.cx(0, 1)\nqc.rz(-2.0, 1)\nqc.cx(0, 1)\n\n# exp(-i * (-1.75) * Z_0 Z_1 Z_2)\nqc.cx(0, 2)\nqc.cx(1, 2)\nqc.rz(-3.5, 2)\nqc.cx(1, 2)\nqc.cx(0, 2)\n\n# exp(-i * (-1.75) * Z_0 Z_2)\nqc.cx(0, 2)\nqc.rz(-3.5, 2)\nqc.cx(0, 2)\n```",
+  "exact": false
+ },
+ {
+  "id": "25a8e43a560b73da",
+  "family": "kickback_bv_dj",
+  "model": "qwen2.5-coder:1.5b",
+  "prompt_eval": 9070,
+  "done": "stop",
+  "eval": 185,
+  "text": "```python\nfrom qiskit import QuantumCircuit, H, X, Z, CNOT, CX, Measure\n\n# Define the number of qubits\nn_qubits = 3\n\n# Create a quantum circuit with the specified number of qubits\nqc = QuantumCircuit(n_qubits)\n\n# Apply Hadamard gates to all qubits\nfor i in range(n_qubits):\n    qc.h(i)\n\n# Apply Pauli X gate to the first qubit\nqc.x(0)\n\n# Apply phase kickback (Z gate) to the second qubit\nqc.z(1)\n\n# Apply controlled-X gate between the first and second qubits\nqc.cx(0, 1)\n\n# Apply Hadamard gates to all qubits again\nfor i in range(n_qubits):\n    qc.h(i)\n\n# Measure all qubits\nqc.measure_all()\n\nprint(qc)\n```",
+  "exact": false
+ },
+ {
+  "id": "25a8e43a560b73da",
+  "family": "kickback_bv_dj",
+  "model": "qwen2.5-coder-ft:1.5b-v1",
+  "prompt_eval": 9070,
+  "done": "stop",
+  "eval": 141,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\n\n# Prepare ancilla qubit 2 in |-> state\nqc.x(2)\nqc.h(2)\n\n# Put input qubits 0 and 1 into uniform superposition\nqc.h(0)\nqc.h(1)\n\n# Oracle for f(x) = s\u00b7x mod 2 XOR 1, with s = 3 (bits: s_0=0, s_1=1)\nqc.cx(1, 2)\nqc.x(2)\n\n# Apply Hadamard to every input qubit\nqc.h(0)\nqc.h(1)\n```",
+  "exact": false
+ },
+ {
+  "id": "178c8c46fd1f3588",
+  "family": "qaoa_p1",
+  "model": "qwen2.5-coder:1.5b",
+  "prompt_eval": 7810,
+  "done": "stop",
+  "eval": 135,
+  "text": "```python\nfrom qiskit import QuantumCircuit, Aer, execute\nimport numpy as np\n\n# Define the cost operator\ncost_operator = SparsePauliOp([\"ZZII\", \"IIZZ\", \"ZIIZ\"])\n\n# Create the QAOA ansatz circuit\nqc = QuantumCircuit(4)\nqc.append(qaoa_ansatz(cost_operator, reps=3), [0, 1, 2, 3])\n\n# Simulate the circuit\nsimulator = Aer.get_backend('qasm_simulator')\njob = execute(qc, simulator)\nresult = job.result()\n\n# Print the result\nprint(result.get_counts())\n```",
+  "exact": false
+ },
+ {
+  "id": "178c8c46fd1f3588",
+  "family": "qaoa_p1",
+  "model": "qwen2.5-coder-ft:1.5b-v1",
+  "prompt_eval": 7810,
+  "done": "stop",
+  "eval": 163,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(4)\n\n# Initial state |0...0> -> uniform superposition\nfor i in range(4):\n    qc.h(i)\n\n# Cost layer: exp(-i * gamma * sum_edges Z_i Z_j)\ngamma = 1.0\nedges = [(0, 2), (0, 3), (1, 2)]\nfor i, j in edges:\n    qc.rzz(2 * gamma, i, j)\n\n# Mixer layer: exp(-i * beta * sum_qubits X_i) = RX(2*beta) on each qubit\nbeta = 0.8\nfor i in range(4):\n    qc.rx(2 * beta, i)\n```",
+  "exact": false
+ },
+ {
+  "id": "aaab807116aaf484",
+  "family": "qft",
+  "model": "qwen2.5-coder:1.5b",
+  "prompt_eval": 4914,
+  "done": "stop",
+  "eval": 164,
+  "text": "```python\nfrom qiskit import QuantumCircuit\n\n# Create a quantum circuit with 2 qubits\nqc = QuantumCircuit(2)\n\n# Apply Hadamard gates to both qubits\nfor i in range(2):\n    qc.h(i)\n\n# Apply controlled-U1 (or Z) gates and a layer of Swap gates\nqc.cx(0, 1)\nqc.z(0)\nqc.swap(0, 1)\nqc.z(0)\nqc.cx(0, 1)\n\n# Apply inverse QFT to the first qubit\nqc.h(0)\nqc.barrier()\n\n# Apply inverse QFT to the second qubit\nqc.h(1)\nqc.barrier()\n\n# Measure the qubits\nqc.measure_all(inplace=True)\n\nprint(qc.draw())\n```",
+  "exact": false
+ },
+ {
+  "id": "aaab807116aaf484",
+  "family": "qft",
+  "model": "qwen2.5-coder-ft:1.5b-v1",
+  "prompt_eval": 4914,
+  "done": "stop",
+  "eval": 73,
+  "text": "```python\nimport numpy as np\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(2)\n\n# Inverse QFT on logical qubits (q0=LSB, q1=MID)\nqc.h(1)\nqc.cp(-np.pi / 2, 0, 1)\nqc.h(0)\n```",
+  "exact": false
+ }
+]

@@ -1,0 +1,1099 @@
+{
+ "approved_families": [
+  "qubit_permutation",
+  "stabilizer_graph_states",
+  "pauli_hamiltonian_energy",
+  "diagonal_phase_ising",
+  "kickback_bv_dj",
+  "qaoa_p1",
+  "qft"
+ ],
+ "strict": {
+  "kind": "strict",
+  "tasks": 120,
+  "union": 101,
+  "bin_sizes": {
+   "0": 19,
+   "1": 59,
+   "2": 34,
+   "3+": 8
+  },
+  "bins": {
+   "0": [
+    "grover_3q",
+    "grover_3q_perturbed",
+    "grover_4q",
+    "grover_4q_perturbed",
+    "grover_5q",
+    "reversible_boolean4_8q",
+    "reversible_full_adder_5q",
+    "reversible_half_adder_4q",
+    "reversible_half_adder_4q_perturbed",
+    "simon_10q",
+    "simon_10q_perturbed",
+    "simon_6q",
+    "simon_6q_perturbed",
+    "simon_8q",
+    "w_state_3q",
+    "w_state_3q_perturbed",
+    "w_state_5q",
+    "w_state_5q_perturbed",
+    "w_state_8q"
+   ],
+   "1": [
+    "bell_phi_minus_2q",
+    "bell_phi_minus_2q_perturbed",
+    "bell_phi_plus_2q",
+    "bell_phi_plus_2q_perturbed",
+    "bell_psi_plus_2q",
+    "bv_4q",
+    "bv_4q_perturbed",
+    "bv_5q",
+    "bv_6q",
+    "bv_6q_perturbed",
+    "dj_balanced_4q",
+    "dj_balanced_4q_perturbed",
+    "dj_balanced_6q",
+    "dj_constant_4q",
+    "field_coupling_linear5_local",
+    "field_coupling_linear5_local_perturbed",
+    "field_coupling_linear5_scattered",
+    "ghz_3q",
+    "ghz_3q_perturbed",
+    "ghz_5q",
+    "ghz_5q_perturbed",
+    "ghz_8q",
+    "ghz_8q_perturbed",
+    "ghz_linear5_endpoints",
+    "ghz_linear5_endpoints_perturbed",
+    "ghz_linear5_full",
+    "ghz_linear5_mixed",
+    "ghz_linear5_scattered_even",
+    "ghz_linear5_scattered_even_perturbed",
+    "grover_5q_perturbed",
+    "ising_field_coupling_3q",
+    "ising_field_coupling_4q",
+    "ising_field_coupling_4q_perturbed",
+    "ising_field_coupling_5q",
+    "ising_linear5_distance2",
+    "ising_linear5_distance2_perturbed",
+    "ising_linear5_endpoints",
+    "ising_linear5_endpoints_perturbed",
+    "ising_linear5_local",
+    "ising_linear5_mixed",
+    "ising_mixed_body_4q",
+    "ising_mixed_body_4q_perturbed",
+    "ising_zzz_3q",
+    "ising_zzz_3q_perturbed",
+    "ising_zzzz_4q",
+    "qaoa_maxcut_3q_perturbed",
+    "qaoa_maxcut_4q_perturbed",
+    "qpe_4q_perturbed",
+    "qubo_ising_3var",
+    "qubo_ising_3var_perturbed",
+    "qubo_ising_4var",
+    "qubo_ising_5var",
+    "qubo_ising_5var_perturbed",
+    "reversible_full_adder_5q_perturbed",
+    "simon_8q_perturbed",
+    "zstring_linear5_full_chain",
+    "zstring_linear5_full_chain_perturbed",
+    "zstring_linear5_scattered",
+    "zstring_linear5_scattered_perturbed"
+   ],
+   "2": [
+    "bv_5q_perturbed",
+    "dj_balanced_6q_perturbed",
+    "dj_constant_4q_perturbed",
+    "field_coupling_linear5_scattered_perturbed",
+    "ghz_linear5_mixed_perturbed",
+    "ising_field_coupling_3q_perturbed",
+    "ising_linear5_local_perturbed",
+    "ising_weighted_maxcut_3q",
+    "ising_weighted_maxcut_3q_perturbed",
+    "ising_weighted_maxcut_4q",
+    "ising_weighted_maxcut_4q_perturbed",
+    "ising_weighted_maxcut_5q",
+    "qaoa_maxcut_3q",
+    "qaoa_maxcut_4q",
+    "qaoa_maxcut_5q",
+    "qft_3q",
+    "qft_3q_perturbed",
+    "qft_5q",
+    "qft_5q_perturbed",
+    "qft_8q",
+    "qft_8q_perturbed",
+    "qpe_4q",
+    "qpe_5q",
+    "qpe_5q_perturbed",
+    "qpe_6q",
+    "qpe_6q_perturbed",
+    "qubo_ising_4var_perturbed",
+    "reversible_boolean4_8q_perturbed",
+    "vqe_h2_r055",
+    "vqe_h2_r055_perturbed",
+    "vqe_h2_r075",
+    "vqe_h2_r075_perturbed",
+    "vqe_h2_r130",
+    "w_state_8q_perturbed"
+   ],
+   "3+": [
+    "bell_psi_plus_2q_perturbed",
+    "ghz_linear5_full_perturbed",
+    "ising_field_coupling_5q_perturbed",
+    "ising_linear5_mixed_perturbed",
+    "ising_weighted_maxcut_5q_perturbed",
+    "ising_zzzz_4q_perturbed",
+    "qaoa_maxcut_5q_perturbed",
+    "vqe_h2_r130_perturbed"
+   ]
+  },
+  "adjacent_families": {
+   "bell_phi_minus_2q": [
+    "stabilizer_graph_states"
+   ],
+   "bell_phi_minus_2q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "bell_phi_plus_2q": [
+    "stabilizer_graph_states"
+   ],
+   "bell_phi_plus_2q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "bell_psi_plus_2q": [
+    "stabilizer_graph_states"
+   ],
+   "bell_psi_plus_2q_perturbed": [
+    "qft",
+    "qubit_permutation",
+    "stabilizer_graph_states"
+   ],
+   "bv_4q": [
+    "kickback_bv_dj"
+   ],
+   "bv_4q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "bv_5q": [
+    "kickback_bv_dj"
+   ],
+   "bv_5q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation"
+   ],
+   "bv_6q": [
+    "kickback_bv_dj"
+   ],
+   "bv_6q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_4q": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_4q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_6q": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_6q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation"
+   ],
+   "dj_constant_4q": [
+    "kickback_bv_dj"
+   ],
+   "dj_constant_4q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation"
+   ],
+   "field_coupling_linear5_local": [
+    "diagonal_phase_ising"
+   ],
+   "field_coupling_linear5_local_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "field_coupling_linear5_scattered": [
+    "diagonal_phase_ising"
+   ],
+   "field_coupling_linear5_scattered_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "ghz_3q": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_3q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_5q": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_5q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_8q": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_8q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_endpoints": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_endpoints_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_full": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_full_perturbed": [
+    "qft",
+    "qubit_permutation",
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_mixed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_mixed_perturbed": [
+    "qubit_permutation",
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_scattered_even": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_scattered_even_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "grover_3q": [],
+   "grover_3q_perturbed": [],
+   "grover_4q": [],
+   "grover_4q_perturbed": [],
+   "grover_5q": [],
+   "grover_5q_perturbed": [
+    "qubit_permutation"
+   ],
+   "ising_field_coupling_3q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_3q_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "ising_field_coupling_4q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_4q_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_5q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_5q_perturbed": [
+    "diagonal_phase_ising",
+    "qft",
+    "qubit_permutation"
+   ],
+   "ising_linear5_distance2": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_distance2_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_endpoints": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_endpoints_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_local": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_local_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "ising_linear5_mixed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_mixed_perturbed": [
+    "diagonal_phase_ising",
+    "qft",
+    "qubit_permutation"
+   ],
+   "ising_mixed_body_4q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_mixed_body_4q_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_weighted_maxcut_3q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_3q_perturbed": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_4q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_4q_perturbed": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_5q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_5q_perturbed": [
+    "diagonal_phase_ising",
+    "qaoa_p1",
+    "qubit_permutation"
+   ],
+   "ising_zzz_3q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_zzz_3q_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_zzzz_4q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_zzzz_4q_perturbed": [
+    "diagonal_phase_ising",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qaoa_maxcut_3q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_3q_perturbed": [
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_4q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_4q_perturbed": [
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_5q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_5q_perturbed": [
+    "qaoa_p1",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_3q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_3q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_5q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_5q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_8q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_8q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_4q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_4q_perturbed": [
+    "qubit_permutation"
+   ],
+   "qpe_5q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_5q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_6q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_6q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qubo_ising_3var": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_3var_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_4var": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_4var_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "qubo_ising_5var": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_5var_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "reversible_boolean4_8q": [],
+   "reversible_boolean4_8q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "reversible_full_adder_5q": [],
+   "reversible_full_adder_5q_perturbed": [
+    "qubit_permutation"
+   ],
+   "reversible_half_adder_4q": [],
+   "reversible_half_adder_4q_perturbed": [],
+   "simon_10q": [],
+   "simon_10q_perturbed": [],
+   "simon_6q": [],
+   "simon_6q_perturbed": [],
+   "simon_8q": [],
+   "simon_8q_perturbed": [
+    "qubit_permutation"
+   ],
+   "vqe_h2_r055": [
+    "diagonal_phase_ising",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r055_perturbed": [
+    "diagonal_phase_ising",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r075": [
+    "diagonal_phase_ising",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r075_perturbed": [
+    "diagonal_phase_ising",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r130": [
+    "diagonal_phase_ising",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r130_perturbed": [
+    "diagonal_phase_ising",
+    "pauli_hamiltonian_energy",
+    "qubit_permutation"
+   ],
+   "w_state_3q": [],
+   "w_state_3q_perturbed": [],
+   "w_state_5q": [],
+   "w_state_5q_perturbed": [],
+   "w_state_8q": [],
+   "w_state_8q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "zstring_linear5_full_chain": [
+    "diagonal_phase_ising"
+   ],
+   "zstring_linear5_full_chain_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "zstring_linear5_scattered": [
+    "diagonal_phase_ising"
+   ],
+   "zstring_linear5_scattered_perturbed": [
+    "diagonal_phase_ising"
+   ]
+  }
+ },
+ "general": {
+  "kind": "general",
+  "tasks": 120,
+  "union": 119,
+  "bin_sizes": {
+   "0": 1,
+   "1": 71,
+   "2": 26,
+   "3+": 22
+  },
+  "bins": {
+   "0": [
+    "w_state_5q_perturbed"
+   ],
+   "1": [
+    "bell_phi_minus_2q",
+    "bell_phi_minus_2q_perturbed",
+    "bell_phi_plus_2q",
+    "bell_phi_plus_2q_perturbed",
+    "bell_psi_plus_2q",
+    "bv_4q",
+    "bv_4q_perturbed",
+    "bv_5q",
+    "bv_6q",
+    "bv_6q_perturbed",
+    "dj_balanced_4q",
+    "dj_balanced_4q_perturbed",
+    "dj_balanced_6q",
+    "dj_constant_4q",
+    "field_coupling_linear5_local",
+    "field_coupling_linear5_local_perturbed",
+    "field_coupling_linear5_scattered",
+    "ghz_3q",
+    "ghz_3q_perturbed",
+    "ghz_5q",
+    "ghz_5q_perturbed",
+    "ghz_8q",
+    "ghz_8q_perturbed",
+    "ghz_linear5_endpoints",
+    "ghz_linear5_endpoints_perturbed",
+    "ghz_linear5_full",
+    "ghz_linear5_mixed",
+    "ghz_linear5_scattered_even",
+    "ghz_linear5_scattered_even_perturbed",
+    "grover_3q",
+    "grover_3q_perturbed",
+    "grover_4q",
+    "grover_4q_perturbed",
+    "grover_5q",
+    "ising_field_coupling_3q",
+    "ising_field_coupling_4q",
+    "ising_field_coupling_4q_perturbed",
+    "ising_field_coupling_5q",
+    "ising_linear5_distance2",
+    "ising_linear5_distance2_perturbed",
+    "ising_linear5_endpoints",
+    "ising_linear5_endpoints_perturbed",
+    "ising_linear5_local",
+    "ising_linear5_mixed",
+    "ising_mixed_body_4q",
+    "ising_mixed_body_4q_perturbed",
+    "ising_zzz_3q_perturbed",
+    "qaoa_maxcut_3q_perturbed",
+    "qaoa_maxcut_4q_perturbed",
+    "qubo_ising_3var",
+    "qubo_ising_3var_perturbed",
+    "qubo_ising_4var",
+    "qubo_ising_5var",
+    "qubo_ising_5var_perturbed",
+    "reversible_boolean4_8q",
+    "reversible_full_adder_5q",
+    "reversible_half_adder_4q",
+    "reversible_half_adder_4q_perturbed",
+    "simon_10q",
+    "simon_10q_perturbed",
+    "simon_6q",
+    "simon_6q_perturbed",
+    "simon_8q",
+    "w_state_3q",
+    "w_state_3q_perturbed",
+    "w_state_5q",
+    "w_state_8q",
+    "zstring_linear5_full_chain",
+    "zstring_linear5_full_chain_perturbed",
+    "zstring_linear5_scattered",
+    "zstring_linear5_scattered_perturbed"
+   ],
+   "2": [
+    "bv_5q_perturbed",
+    "dj_balanced_6q_perturbed",
+    "dj_constant_4q_perturbed",
+    "field_coupling_linear5_scattered_perturbed",
+    "ghz_linear5_mixed_perturbed",
+    "ising_field_coupling_3q_perturbed",
+    "ising_linear5_local_perturbed",
+    "ising_weighted_maxcut_3q",
+    "ising_weighted_maxcut_3q_perturbed",
+    "ising_weighted_maxcut_4q",
+    "ising_weighted_maxcut_4q_perturbed",
+    "ising_weighted_maxcut_5q",
+    "ising_zzz_3q",
+    "ising_zzzz_4q",
+    "qaoa_maxcut_3q",
+    "qaoa_maxcut_4q",
+    "qaoa_maxcut_5q",
+    "qft_3q",
+    "qft_3q_perturbed",
+    "qft_5q",
+    "qft_5q_perturbed",
+    "qft_8q",
+    "qft_8q_perturbed",
+    "qubo_ising_4var_perturbed",
+    "reversible_full_adder_5q_perturbed",
+    "w_state_8q_perturbed"
+   ],
+   "3+": [
+    "bell_psi_plus_2q_perturbed",
+    "ghz_linear5_full_perturbed",
+    "grover_5q_perturbed",
+    "ising_field_coupling_5q_perturbed",
+    "ising_linear5_mixed_perturbed",
+    "ising_weighted_maxcut_5q_perturbed",
+    "ising_zzzz_4q_perturbed",
+    "qaoa_maxcut_5q_perturbed",
+    "qpe_4q",
+    "qpe_4q_perturbed",
+    "qpe_5q",
+    "qpe_5q_perturbed",
+    "qpe_6q",
+    "qpe_6q_perturbed",
+    "reversible_boolean4_8q_perturbed",
+    "simon_8q_perturbed",
+    "vqe_h2_r055",
+    "vqe_h2_r055_perturbed",
+    "vqe_h2_r075",
+    "vqe_h2_r075_perturbed",
+    "vqe_h2_r130",
+    "vqe_h2_r130_perturbed"
+   ]
+  },
+  "adjacent_families": {
+   "bell_phi_minus_2q": [
+    "stabilizer_graph_states"
+   ],
+   "bell_phi_minus_2q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "bell_phi_plus_2q": [
+    "stabilizer_graph_states"
+   ],
+   "bell_phi_plus_2q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "bell_psi_plus_2q": [
+    "stabilizer_graph_states"
+   ],
+   "bell_psi_plus_2q_perturbed": [
+    "qft",
+    "qubit_permutation",
+    "stabilizer_graph_states"
+   ],
+   "bv_4q": [
+    "kickback_bv_dj"
+   ],
+   "bv_4q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "bv_5q": [
+    "kickback_bv_dj"
+   ],
+   "bv_5q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation"
+   ],
+   "bv_6q": [
+    "kickback_bv_dj"
+   ],
+   "bv_6q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_4q": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_4q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_6q": [
+    "kickback_bv_dj"
+   ],
+   "dj_balanced_6q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation"
+   ],
+   "dj_constant_4q": [
+    "kickback_bv_dj"
+   ],
+   "dj_constant_4q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation"
+   ],
+   "field_coupling_linear5_local": [
+    "diagonal_phase_ising"
+   ],
+   "field_coupling_linear5_local_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "field_coupling_linear5_scattered": [
+    "diagonal_phase_ising"
+   ],
+   "field_coupling_linear5_scattered_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "ghz_3q": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_3q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_5q": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_5q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_8q": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_8q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_endpoints": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_endpoints_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_full": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_full_perturbed": [
+    "qft",
+    "qubit_permutation",
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_mixed": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_mixed_perturbed": [
+    "qubit_permutation",
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_scattered_even": [
+    "stabilizer_graph_states"
+   ],
+   "ghz_linear5_scattered_even_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "grover_3q": [
+    "kickback_bv_dj"
+   ],
+   "grover_3q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "grover_4q": [
+    "kickback_bv_dj"
+   ],
+   "grover_4q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "grover_5q": [
+    "kickback_bv_dj"
+   ],
+   "grover_5q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation",
+    "stabilizer_graph_states"
+   ],
+   "ising_field_coupling_3q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_3q_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "ising_field_coupling_4q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_4q_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_5q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_field_coupling_5q_perturbed": [
+    "diagonal_phase_ising",
+    "qft",
+    "qubit_permutation"
+   ],
+   "ising_linear5_distance2": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_distance2_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_endpoints": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_endpoints_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_local": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_local_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "ising_linear5_mixed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_linear5_mixed_perturbed": [
+    "diagonal_phase_ising",
+    "qft",
+    "qubit_permutation"
+   ],
+   "ising_mixed_body_4q": [
+    "diagonal_phase_ising"
+   ],
+   "ising_mixed_body_4q_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_weighted_maxcut_3q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_3q_perturbed": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_4q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_4q_perturbed": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_5q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "ising_weighted_maxcut_5q_perturbed": [
+    "diagonal_phase_ising",
+    "qaoa_p1",
+    "qubit_permutation"
+   ],
+   "ising_zzz_3q": [
+    "diagonal_phase_ising",
+    "kickback_bv_dj"
+   ],
+   "ising_zzz_3q_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "ising_zzzz_4q": [
+    "diagonal_phase_ising",
+    "kickback_bv_dj"
+   ],
+   "ising_zzzz_4q_perturbed": [
+    "diagonal_phase_ising",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qaoa_maxcut_3q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_3q_perturbed": [
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_4q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_4q_perturbed": [
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_5q": [
+    "diagonal_phase_ising",
+    "qaoa_p1"
+   ],
+   "qaoa_maxcut_5q_perturbed": [
+    "qaoa_p1",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_3q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_3q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_5q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_5q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_8q": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qft_8q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_4q": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_4q_perturbed": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_5q": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_5q_perturbed": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_6q": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qpe_6q_perturbed": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "qubo_ising_3var": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_3var_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_4var": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_4var_perturbed": [
+    "diagonal_phase_ising",
+    "qubit_permutation"
+   ],
+   "qubo_ising_5var": [
+    "diagonal_phase_ising"
+   ],
+   "qubo_ising_5var_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "reversible_boolean4_8q": [
+    "kickback_bv_dj"
+   ],
+   "reversible_boolean4_8q_perturbed": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "reversible_full_adder_5q": [
+    "kickback_bv_dj"
+   ],
+   "reversible_full_adder_5q_perturbed": [
+    "kickback_bv_dj",
+    "qubit_permutation"
+   ],
+   "reversible_half_adder_4q": [
+    "kickback_bv_dj"
+   ],
+   "reversible_half_adder_4q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "simon_10q": [
+    "kickback_bv_dj"
+   ],
+   "simon_10q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "simon_6q": [
+    "kickback_bv_dj"
+   ],
+   "simon_6q_perturbed": [
+    "kickback_bv_dj"
+   ],
+   "simon_8q": [
+    "kickback_bv_dj"
+   ],
+   "simon_8q_perturbed": [
+    "kickback_bv_dj",
+    "qft",
+    "qubit_permutation"
+   ],
+   "vqe_h2_r055": [
+    "diagonal_phase_ising",
+    "kickback_bv_dj",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r055_perturbed": [
+    "diagonal_phase_ising",
+    "kickback_bv_dj",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r075": [
+    "diagonal_phase_ising",
+    "kickback_bv_dj",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r075_perturbed": [
+    "diagonal_phase_ising",
+    "kickback_bv_dj",
+    "pauli_hamiltonian_energy",
+    "stabilizer_graph_states"
+   ],
+   "vqe_h2_r130": [
+    "diagonal_phase_ising",
+    "kickback_bv_dj",
+    "pauli_hamiltonian_energy"
+   ],
+   "vqe_h2_r130_perturbed": [
+    "diagonal_phase_ising",
+    "pauli_hamiltonian_energy",
+    "qft",
+    "qubit_permutation"
+   ],
+   "w_state_3q": [
+    "stabilizer_graph_states"
+   ],
+   "w_state_3q_perturbed": [
+    "stabilizer_graph_states"
+   ],
+   "w_state_5q": [
+    "stabilizer_graph_states"
+   ],
+   "w_state_5q_perturbed": [],
+   "w_state_8q": [
+    "stabilizer_graph_states"
+   ],
+   "w_state_8q_perturbed": [
+    "qft",
+    "qubit_permutation"
+   ],
+   "zstring_linear5_full_chain": [
+    "diagonal_phase_ising"
+   ],
+   "zstring_linear5_full_chain_perturbed": [
+    "diagonal_phase_ising"
+   ],
+   "zstring_linear5_scattered": [
+    "diagonal_phase_ising"
+   ],
+   "zstring_linear5_scattered_perturbed": [
+    "diagonal_phase_ising"
+   ]
+  }
+ }
+}

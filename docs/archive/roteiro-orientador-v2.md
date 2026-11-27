@@ -1,3 +1,11 @@
+> # RETIRADO em 2026-10-30. Registro histórico. Não usar para falar com o orientador.
+>
+> Este roteiro foi escrito para um estado do projeto que não existe mais: escopo de produto, seis semanas restantes,
+> sem destilação, interface pendente. Corrigir os onze itens da varredura abaixo produziria um documento
+> **localmente correto e globalmente enganoso**, então ele não foi remendado: foi retirado. O texto abaixo é mantido
+> como estava (inclusive as duas edições de 2026-10-29, na pergunta 5, que **não** o tornam atual), e o registro do que
+> estava errado nele está no fim, em "Registro da varredura". Um roteiro novo parte do estado atual, não deste.
+
 # Roteiro — reunião de orientação (escopo v2)
 
 **Atualizado**: 20/09/2026 — semana 6 de 12
@@ -193,9 +201,22 @@ Três candidatos, e ele deve escolher:
 Minha inclinação é interface primeiro, mas a pergunta é dele.
 
 **5. Vale publicar algo?**
-O dataset de 120 tarefas com referências verificadas não tem equivalente
-público, e há seis achados metodológicos. Pergunte se vê espaço em evento, e se
-seria coorientado.
+A contribuição que sustento é de **método**, não de precedência: construir cada
+referência duas vezes, de forma independente, pegou cinco erros de método durante
+a construção da suíte de 120 tarefas (a fração das referências afetadas ainda não
+foi derivada: não cite taxa). **Existem** benchmarks públicos de geração de código
+quântico: Qiskit HumanEval (101 tarefas), QuanBench (44) e QCircuitBench (25
+algoritmos). Do que li, o Qiskit HumanEval descreve revisão por painel de
+especialistas e o QuanBench validou as referências com casos de teste contra os
+programas originais; nenhum dos dois descreve uma segunda construção
+independente. Não afirmo ser o primeiro, nem que nenhum outro verifica assim; do
+QCircuitBench não li o método de verificação (`docs/relatorio/bibliografia.md`).
+Há também 32 achados metodológicos documentados (F1 a F32 no `report-notes.md`),
+agrupados em seis temas (capítulo 6). Pergunte se vê espaço em evento, e se seria
+coorientado.
+
+*Redação anterior, falsa e retirada em 2026-10-29: "não tem equivalente público".
+Foi afirmada sem busca.*
 
 ---
 
@@ -222,3 +243,22 @@ seria coorientado.
 Registre no `report-notes.md`, na mesma sessão: o que ele pediu, o que vetou, o
 que ficou combinado. E, se a pergunta 4 tiver resposta, reorganize o
 `tasks.md` antes de retomar.
+
+---
+
+## Registro da varredura (2026-10-29): o que estava errado neste roteiro
+
+Onze itens, contra o estado dos capítulos em 2026-10-29. Este registro é o que se mantém; o roteiro não foi corrigido.
+
+1. **Cabeçalho:** "20/09/2026, semana 6 de 12" está 39 dias defasado; o arquivo foi editado depois (cita a 0.40.8).
+2. **Perguntas 2 e 4:** "seis semanas restantes" é falso hoje; precisa do número atual (o autor fala em cinco semanas).
+3. **Cabeçalho:** a agenda soma 37 min mais 15 de discussão, 52, contra a meta de 45; diz "quatro decisões" e a §9 tem cinco perguntas.
+4. **§5:** "`recall@8` de 0,95" é cifra obsoleta: 0,9365 (59/63) no corpus de 875 chunks (capítulo 5, §5.3); 0,9524 era do corpus antigo.
+5. **§5:** "suíte … rodando em 108 minutos" **não tem origem em nenhum registro achado** (não é obsoleta: não tem fonte). As execuções E e G levaram 81,7 e 83,9 min de relógio.
+6. **§6:** "39% das falhas eram import faltando" erra o denominador: 112 de 287 `failed_static` no baseline de 19/09; o capítulo 6 cataloga essa cifra.
+7. **§6:** "a previsão foi refutada" não foi re-derivado.
+8. **§7:** "revelou que o cliente não fixava temperatura, e 26% divergiam" é incompleto: corrigida a temperatura, a divergência da tentativa 1 ficou em cerca de 28%; havia outras fontes (capítulo 6, §6.5).
+9. **§3 contra §6 (perigoso, seria falado):** a demonstração "o circuito falhou, o sistema diagnosticou, corrigiu, convergiu" contradiz as medições: toda execução que gerou código e falhou chegou à iteração 5 (113 de 113 em C, 115 de 115 em E e G, 118 de 118 em F).
+10. **§4 e "falta experimento" (perigoso, seria falado):** o roteiro diz que o aparato de inferência estatística saiu e que uma comparação reduzida "custaria uma semana", enquanto um experimento registrado de base contra ajustado, com limiares e previsões, está em andamento (`distill-pilot-families.md`).
+11. **§5 / pergunta 4, interface:** "Falta: interface" não pôde ser conferido na varredura. Verificado por leitura em 2026-10-30: `src/qcagent/ui/app.py` e `src/qcagent/ui/static/index.html` existem em `main` (HEAD = `refs/heads/main`; o `git status` do início da sessão de 2026-10-28 listava só um diretório de resultados não rastreado), e há `specs/001-qcircuit-agent/demo-runbook.md` com cinco cenários ensaiados. A interface **não está pendente**; `estado-e-aprendizados.md` ("US6 — Não iniciada") é que está defasado. **Não verificado:** que ela sobe hoje. Em 2026-10-28 o Ollama do host reportava 0.40.12 contra o pino 0.40.8 (o portão de versão recusaria os perfis locais), o contêiner `quantum-rag-app-1` estava parado havia quatro semanas, e o runbook cita "1020 documents" (o índice atual tem 875 pontos) e "1.7%" (a cifra do baseline é 1,8%).
+12. **Crédito ao runbook (2026-10-30):** `specs/001-qcircuit-agent/demo-runbook.md` é MELHOR que este roteiro no ponto que importava (item 9). Seu cenário 2 mostra o laço falhando honestamente em 5/5 (MAX_ITER, sem diagrama, "diga em voz alta"), que é o que as medições dizem: 113/113 em C, 115/115 em E e G, 118/118 em F. Este roteiro prometia convergência; o runbook não promete. As duas cifras defasadas apontadas no item 11 foram corrigidas no runbook: "1020 documents" virou o índice de 875 pontos (a string de saúde real é `875 documents — matches the pin`), e "1.7%" virou 1,8% (6/341) com o run nomeado (`ce9614fa3a6f60a6`, baseline de 19/09). **Ainda não verificado:** que a pilha sobe hoje (item 11).

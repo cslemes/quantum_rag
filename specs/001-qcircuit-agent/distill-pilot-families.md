@@ -600,3 +600,197 @@ tests `tests/unit/test_distill_{strict,families,distribution_path,gate}.py`.
   a shared mechanism) is what the semantic measure and the adjacency table are for.
   Result on the 80 pilot statements: all pass; the highest lexical score against
   any test task is 0.029.
+
+## Primary outcome: four ordinal levels, levels 0 and 1 merged (2026-10-29, before any training)
+
+> **Superseded as the primary outcome on 2026-10-30** (see "Control gradients" at the end): levels 1 and 3 are empty, so the ordinal is a binary; the primary outcome is `compila@1` gained and lost by adjacency bin. The level definitions below stand for description.
+
+The primary outcome is the depth attempt 1 reaches in the cascade, on four ordinal levels:
+
+0. did not execute;
+1. executed but did not transpile;
+2. transpiled but failed the semantic check;
+3. passed.
+
+The previous scale's levels 0 and 1 are merged into level 0. **Reason (the operator's, recorded as given).** The
+`SyntaxError` label is a catch-all: 78% of the 1.5B's `SyntaxError` records are real parse errors, so 22% are not,
+which exceeds any sensible threshold for treating the distinction as clean. The audit of the 120 attempt-1 errors and
+its 5% threshold are dropped: the existing measurement already answers the question, and merging BEFORE the data is
+cleaner than merging after an audit conducted while looking at the distribution. **Caveat, stated with the reason:**
+the 78% is over ALL `SyntaxError` records, not the attempt-1 ones specifically; the operator reads that as making the
+merge the conservative direction (it relies on no classification known to be partly wrong).
+
+**The merge is for the 1.5B and must NOT be carried to the 7B without re-deriving it.** The two models are nearly
+inverted: the 1.5B's `SyntaxError` records are 78% real parse errors, the 7B's are about 8% (92% runtime exceptions,
+9 real parse errors; see "Prediction registered before running the 7B under the penalty" above). The 1.5B is the
+model being trained, so its distribution is the right one to justify the merge. For the 7B the two levels are MORE
+separable, not less, so merging them there would throw away a real distinction.
+
+*Not re-derived in this edit:* the 78% figure. The old scale's levels 0 and 1 are deliberately left UNMARKED: I did
+not find where they were registered and will not guess. If the report consolidation finds them, mark them
+superseded by this section then.
+`sigma_code` is the NEGATIVE CONTROL under this outcome (chapter 6, section 6.5, "A well-measured wrong thing").
+
+## Membership stability of the primary outcome, measured before any training (2026-10-30)
+
+The binned dose-response asks WHICH tasks move, so it needs the per-task membership of the outcome to be reproducible
+when nothing but the build or the penalty changes. Success is not (7B-rp's four share nothing with E's five; C and E
+share three). Code: `analysis/membership_stability.py`, output `bench/membership_stability.json`. `compila@1` is the
+repository's definition (no `static` error at iteration 1); it reproduces the reported counts (E 19, 7B-rp 33, C 20).
+Nothing was generated; the three runs already existed.
+
+| pair (what differs) | membership | n (a / b) | shared | union | Jaccard | chance Jaccard | P(shared >= observed) |
+|---|---|---|---|---|---|---|---|
+| E vs 7B-rp (the penalty only) | success | 5 / 4 | 0 | 9 | 0.00 | | |
+| E vs 7B-rp | `compila@1` | 19 / 33 | 11 | 41 | **0.27** | 0.11 | 0.002 |
+| C vs E (build 0.35.1 vs 0.40.8) | success | 7 / 5 | 3 | 9 | 0.33 | | |
+| C vs E | `compila@1` | 20 / 19 | 14 | 25 | **0.56** | 0.09 | 5e-10 |
+
+Raw sets (full lists in the JSON). **E vs 7B-rp**, both: `field_coupling_linear5_scattered`,
+`field_coupling_linear5_scattered_perturbed`, `grover_3q`, `qft_3q_perturbed`, `qft_5q_perturbed`, `qubo_ising_3var`,
+`qubo_ising_5var_perturbed`, `reversible_boolean4_8q`, `reversible_full_adder_5q`, `vqe_h2_r075`,
+`zstring_linear5_scattered_perturbed`; only E: `dj_constant_4q_perturbed`, `grover_4q`, `grover_5q_perturbed`,
+`ising_field_coupling_5q_perturbed`, `ising_linear5_mixed_perturbed`, `qaoa_maxcut_4q`, `w_state_3q`,
+`zstring_linear5_full_chain`; only 7B-rp: 22 tasks (JSON). **C vs E**, both: 14 tasks; only C: `ghz_linear5_endpoints`,
+`grover_5q`, `ising_linear5_endpoints`, `ising_weighted_maxcut_3q_perturbed`, `ising_zzzz_4q`, `simon_10q`; only E:
+`dj_constant_4q_perturbed`, `ising_field_coupling_5q_perturbed`, `reversible_full_adder_5q`, `w_state_3q`,
+`zstring_linear5_scattered_perturbed`.
+
+**Reading, in two parts that must not be blurred.**
+1. `compila@1` membership is MORE stable than success's (0.56 and 0.27 against 0.33 and 0.00) and far above chance in
+   both pairs. It is not stable in the sense the binned analysis would like: across the penalty, 11 of E's 19 stay
+   (58%) while 22 tasks enter; across the build, 14 of 20 stay (70%). Under the build, the same configuration moves
+   about a third of the membership; that is the noise floor of a per-task result on this suite.
+2. **The four-level ordinal adds nothing over `compila@1` at these rates.** Attempt-1 depth in E is 100 / 0 / 19 / 0
+   (levels 0 / 1 / 2 / 3), in 7B-rp 86 / 0 / 33 / 1, in C 100 / 0 / 20 / 0 (merged scale; ParameterBindingError counted
+   at level 2 per the registration, which is why the ordinal shows 20 / 34 where `compila@1` shows 19 / 33). Levels 1
+   and 3 are empty or near-empty, so the primary outcome is a binary variable (did / did not execute) wearing four
+   labels. Exact per-task agreement on it is 0.73 (E vs 7B-rp) and 0.90 (C vs E), Spearman 0.26 and 0.65. Those
+   high agreements come mostly from the 100 tasks that sit at level 0 in both.
+
+**What this does and does not decide.** The pairs measure decoding and build perturbations of the SAME weights, not a
+change of weights, so they bound how much of a per-task difference tuned-versus-base could be noise; they do not say
+how much of it tuning will cause. Stated plainly: the membership is partly reproducible and partly not, the
+reproducible part is the 9 tasks that compile at attempt 1 under all three runs (of 44 that compile in any), and a tuned model's gains will be
+measured as movement among the ~100 tasks that currently sit at level 0, where a build change alone moves 5 to 6
+tasks each way. The binned analysis is therefore NOT dropped on this evidence, and it is NOT cleared either: its
+per-bin counts (bins of 19 / 59 / 42) will carry noise of about the size of a build change, and no per-bin
+difference smaller than that can be read. **This is for the operator to rule on**; the rule offered in the request
+("stable where success is not stands; also unstable, drop") gives "stable relative to success, unstable in absolute
+terms", which it does not resolve. A paired design with the C-to-E build change run as a null comparison inside the
+analysis (the tuned-minus-base per-bin change tested against the base-against-base per-bin change) is the use of
+this measurement that fits.
+
+## Threshold ladder for the tuned 1.5B, replacing the bare "8 of 120" (2026-10-30, before any training)
+
+Base (F-prime) 0 of 120, Wilson 95% interval 0 to 3.1%; 7B-rp 4 of 120, 1.3 to 8.3%. Recomputed (Fisher's exact,
+two-sided; Wilson): the ladder is on the count of successes of the tuned 1.5B over the same 120 tasks.
+
+| tuned count | Fisher vs 0/120 | vs 7B-rp 4/120 | rung |
+|---|---|---|---|
+| 4 or more | p = 0.12 at 4 | | the point estimate clears the base's upper bound (3.1%): **descriptive only**, intervals overlap |
+| 6 or more | p = 0.029 | | **significant against 0/120**, intervals still overlap |
+| 13 or more | p = 0.0002 | p = 0.041 (12: 0.067) | **matches the 7B-rp**: significantly above it on Fisher's |
+| 16 or more | p < 0.0001 | p = 0.0087 | **non-overlapping intervals with the 7B-rp** (lower bound 8.4% against its 8.3%; 15 gives 7.7%) |
+
+Each rung is reported with its own sentence, and nothing above 4 stands in for the one below it: at 4 to 5, "the
+count is above the base's point estimate and not distinguishable from it"; at 6 or more, "distinguishable from the
+base by Fisher's exact, with overlapping intervals"; at 13 or more, "distinguishable from the 7B under the same
+decoding"; at 16 or more, "the interval is clear of the 7B's". **The headline stays base versus tuned** on the same
+model; the 7B rungs are context, never the thesis. The earlier "8 or more" (the tuned interval's lower bound, 3.4%,
+clears the base's upper bound) is subsumed: it falls between the second and third rungs and is no longer a headline
+threshold.
+
+**Written down now, not after:** 13 to 16 from a base of zero is out of reach for a LoRA on 2,450 examples, and the
+expected outcome is a modest or null improvement, honestly reported. A result in 0 to 3 is inside the base's noise
+and is not an improvement; 4 to 5 is a hint; 6 or more is the first rung that can carry a claim, and a claim of that
+size is "distinguishable from the base", not "competitive with the 7B".
+
+## Control gradients: is the churn structured by adjacency? (2026-10-30, computed from existing runs, before any training)
+
+**The question changed.** With about 10 tasks of expected improvement against 5 to 22 tasks of configuration churn,
+"is the improvement large enough to show per bin" has the answer no. The question is whether the CHURN is
+structured by adjacency. Neither the repeat penalty nor the server build knows anything about the training
+families, so neither should show a gradient across the strict adjacency bins (19 / 59 / 42; `analysis/adjacency_bins.py`,
+`bench/adjacency_bins.json`). Data: the three existing runs, `compila@1` as in `analysis/metrics.py`; gained = compiles
+in the later configuration and not the earlier one, lost = the reverse. Results in `bench/churn_gradients.json`.
+(Computed after the membership table above, so the control results are known; what follows is registered before the
+tuned run exists, and the tuned comparison below is fixed by the same code.)
+
+| change | bin | tasks | gained | lost | stayed | churn (g+l) / bin |
+|---|---|---|---|---|---|---|
+| E to 7B-rp (penalty added) | 0 | 19 | 3 | 2 | 3 | 26% |
+| | 1 | 59 | 13 | 2 | 4 | 25% |
+| | 2+ | 42 | 6 | 4 | 4 | 24% |
+| C to E (build changed) | 0 | 19 | 2 | 2 | 3 | 21% |
+| | 1 | 59 | 1 | 3 | 5 | 7% |
+| | 2+ | 42 | 2 | 1 | 6 | 7% |
+
+Permutation tests (20,000 shuffles of the bin label against the indicator, correlation with bin score 0/1/2; gained
+tested among the earlier configuration's non-compilers, lost among its compilers):
+
+| change | churn | gained | lost |
+|---|---|---|---|
+| E to 7B-rp | r = -0.02, p = 0.88 | r = -0.05, p = 0.72 | r = 0.10, p = 0.79 |
+| C to E | r = -0.13, p = 0.17 | r = -0.07, p = 0.51 | r = -0.23, p = 0.37 |
+
+**Reading.**
+1. **Penalty: flat.** Total churn is 26 / 25 / 24% across the bins. The 13 gains in bin 1 are 59% of all gains, but
+   that bin is 49% of the tasks and the gained RATE is non-monotone (21 / 25 / 18% of non-compilers): no gradient with
+   adjacency.
+2. **Build: no gradient detected, not excluded, and its direction is OPPOSITE to a family effect (corrected
+   2026-10-31).** Churn is 21% in bin 0 (tasks adjacent to no approved family) against 7% in bins 1 and 2+ (r = -0.13:
+   churn FALLS with adjacency), on 4 / 4 / 3 tasks (p = 0.17). A family effect would raise churn in the ADJACENT bins,
+   so this runs against the expected signal. The first version of this paragraph said it "points the way a family
+   effect would"; that was wrong. Consequence: the control bounds the MAGNITUDE of a gradient that arises with no
+   family knowledge whatever; it is not a signed bound, and it does not say how large a gradient in the expected
+   direction can be produced by chance. With 11 events in three bins this test cannot see anything short of a large
+   gradient; "flat" means not detected at this size, and the report says so.
+3. By the rule set for this check, both are usable as negative controls. The limit is stated with it: they would
+   miss a gradient of the size the tuned run is expected to produce (about 10 tasks in total), and so can only fail
+   the design when large. If the tuned run's churn gradient is smaller than the build control's 21% against 7%, it is
+   inside what a build change alone shows.
+
+**Registered for the tuned run (same code, no new choices).** The base-to-tuned `compila@1` change is binned the same
+way, gained and lost separately, with the same three permutation statistics. A dose-response claim requires: gained
+rate increasing with adjacency (positive correlation, p < 0.05) AND the tuned gained-rate gradient exceeding both
+control gradients in absolute correlation (0.05 and 0.07), AND lost showing no matching rise. The comparators are
+magnitudes (the controls bound size, not sign). Confirmed by the operator 2026-10-31, with a fourth outcome added.
+Every result is reported as exactly one of:
+- **Dose-response:** the three conditions above. Sentence: "the tuned model's gain concentrates in the adjacent bins,
+  by more than configuration churn alone produces."
+- **No structure:** none of the above, and no significant gradient in either direction. Sentence: "no adjacency
+  structure distinguishable from configuration churn."
+- **Inverse gradient (the wrong direction):** the gained rate FALLS with adjacency (negative correlation, p < 0.05,
+  magnitude above both controls), or lost RISES with it. This is NOT the null and is not absorbed into it. Sentence:
+  "the change runs against adjacency: either training hurt the tasks adjacent to its families, or the adjacency
+  labelling is wrong." It sends the analysis to the labelling (statement-only skill histogram) and to the lost set
+  before anything is said about training.
+- **Inconclusive:** a significant gradient in the expected direction that does not exceed both controls. Sentence:
+  "a gradient in the expected direction, not larger than a configuration change produces."
+The count and the bins are not re-cut after the tuned numbers.
+
+**The four-level ordinal is dropped as the primary outcome.** Levels 1 and 3 are empty or near-empty (E 100 / 1 / 19 /
+0; 7B-rp 86 / 0 / 33 / 1; C 100 / 0 / 20 / 0), so it is a binary in costume. The primary outcome becomes `compila@1`
+gained and lost by adjacency bin. The ordinal section above is superseded as to which outcome is primary; its level
+definitions stand for description. `sigma_code` stays the negative control.
+
+**Finding, recorded on its own: the cascade's second layer discriminates nothing at attempt 1, and its one occupant
+is not a transpilation failure (corrected 2026-10-31).** "Executed but did not transpile" (level 1) holds **1 of 120 in
+E**, 0 in 7B-rp and 0 in C. The occupant is `ising_weighted_maxcut_5q` with `CircuitSerializationFailure`: the QPY
+round-trip of a composed library circuit (the instruction-naming instability in "O hash de QPY NÃO é identidade de
+circuito", `report-notes.md`), `IndexError: list assignment index out of range`. **Serialization is not
+transpilation.** `TranspilationFailure` appears in NONE of the 360 records at ANY attempt (not only attempt 1): the
+level has no genuine transpilation failure in it. (The request stated 0 of 120 in both E and 7B-rp; E has one, found
+by running it, and it is a different kind of event.)
+
+*Where it is filed:* `validators/static.py` builds the record with `stage="static"` and the `StaticResult` with
+`parsed=True, executed=True, transpiled=False` (checked in the source and in the E record at iterations 1, 2, 4 and 5).
+So the label lands in the slot that reads "did not transpile" because the QPY round-trip sits inside the static check
+after execution; the stage and the flag say transpilation, the cause is serialization.
+
+**Another instance of the stage-and-label mismatch family**, alongside `SyntaxError` absorbing sandbox timeouts, dead
+workers and empty responses (`report-notes.md`, the 2026-10 entries on the pool and the empty response). Same shape:
+a catch-all slot in the taxonomy receives an event whose cause is something else, and the count in the slot is read as
+if it measured the slot's name. Here it is harmless for the numbers (one record, level 1 is not a primary outcome any
+more) and is recorded so that the "did not transpile" count is never quoted as transpilation.

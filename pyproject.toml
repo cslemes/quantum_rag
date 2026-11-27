@@ -3,7 +3,7 @@ name = "qcagent"
 version = "0.1.0"
 description = "Sintese verificada de circuitos quanticos assistida por IA"
 requires-python = "==3.11.*"
-readme = "reference.md"
+readme = "README.md"
 license = { text = "Apache-2.0" }
 
 dependencies = [

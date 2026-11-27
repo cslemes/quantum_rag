@@ -38,3 +38,20 @@ Thumbs.db
 corporate-ca.crt
 
 results/distill/*/negative_control/cache/
+
+# Model weights and large training data (kept locally; hashes are recorded in manifests)
+*.gguf
+*.safetensors
+runs/*/merged/
+runs/*/adapter-best/
+runs/*/adapter-last/
+data/train*.jsonl
+results/composition-main-training*/train.jsonl
+
+# Local tooling output and course material not part of the deliverable
+graphify-out/
+docs/PROJ.pdf
+docs/README (2).md
+runs/_tools/llama.cpp/
+*.bak
+*.last.patch

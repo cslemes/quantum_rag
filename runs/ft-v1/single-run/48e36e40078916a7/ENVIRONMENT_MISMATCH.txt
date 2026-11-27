@@ -1,0 +1,1 @@
+retrieval index mismatch: collection 'qdocs' has 1020 points, the pin (bench/environment.yaml) says 875. Refusing to run — a different corpus is a different system. Re-index to the pinned corpus, or pass --allow-index-mismatch; the override is stamped into every record.

@@ -1,0 +1,32 @@
+{
+ "base": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "args": {
+  "train": "data/train-v3.jsonl",
+  "out": "runs/ft-v2",
+  "base": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "val_fraction": "0.05",
+  "seed": "1",
+  "epochs": "2",
+  "lr": "0.0002",
+  "rank": "16",
+  "alpha": "32",
+  "dropout": "0.05",
+  "grad_accum": "16",
+  "max_len": "12288",
+  "eval_every": "25",
+  "max_drop_fraction": "0.02",
+  "smoke": "False"
+ },
+ "train_file_sha256": "1c1a848d0f899d0481013294f679b490f8a4aa13e42ac1992e53e9fbd2a6a151",
+ "n_train": 2273,
+ "n_val": 122,
+ "best_val_loss": 0.1687,
+ "libs": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.21.0",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.50.2",
+  "accelerate": "1.15.0"
+ },
+ "note": "adapter-best = lowest validation loss; adapter-last = final step"
+}

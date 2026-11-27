@@ -1,0 +1,377 @@
+{
+ "runs": {
+  "C": "1bf505bf84beb040",
+  "E": "7fd09e27763b34ee",
+  "7B-rp": "03c22cdf06da02e1"
+ },
+ "pairs": {
+  "E vs 7B-rp": {
+   "tasks": 120,
+   "with_level_in_both": 120,
+   "compila@1": {
+    "n_a": 19,
+    "n_b": 33,
+    "intersection": 11,
+    "union": 41,
+    "jaccard": 0.2682926829268293,
+    "only_a": [
+     "dj_constant_4q_perturbed",
+     "grover_4q",
+     "grover_5q_perturbed",
+     "ising_field_coupling_5q_perturbed",
+     "ising_linear5_mixed_perturbed",
+     "qaoa_maxcut_4q",
+     "w_state_3q",
+     "zstring_linear5_full_chain"
+    ],
+    "only_b": [
+     "bell_psi_plus_2q",
+     "bv_4q",
+     "bv_6q",
+     "bv_6q_perturbed",
+     "dj_constant_4q",
+     "field_coupling_linear5_local",
+     "ghz_3q_perturbed",
+     "ghz_8q",
+     "grover_5q",
+     "ising_linear5_mixed",
+     "ising_weighted_maxcut_3q_perturbed",
+     "ising_zzzz_4q",
+     "qaoa_maxcut_5q",
+     "qft_3q",
+     "qft_8q",
+     "qft_8q_perturbed",
+     "qubo_ising_3var_perturbed",
+     "qubo_ising_4var",
+     "simon_6q",
+     "vqe_h2_r055_perturbed",
+     "w_state_5q_perturbed",
+     "zstring_linear5_full_chain_perturbed"
+    ],
+    "both": [
+     "field_coupling_linear5_scattered",
+     "field_coupling_linear5_scattered_perturbed",
+     "grover_3q",
+     "qft_3q_perturbed",
+     "qft_5q_perturbed",
+     "qubo_ising_3var",
+     "qubo_ising_5var_perturbed",
+     "reversible_boolean4_8q",
+     "reversible_full_adder_5q",
+     "vqe_h2_r075",
+     "zstring_linear5_scattered_perturbed"
+    ]
+   },
+   "ordinal": {
+    "exact_agreement": 0.7333333333333333,
+    "spearman": 0.2639838029358437,
+    "mean_abs_diff": 0.5333333333333333,
+    "dist_a": {
+     "0": 100,
+     "1": 1,
+     "2": 19,
+     "3": 0
+    },
+    "dist_b": {
+     "0": 86,
+     "1": 0,
+     "2": 33,
+     "3": 1
+    },
+    "confusion": {
+     "0->0": 77,
+     "0->1": 0,
+     "0->2": 22,
+     "0->3": 1,
+     "1->0": 1,
+     "1->1": 0,
+     "1->2": 0,
+     "1->3": 0,
+     "2->0": 8,
+     "2->1": 0,
+     "2->2": 11,
+     "2->3": 0,
+     "3->0": 0,
+     "3->1": 0,
+     "3->2": 0,
+     "3->3": 0
+    },
+    "reaches>=1": {
+     "n_a": 20,
+     "n_b": 34,
+     "jaccard": 0.2558139534883721,
+     "only_a": [
+      "dj_constant_4q_perturbed",
+      "grover_4q",
+      "grover_5q_perturbed",
+      "ising_field_coupling_5q_perturbed",
+      "ising_linear5_mixed_perturbed",
+      "ising_weighted_maxcut_5q",
+      "qaoa_maxcut_4q",
+      "w_state_3q",
+      "zstring_linear5_full_chain"
+     ],
+     "only_b": [
+      "bell_psi_plus_2q",
+      "bv_4q",
+      "bv_6q",
+      "bv_6q_perturbed",
+      "dj_constant_4q",
+      "field_coupling_linear5_local",
+      "ghz_3q_perturbed",
+      "ghz_8q",
+      "grover_5q",
+      "ising_linear5_mixed",
+      "ising_weighted_maxcut_3q_perturbed",
+      "ising_zzzz_4q",
+      "qaoa_maxcut_5q",
+      "qft_3q",
+      "qft_8q",
+      "qft_8q_perturbed",
+      "qubo_ising_3var_perturbed",
+      "qubo_ising_4var",
+      "simon_6q",
+      "vqe_h2_r055_perturbed",
+      "vqe_h2_r075_perturbed",
+      "w_state_5q_perturbed",
+      "zstring_linear5_full_chain_perturbed"
+     ],
+     "both": [
+      "field_coupling_linear5_scattered",
+      "field_coupling_linear5_scattered_perturbed",
+      "grover_3q",
+      "qft_3q_perturbed",
+      "qft_5q_perturbed",
+      "qubo_ising_3var",
+      "qubo_ising_5var_perturbed",
+      "reversible_boolean4_8q",
+      "reversible_full_adder_5q",
+      "vqe_h2_r075",
+      "zstring_linear5_scattered_perturbed"
+     ]
+    },
+    "reaches>=2": {
+     "n_a": 19,
+     "n_b": 34,
+     "jaccard": 0.2619047619047619,
+     "only_a": [
+      "dj_constant_4q_perturbed",
+      "grover_4q",
+      "grover_5q_perturbed",
+      "ising_field_coupling_5q_perturbed",
+      "ising_linear5_mixed_perturbed",
+      "qaoa_maxcut_4q",
+      "w_state_3q",
+      "zstring_linear5_full_chain"
+     ],
+     "only_b": [
+      "bell_psi_plus_2q",
+      "bv_4q",
+      "bv_6q",
+      "bv_6q_perturbed",
+      "dj_constant_4q",
+      "field_coupling_linear5_local",
+      "ghz_3q_perturbed",
+      "ghz_8q",
+      "grover_5q",
+      "ising_linear5_mixed",
+      "ising_weighted_maxcut_3q_perturbed",
+      "ising_zzzz_4q",
+      "qaoa_maxcut_5q",
+      "qft_3q",
+      "qft_8q",
+      "qft_8q_perturbed",
+      "qubo_ising_3var_perturbed",
+      "qubo_ising_4var",
+      "simon_6q",
+      "vqe_h2_r055_perturbed",
+      "vqe_h2_r075_perturbed",
+      "w_state_5q_perturbed",
+      "zstring_linear5_full_chain_perturbed"
+     ],
+     "both": [
+      "field_coupling_linear5_scattered",
+      "field_coupling_linear5_scattered_perturbed",
+      "grover_3q",
+      "qft_3q_perturbed",
+      "qft_5q_perturbed",
+      "qubo_ising_3var",
+      "qubo_ising_5var_perturbed",
+      "reversible_boolean4_8q",
+      "reversible_full_adder_5q",
+      "vqe_h2_r075",
+      "zstring_linear5_scattered_perturbed"
+     ]
+    },
+    "reaches>=3": {
+     "n_a": 0,
+     "n_b": 1,
+     "jaccard": 0.0,
+     "only_a": [],
+     "only_b": [
+      "ghz_8q"
+     ],
+     "both": []
+    }
+   }
+  },
+  "C vs E": {
+   "tasks": 120,
+   "with_level_in_both": 120,
+   "compila@1": {
+    "n_a": 20,
+    "n_b": 19,
+    "intersection": 14,
+    "union": 25,
+    "jaccard": 0.56,
+    "only_a": [
+     "ghz_linear5_endpoints",
+     "grover_5q",
+     "ising_linear5_endpoints",
+     "ising_weighted_maxcut_3q_perturbed",
+     "ising_zzzz_4q",
+     "simon_10q"
+    ],
+    "only_b": [
+     "dj_constant_4q_perturbed",
+     "ising_field_coupling_5q_perturbed",
+     "reversible_full_adder_5q",
+     "w_state_3q",
+     "zstring_linear5_scattered_perturbed"
+    ],
+    "both": [
+     "field_coupling_linear5_scattered",
+     "field_coupling_linear5_scattered_perturbed",
+     "grover_3q",
+     "grover_4q",
+     "grover_5q_perturbed",
+     "ising_linear5_mixed_perturbed",
+     "qaoa_maxcut_4q",
+     "qft_3q_perturbed",
+     "qft_5q_perturbed",
+     "qubo_ising_3var",
+     "qubo_ising_5var_perturbed",
+     "reversible_boolean4_8q",
+     "vqe_h2_r075",
+     "zstring_linear5_full_chain"
+    ]
+   },
+   "ordinal": {
+    "exact_agreement": 0.9,
+    "spearman": 0.6464883991126241,
+    "mean_abs_diff": 0.19166666666666668,
+    "dist_a": {
+     "0": 100,
+     "1": 0,
+     "2": 20,
+     "3": 0
+    },
+    "dist_b": {
+     "0": 100,
+     "1": 1,
+     "2": 19,
+     "3": 0
+    },
+    "confusion": {
+     "0->0": 94,
+     "0->1": 1,
+     "0->2": 5,
+     "0->3": 0,
+     "1->0": 0,
+     "1->1": 0,
+     "1->2": 0,
+     "1->3": 0,
+     "2->0": 6,
+     "2->1": 0,
+     "2->2": 14,
+     "2->3": 0,
+     "3->0": 0,
+     "3->1": 0,
+     "3->2": 0,
+     "3->3": 0
+    },
+    "reaches>=1": {
+     "n_a": 20,
+     "n_b": 20,
+     "jaccard": 0.5384615384615384,
+     "only_a": [
+      "ghz_linear5_endpoints",
+      "grover_5q",
+      "ising_linear5_endpoints",
+      "ising_weighted_maxcut_3q_perturbed",
+      "ising_zzzz_4q",
+      "simon_10q"
+     ],
+     "only_b": [
+      "dj_constant_4q_perturbed",
+      "ising_field_coupling_5q_perturbed",
+      "ising_weighted_maxcut_5q",
+      "reversible_full_adder_5q",
+      "w_state_3q",
+      "zstring_linear5_scattered_perturbed"
+     ],
+     "both": [
+      "field_coupling_linear5_scattered",
+      "field_coupling_linear5_scattered_perturbed",
+      "grover_3q",
+      "grover_4q",
+      "grover_5q_perturbed",
+      "ising_linear5_mixed_perturbed",
+      "qaoa_maxcut_4q",
+      "qft_3q_perturbed",
+      "qft_5q_perturbed",
+      "qubo_ising_3var",
+      "qubo_ising_5var_perturbed",
+      "reversible_boolean4_8q",
+      "vqe_h2_r075",
+      "zstring_linear5_full_chain"
+     ]
+    },
+    "reaches>=2": {
+     "n_a": 20,
+     "n_b": 19,
+     "jaccard": 0.56,
+     "only_a": [
+      "ghz_linear5_endpoints",
+      "grover_5q",
+      "ising_linear5_endpoints",
+      "ising_weighted_maxcut_3q_perturbed",
+      "ising_zzzz_4q",
+      "simon_10q"
+     ],
+     "only_b": [
+      "dj_constant_4q_perturbed",
+      "ising_field_coupling_5q_perturbed",
+      "reversible_full_adder_5q",
+      "w_state_3q",
+      "zstring_linear5_scattered_perturbed"
+     ],
+     "both": [
+      "field_coupling_linear5_scattered",
+      "field_coupling_linear5_scattered_perturbed",
+      "grover_3q",
+      "grover_4q",
+      "grover_5q_perturbed",
+      "ising_linear5_mixed_perturbed",
+      "qaoa_maxcut_4q",
+      "qft_3q_perturbed",
+      "qft_5q_perturbed",
+      "qubo_ising_3var",
+      "qubo_ising_5var_perturbed",
+      "reversible_boolean4_8q",
+      "vqe_h2_r075",
+      "zstring_linear5_full_chain"
+     ]
+    },
+    "reaches>=3": {
+     "n_a": 0,
+     "n_b": 0,
+     "jaccard": null,
+     "only_a": [],
+     "only_b": [],
+     "both": []
+    }
+   }
+  }
+ }
+}

@@ -24,7 +24,9 @@ docker compose up -d
 curl http://localhost:8000/api/health
 ```
 
-Expect `{"qdrant":"1020 documents","ollama":"qwen2.5-coder:7b"}`. If Ollama
+Expect `{"qdrant":"875 documents — matches the pin","ollama":"qwen2.5-coder:7b"}` (the
+index is 875 points; the string comes from `src/qcagent/retrieval/pin.py`, and a count that
+differs from the pin is REFUSED rather than served). If Ollama
 reads *unreachable*, the health message names the URL it tried and the usual
 cause. Then open <http://localhost:8000>.
 
@@ -116,7 +118,9 @@ and the verdict says nothing was verified. The failure is visible in one
 glance without the system ever claiming success.
 
 If asked why it didn't just get it right: the generator is a 7B local model,
-and the measured success rate over the reference suite is 1.7%. The product's
+and the measured success rate over the reference suite is 1.8% (6 of 341 valid runs,
+the 19/09 baseline, run `ce9614fa3a6f60a6`: pre-F28, corpus 2.x, three seeds that are not
+independent; historical, quote it only with that run and denominator). The product's
 claim is not that generation is reliable — it is that you are told precisely
 what was and was not established.
 

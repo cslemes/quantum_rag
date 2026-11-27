@@ -213,6 +213,108 @@ convention or component the family also exercises).
 | qaoa_p1 | 12 | 12 |
 | two_qubit_ansatz_energy | 6 | 6 |
 
+**The principal explanation of any improvement: `diagonal_phase_ising` shares a skill with 49 of the 120 test
+statements (41%), 49 strict and 49 general.** It is the first new family in the greedy order (reach 18 to 55 fully
+reached statements, +37 of the 72 the four approved families add), it has 6.14e+18 distinct variations, and its
+principal skills (`z_hamiltonian_pauli_sum` 49, `diagonal_phase_evolution` 43, `multi_body_z_string` 21,
+`qubo_to_ising` 6) are named by 49 test statements in total. Strict equals general because the family has no
+secondary skills, so no reading of "adjacent" shrinks the figure. Any improvement measured on the 120 therefore
+has this family as its leading candidate explanation, ahead of anything the other seven contribute, and a
+per-family breakdown of the tuned result (tasks naming a `diagonal_phase_ising` skill versus the other 71) must
+be reported alongside the headline. The exact-match gates exclude identical statements and circuits; they do not
+remove this shared skill, which the decision to drop the family-held-out slice made legitimate and which the
+final claim ("trained for this benchmark's distribution") is bounded by.
+
+Because the adjacency is fixed from the statements before training, the binned reporting below is what makes
+this more than a caveat: it is the dose-response reading (does improvement scale with the number of adjacent
+training families, i.e. skill transfer, or is it flat, i.e. general Qiskit capability).
+
+## Registered analytic structure (2026-10-28, before any generation)
+
+**Approved set (revised 2026-10-28).** Seven families, 350 accepted each, 2,450 total, equal allocation: three
+built (`qubit_permutation`, `stabilizer_graph_states`, `pauli_hamiltonian_energy`) and the first four new in
+greedy order (`diagonal_phase_ising`, `kickback_bv_dj`, `qaoa_p1`, `qft`). Simon is not among them. Tightest:
+`kickback_bv_dj`, 2,035 variations for 350 (5.8x).
+
+**`independent_biased_bits` is dropped from the training set.** It has no primary skill, so it cannot enter the
+primary analysis, and the suite contains no task of its kind; its contribution is unmeasurable by construction
+and its 12.5% of the budget is better spent as 350 instead of 300 on each of the other seven. It stays as the
+pilot record (`pilot-v1`). The earlier eight-family figures (300 each, 2,400) are superseded.
+
+**Binning, committed now.** Every one of the 120 test tasks is binned by the NUMBER of approved families it is
+adjacent to. **Primary analysis: three bins, 0 / 1 / 2+, with n = 19 / 59 / 42 (strict adjacency: the statement
+names a PRIMARY skill of the family).** The collapse of 3+ into 2+ is registered now, before any data, because at
+n = 8 the 3+ bin is unreadable (about +/-35 points on a proportion); collapsing after seeing the numbers would
+not be the same act. The four-bin breakdown 0 / 1 / 2 / 3+ (19 / 59 / 34 / 8) is kept as DESCRIPTION. Sensitivity
+analysis, also registered: GENERAL adjacency (primary or secondary), where bin 0 has one task and is dropped from
+the contrast: 1 against 2+ (71 against 48). The bins, the strict definition as primary and the outcomes below are
+not to be changed after the base or tuned numbers are seen. Code: `analysis/adjacency_bins.py` (writes
+`bench/adjacency_bins.json`; the 2+ bin is the sum of its 2 and 3+ bins).
+
+**Outcomes (revised three times, 2026-10-28; this is the final form, registered before any data).**
+
+- **Primary dose-response outcome: the ORDINAL DEPTH attempt 1 reaches in the cascade, per task** (n = 120, five
+  levels instead of two): 0 did not parse; 1 parsed but did not execute; 2 executed but did not transpile;
+  3 transpiled but failed the semantic (or resource) check; 4 passed. The base sits low (19 of 120 compile at
+  attempt 1, i.e. reach level 3 or 4), so there is room to move upward. Reported per bin as the paired change
+  (tuned level minus base level, per task) with its mean and a bootstrap 95% interval; the claim thresholds are
+  computed from the final base run and registered before the tuned run, not set here.
+  *Derivation, from `RunRecord.error_history` entries with `iteration == 1`* (the recorded fields are
+  `stage`, `error_type`, `message`; `StaticResult.parsed/executed/transpiled` are not kept per attempt):
+  `DeprecatedAPI`, `GenerationTruncated` and an `ast.parse` `SyntaxError` -> 0;
+  `MissingImport`, `UnknownSymbol`, `HallucinatedSymbol`, `QubitIndexError` and a sandbox-raised `SyntaxError` -> 1;
+  `TranspilationFailure`, `CircuitSerializationFailure` -> 2; any `stage == "semantic"` or `"resource"` error, or a
+  `ParameterBindingError` filed under "static" (the known edge case: it is raised inside the semantic check) -> 3;
+  no error at iteration 1 -> 4.
+  **Known weak joint, registered rather than discovered:** `check_static` labels `SyntaxError` both for an
+  `ast.parse` failure (message is the bare parser text) and as the FALLBACK for any other sandbox execution failure
+  (message is stderr, `ExcName: ...`), so levels 0 and 1 are separated only by that message shape; and
+  `DeprecatedAPI` is a string scan that fires before parsing, so level 0 includes code that would have parsed.
+  PROPOSED, to be confirmed by the owner: audit all attempt-1 `SyntaxError` records of the final base run by hand;
+  if more than 5% are assigned to the wrong level 0/1, merge levels 0 and 1 into one ("did not execute") for
+  every run, base and tuned, and say so. The 5% is a proposal made before any data.
+- **Secondary:** compila@1 by bin (binary).
+- **Negative control: sigma_code** (the share of failures whose five attempts emitted byte-identical code).
+  Phase 1 trains attempt-1 prompts only (requirements + retrieved context); the model never sees the retry format
+  (prior errors plus an edit instruction), and the registered prediction is that sigma_code does not move. A measure
+  predicted to stay flat cannot be the dose-response outcome. As a control it is informative in both directions:
+  flat across bins and flat before and after = training reached attempt-1 behaviour and not repair; if it moves
+  WITH adjacency, the attribution is wrong. Training does not include retry prompts; that is phase 2.
+  *Record of how this was chosen:* sigma_code was first registered as primary for its power (59.7% over 119
+  failures, about 11, 35 and 20 stuck tasks in the three bins), a property of the measure, without checking
+  whether it was relevant to what phase 1 trains, a property of the design. Chapter 6, §6.5 records it.
+- **Conditional, only if free: the per-task fraction of attempts that compiled.** Not needed for the primary
+  analysis. With 71 of 119 failures emitting byte-identical code in all attempts the fraction is 0 or 1 for those
+  tasks; the extra information exists only in the 48 failures whose attempts vary. It is taken over the attempts
+  actually made (`RunRecord.iterations`), attempt k compiled iff no `stage == "static"` error has `iteration == k`,
+  and it inherits the `ParameterBindingError` edge case above. No pooled attempt-level test is registered.
+- **Description only, never the dose-response outcome:** success per bin (no denominator at these rates: per-bin
+  base counts will be 0 or 1). That does not compromise the design: the primary outcome is the ordinal depth.
+
+**Union size (hand-derived from `bench/skill_histogram.json`; the script is the authority and must reproduce it).**
+Seven families.
+
+| definition | union of 120 | bin 0 | bin 1 | bin 2 | bin 3+ |
+|---|---|---|---|---|---|
+| strict (primary) | 101 | 19 | 59 | 34 | 8 |
+| general (primary + secondary) | 119 | 1 | 71 | 26 | 22 |
+
+Dropping `independent_biased_bits` leaves the strict bins unchanged (it had no primary skill). Under the general
+definition it lowers the union from 120 to 119: its `single_qubit_rotation` reach was the only general adjacency
+of `w_state_5q_perturbed`. That restores a control of ONE task, which is no control: the general sensitivity
+analysis has no usable zero bin, and its contrast is among 1 / 2 / 3+ only (71 / 26 / 22). Read generously, seven
+verifiable families touch 119 of 120 statements; the benchmark's skill space is that small.
+
+**What the zero bin is (accepted confound).** Under the strict definition the 19 tasks in bin 0 ARE the four
+families not chosen: Grover (5), Simon (5), W state (5) and the reversible adders and Boolean logic (4). A gap
+between bin 0 and the rest is indistinguishable from "those four families are different", and the base run cannot
+settle it.
+
+**Limitation of the design, stated as such.** The contrast with power (bin 0 against bins 1+) is the confounded
+one, and the gradient without confounding (1 against 2+, after the registered collapse) is the one without power. If both point the
+same way, that is weak convergent evidence; if they disagree, nothing is claimed. Neither carries a conclusion
+alone.
+
 **Leakage consequence of dropping the slice.** Training on the same family is now allowed, so the gates carry
 the whole burden. Families whose test statements are templated (Bernstein-Vazirani, Simon, Grover, QFT, QPE,
 QAOA, GHZ over a subset, the reversible circuits) will produce training statements lexically close to them if

@@ -29,6 +29,9 @@ deste projeto. Os achados estão agrupados por tema porque a unidade que se
 repete é o tema, não o episódio: o mesmo defeito reaparece em lugares que não
 têm nada em comum, e é isso que o torna um achado.
 
+**Fuso horário.** Toda data deste capítulo está em **UTC** (os registros de execução estão em UTC; a hora local do
+autor é UTC−3, e uma data local à noite cai um dia antes). Uma data local inevitável vem rotulada.
+
 **Convenções.** Todo número carrega, onde se aplica, a build do servidor
 Ollama sob a qual foi obtido, porque o capítulo mostra (§6.4 e §6.5) que o
 mesmo modelo, o mesmo código e a mesma semente dão resultados por tarefa
@@ -210,9 +213,19 @@ sinal QUBO→Ising (§6.1); e um controle fixo em vez de variável no oráculo
 perturbado de dois Deutsch–Jozsa, que, sendo o `CX` autoinverso, colapsaria
 silenciosamente para uma função de um único bit.
 
-**Evidência [a].** Cinco erros em **120 referências construídas** (uma por
-tarefa da suíte: 114 circuitos QPY e 6 Hamiltonianos em JSON), cada erro
-reproduzido por computação.
+**Evidência [a] para os cinco erros; nenhuma taxa e nenhum denominador.** Cinco erros
+de método, cada um reproduzido por computação, em duas categorias que **não se
+somam**. (i) *Rendimento do processo:* o erro 5 (controle fixo no oráculo perturbado
+de Deutsch–Jozsa) foi pego **antes** de a referência ser commitada, ao imprimir o
+diagrama do circuito, antes de existir qualquer arquivo de tarefa. É a melhor
+instância da lista, não uma baixa: pegar o erro de forma prospectiva é para o que a
+construção independente serve. (ii) *Qualidade do artefato:* os outros quatro, que
+na leitura do autor foram pegos em referências já commitadas (as notas só
+estabelecem o estado de commit para o erro 5; para os demais não foi verificado no
+histórico do git). Não há denominador: o número de oráculos construídos nunca foi
+contado exatamente, e um erro pode tocar várias referências (a direção do laço da
+QFT, por exemplo). O número de referências **distintas** afetadas não foi derivado,
+e por isso este capítulo não afirma taxa (§6.5, item 11).
 
 ### O escopo de uma gramática, achado por uso
 
@@ -375,6 +388,22 @@ não, inferida de dicas "diferentes", era um artefato de contagem (a última ten
 perseguiu o resíduo de 18 execuções (15% das falhas) ainda presas em truncagem com uma sequência de parada na cerca
 de fechamento: a própria evidência desta execução diz o que aconteceria, as liberadas viram presas comuns e não
 sucessos, de modo que a correção subiria o `sigma` e não mudaria mais nada. **[a]**
+
+### Um teste cujo nome afirma mais que as asserções
+
+O portão lexical de vazamento rejeitou **0 de 80** enunciados do piloto (maior pontuação 0,029 contra o limiar de
+rejeição 0,283), e o que existia como controle negativo dele era mais fraco que o nome. Em
+`tests/unit/test_distill_gate.py`, `test_a_copy_of_a_test_prompt_is_rejected_and_logged_without_test_text` (linha 60)
+não alimenta o enunciado literal: acrescenta um sufixo (`" Please be careful."`); o nome diz "registrado sem texto de
+teste" e o corpo não olha o registro de rejeição; só afirma o veredito e que o vizinho mais próximo começa por
+`bell_phi`. `test_a_light_edit_lands_in_review_or_rejection` (linha 66) aceita `review` além de `reject`, e nenhum dos
+dois confere pontuações; os dois passariam contra um portão substancialmente mais fraco. É a mesma forma do
+`SyntaxError` acima (um rótulo que cobre mais do que a coisa contém), no código de teste: o nome promete uma
+garantia que as asserções não dão, e quem lê a lista de testes verdes conclui que ela existe. O substituto
+(`tests/unit/test_distill_gate_known_duplicates.py`, 54 linhas) exige rejeição com pontuação 1,0 para as 120
+declarações literais e rejeição para as 120 com uma palavra do meio removida, imprimindo mínimo e máximo contra
+`reject_at`. **Escrito e ainda não executado;** até rodar, 0 de 80 continua não sendo evidência. **[b]** (dois
+testes, lidos.)
 
 ---
 
@@ -758,7 +787,7 @@ estavam no enunciado antes de qualquer código rodar.
    atualização entre a leitura e o lançamento. **A sexta foi cometida enquanto a
    seção que documenta o padrão estava sendo escrita.**
 
-**Uma sétima, e a terceira falha de revisão, de mecanismo diferente.** Na pergunta que originou a previsão de
+**7. Uma sétima, e a terceira falha de revisão, de mecanismo diferente.** Na pergunta que originou a previsão de
 F-prime, "de 2 a 3 dicas distintas por execução presa" foi registrada como a manchete do registro ("o prompt varia e a
 resposta não"), sem perguntar quais eram os valores distintos: eram quatro dicas idênticas mais a dica vazia da última
 tentativa (nenhum crítico roda depois do teto). A contagem veio de uma análise feita pelo agente de código que acompanha o trabalho, sem inspeção dos valores,
@@ -771,6 +800,119 @@ frase melhor recebe menos escrutínio. É um motor de falha distinto, e a força
 
 O remédio comum às seis é barato quando os registros existem: checar a premissa
 contra eles *antes* de construir o teste em cima dela.
+
+**8 e 9. Mais duas, de 2026-10-29, ambas do autor do pedido, ao avaliar a conferência de três arquivos.** (8, antes "1") *Peso excessivo
+a um sinal fraco:* "o agente não encontra os próprios arquivos" é muito menos que "o trabalho relatado não existe", e
+foram tratados como equivalentes; a conferência por leitura mostrou que os três arquivos existiam. (9, antes "2") *Citar de memória
+sem checar:* `eval_retrieval.py` foi citado como ausente, e existe. É a categoria do **fato interno obsoleto, citado no
+presente** (§6.5, abaixo), do tipo *estado* (o 39% é do tipo *cifra*). O que importa mais que a contagem: essa categoria **já estava
+catalogada** neste capítulo quando foi repetida. Catalogar não impediu a recorrência, o que é evidência sobre quão fraca
+é a documentação como contramedida; vale mais para o capítulo que mais uma marca na contagem. (Não alterei a contagem
+de instâncias daquela seção.) **[b]** (um episódio.)
+
+**10. Uma alegação de ausência sobre a literatura externa, afirmada sem busca (2026-10-29).** O esqueleto do
+relatório trazia, na seção de contexto, o item "ausência de benchmark público para geração de circuitos quânticos"
+(e a contribuição do trabalho podia ser lida como apoiada nele). Era falso: a primeira busca achou o Qiskit HumanEval
+(101 tarefas), o QuanBench (44) e o QCircuitBench (25 algoritmos). A alegação era do assistente que redigiu o esqueleto,
+foi afirmada sem pesquisar, e ficou no documento até a bibliografia ser feita (24 dias, segundo o autor). **O mecanismo
+é próprio e distinto dos anteriores:** não é premissa errada sobre o código sob teste, nem fato obsoleto do projeto
+(que vale sobre o passado do próprio trabalho), nem escolha de instrumento; é uma afirmação sobre o **mundo externo**
+cuja forma é a **ausência**. Uma alegação de ausência exige *mais* evidência que uma de presença (basta um contraexemplo
+para refutá-la, e é preciso ter procurado em toda parte para sustentá-la), e recebeu *nenhuma*: a alegação que mais
+precisava de sustentação teve a menor. A contramedida é uma busca registrada antes de afirmar, com o que foi buscado e
+onde; e a redação passa a ser a descrição do que se encontrou, nunca "não existe". **[a]** (um caso; verificado pela
+busca, `docs/relatorio/bibliografia.md`.) *O arquivo é a autoridade da numeração:* os itens 1 a 11 desta lista estão
+numerados aqui, e as mensagens do autor deixam de usar ordinais.
+
+**11. Um intervalo de confiança aplicado a uma quantidade cujo numerador e denominador nunca foram estabelecidos
+(2026-10-29, do assistente).** Escreveu-se "5/120 = 4,2%, IC 95% de Wilson de 1,8% a 9,4%" para a taxa de erros de
+método nas referências. Os cinco erros são *erros*, não referências; um erro pode tocar várias referências (a direção do
+laço da QFT, a convenção QUBO), uma referência pode ter carregado dois, e as próprias notas (F4) contam os cinco sobre
+"~150 oráculos construídos", não 120. O intervalo fez um par numerador-denominador não verificado parecer uma medida.
+**O mecanismo:** a precisão formal de uma estatística (um intervalo, três casas) substitui a pergunta sobre o que se
+contou. Contramedida: antes de qualquer taxa, derivar o conjunto de unidades afetadas (§6.2) e só então dividir. A taxa
+foi retirada do esqueleto (§1.5) e deste capítulo (§6.2). **[a]** (um caso; as notas F4 e este capítulo são o registro.)
+
+**12. Uma taxa calculada sobre um conjunto selecionado pela propriedade que se mede (2026-10-30, do autor do pedido,
+apontada ao conferir a tabela da observação final).** A alegação "dez das onze entradas são do mesmo lado" tira a
+prevalência de uma propriedade (ser erro do lado consultivo) de uma lista que foi **selecionada** por essa propriedade:
+o título da lista é "premissas erradas do lado consultivo". A contagem é circular por construção e não podia dar outro
+resultado. É o mecanismo da validação circular de §6.1, visto de outro ângulo: lá, um sistema propõe o próprio critério
+de aceitação e a checagem não pode falhar; aqui, uma lista escolhida por uma propriedade é usada para medir a
+prevalência dessa propriedade, e a medida não pode falhar. Nos dois, o critério sai do artefato que ele deveria avaliar.
+Distinto do item 11 (numerador e denominador não estabelecidos): aqui ambos estão bem definidos e o defeito é a
+seleção. **[a]** (um caso; a tabela da observação final é o registro.)
+
+**13. "Nenhuma foi pega por argumento" (2026-10-30, do autor do pedido): atratividade retórica, o mesmo mecanismo do
+item 7, cometida numa afirmação sobre a própria lista de mecanismos.** A frase era mais forte e mais limpa que a
+verdadeira (nove das onze foram pegas ao confrontar a alegação com um artefato; a 3 e a 11 começaram como raciocínio), e
+uma alegação que faz uma frase melhor recebe menos escrutínio. Pega ao conferir a frase contra a tabela. **[a]** (um
+caso.)
+
+### Uma medida bem medida do objeto errado
+
+O `sigma_code` foi registrado como desfecho primário da dose-resposta da destilação porque é a medida mais bem
+dimensionada do experimento: 71 de 119 falhas (59,7%, IC 95% de 50,7 a 68,0%), exata porque a traça carrega o hash do
+código. Essa é uma propriedade *secundária* da medida. A primária, se ela pode se mover sob aquilo que o treino altera,
+não foi checada: a fase 1 não treina reparo (os dados são todos do formato da tentativa 1), e a previsão registrada já
+dizia que o `sigma_code` não se move. Uma medida prevista para ficar plana não pode ser o desfecho de uma dose-resposta.
+Foi pega por uma observação sobre o formato do prompt de nova tentativa, feita ao escrever o roteiro de treino, e não
+por qualquer verificação do registro. Correção: o `sigma_code` passa a **controle negativo** (plano entre
+compartimentos e antes/depois confirma que o treino alcançou a tentativa 1, não o reparo), e o desfecho primário passa
+a ser a profundidade ordinal da tentativa 1 na cascata (quatro níveis; `distill-pilot-families.md`). **[b]** (um caso.)
+
+**O mecanismo: uma medida bem medida do objeto errado.** Otimizou-se uma propriedade *secundária* da medida e pulou-se
+a primária. O poder estatístico foi a propriedade secundária desta vez; poderia ter sido a facilidade de cálculo ou a
+disponibilidade dos dados. É mais perigoso que uma medida ruim, porque uma medida ruim não sobrevive à revisão, e uma
+boa medida do objeto errado sobrevive: passa por todos os critérios que a revisão normalmente aplica (tamanho da
+amostra, exatidão, intervalo, reprodutibilidade), que são todos critérios sobre a medida, e nenhum sobre o que ela
+mede.
+
+**Distinto das duas falhas anteriores.** Familiaridade e atratividade retórica (acima) são falhas em *julgar uma
+alegação*: a alegação é aceita sem a verificação que lhe cabia. Esta é uma falha em *escolher um instrumento*: nenhuma
+alegação falsa foi aceita (o `sigma_code` é de fato exato e bem dimensionado), e o defeito está em qual objeto a medida
+aponta. Por isso a revisão de alegações, por rigorosa que seja, não a pega; só a pergunta "o que, no desenho, faz esta
+medida se mover?" pega.
+
+### Trabalho invisível por estar no lugar errado
+
+Quarta instância, na lista do autor: a interface numa ramificação enquanto o trabalho corria na principal; semanas sem
+repositório; o `recall@8` obsoleto em `MIGRATION.md`; e os capítulos do relatório divididos entre
+`docs/relatorio/` (capítulo 6) e `specs/001-qcircuit-agent/` (os demais e o esqueleto), de modo que uma instância nova
+da §6.5 foi escrita no esqueleto e não no capítulo. Nas quatro, o artefato existia e estava correto; o que faltava era
+estar onde quem o procura olha. *(As três primeiras são citadas da lista do autor, não re-derivadas nesta edição.)*
+
+### O laço de revisão não tinha verificação independente do relato
+
+Achado de gestão, e da mesma classe dos que este trabalho documenta, aplicada ao processo do próprio trabalho. A tese é
+que nenhum veredito vem de julgamento do modelo; mas a conclusão de uma tarefa de implementação era aceita pelo relato
+do agente que a executou, e o relato descrevia o conteúdo ("adicionei uma seção que explica X"), que o revisor não
+tinha como conferir de onde estava.
+
+**A evidência é estrutural, não um incidente.** Ao longo de semanas de aprovações, a primeira verificação independente
+do relato do agente foi pedida em 2026-10-29, custou, segundo o autor, um comando (a leitura de três caminhos), e nada
+antes dela havia sido conferido. Isso vale qualquer que seja o resultado da conferência. Neste caso o resultado foi
+limpo: `specs/001-qcircuit-agent/training-handoff.md` (253 linhas), `scripts/train_qlora.py` (240) e
+`scripts/serve_adapter.py` (122) existem; a causa da dúvida foi memória de sessão, e o trabalho estava lá.
+
+**Retratado.** Uma versão anterior desta subseção afirmava uma "segunda instância" de trabalho relatado e não
+encontrado, e citava `eval_retrieval.py` como a primeira. Ambas as afirmações estão **retiradas**: os três arquivos
+existem, e `analysis/eval_retrieval.py` também existe (leitura de 2026-10-29). Os erros que produziram a afirmação estão
+na lista do lado consultivo (§6.5, itens 8 e 9 da lista do lado consultivo).
+
+**Regra a partir daqui:** toda alegação de conclusão cita um artefato verificável (caminho, contagem de linhas,
+*commit*), nunca a descrição do que o arquivo contém; vale também para registros. **[b]** (o fato estrutural é um
+registro do próprio processo; não há contagem de instâncias.)
+
+**A regra de verificação se pagou na primeira passada.** Ao montar a bibliografia do capítulo 2, a regra "nenhuma
+entrada sem ter sido aberta e conferida contra a página" pegou dois defeitos em 23 entradas candidatas: (1) o DOI que o
+assistente lembrava para o trabalho de Honarvar et al. sobre teste baseado em propriedades de programas Q# resolve para
+um artigo sem relação ("Linecept: An Early Prototype of a Timeline-Based Design Coordination Tool"); (2) o artigo
+arXiv:2404.00971 tem hoje outro título (*Beyond Functional Correctness: Exploring Hallucinations in LLM-Generated
+Code*) que o assumido de memória. Os dois teriam entrado no relatório como citação alucinada ou mal atribuída, num
+trabalho cuja tese é que conteúdo gerado tem de ser verificado. É a tese aplicada à própria bibliografia. Os dois erros
+eram da recordação do assistente, não de quem pediu. **[a]** (2 de 23, uma passada; a bibliografia é o registro:
+`docs/relatorio/bibliografia.md`.)
 
 ### A leitura da taxa de regressão
 
@@ -809,15 +951,26 @@ a: dados sintéticos verificados por oráculo, da mesma distribuição, melhoram
 nunca viu; não é generalização fora da família. **[a]** (64 de 96, da varredura dos enunciados; a regra de
 identidade de mecanismo é uma leitura operacional, descrita em `distill-family-selection.md`.)
 
-### Uma cifra interna de antes da correção, citada no presente
+### Um fato interno obsoleto, citado no presente
 
 É uma categoria à parte, e não uma subespécie da premissa não verificada. Uma
 premissa errada produz uma *investigação* errada, que os registros ainda podem
-pegar. Uma cifra velha, escrita no presente, produz um **número errado
-publicado**. A fonte é a história do próprio projeto: uma medição que era
-verdadeira quando feita, num estado do código que uma correção depois moveu, e
-que continua circulando sem o estado em que valia. Quatro instâncias, achadas
-por uma varredura dos capítulos 5 e 6:
+pegar. Um fato velho, escrito no presente, produz uma **afirmação errada
+publicada**. A fonte é a história do próprio projeto: algo que era verdadeiro
+quando foi observado e que continua circulando sem o estado em que valia. Há dois
+tipos, e a distinção se justifica porque **as contramedidas diferem**:
+
+- **Cifra obsoleta:** um número da história do projeto, citado depois de uma
+  correção o ter movido (o 39%). Pega-se citando a execução e a data ao lado do
+  número.
+- **Estado obsoleto do repositório ou do projeto:** uma condição que valia antes e
+  foi afirmada como atual sem conferir (`eval_retrieval.py` relatado como ausente,
+  quando existe). Não há número ao lado do qual pôr uma data; só se pega
+  **conferindo antes de afirmar**.
+
+Cinco instâncias, quatro achadas por uma varredura dos capítulos 5 e 6 (as três
+primeiras são cifras; a quarta, um estado) e a quinta citada de memória em
+2026-10-29 UTC:
 
 - **"O import faltando é a causa dominante de falha do 7B, 39%."** A cifra
   (112 dos 287 `failed_static`) é do baseline de 19/09 (T102, Ollama 0.34.1),
@@ -837,12 +990,31 @@ por uma varredura dos capítulos 5 e 6:
   leva", tempo de execução para "quanto cômputo consome".
 - **"Não foi investigado"** (§5.3, o resumo do circuito serializado), texto que
   sobreviveu à investigação que o resolveu mais adiante no mesmo capítulo. Não é
-  uma cifra, é a mesma falha em prosa.
+  uma cifra, é a mesma falha em prosa (um estado: "não investigado" valia antes
+  da investigação).
+- **`eval_retrieval.py` "ausente"** (2026-10-29 UTC, no processo, não no texto do
+  relatório). Citado como exemplo de trabalho relatado e não encontrado; o
+  arquivo `analysis/eval_retrieval.py` existe. Um estado do repositório que valeu
+  em algum momento e foi afirmado como atual, de memória, sem conferir. Retirado
+  quando conferido por leitura.
 
-O remédio é a regra de redação das convenções (cada cifra nomeia a execução e o
-estado do código, e nenhuma cifra pré-correção vai para o presente) e a varredura
-dos dois capítulos contra ela. **[a]** Quatro instâncias, uma delas capturada
-antes da publicação; as outras três estavam no texto.
+O remédio para as cifras é a regra de redação das convenções (cada cifra nomeia a
+execução e o estado do código, e nenhuma cifra pré-correção vai para o presente)
+e a varredura dos dois capítulos contra ela; o remédio para os estados é conferir
+antes de afirmar, e nenhuma regra de redação o substitui. **O ponto desta seção é
+a recorrência:** a categoria já estava catalogada aqui quando a quinta instância
+foi cometida. Catalogar não impediu a repetição, o que é evidência sobre quão
+fraca é a documentação como contramedida. **[a]** Cinco instâncias, uma capturada
+antes da publicação (o 39%); três estavam no texto; uma foi afirmada no processo e
+retirada na conferência.
+
+**Uma cifra sem origem não é uma cifra obsoleta.** Uma cifra obsoleta pode ser rastreada até o estado em que valia
+(execução, build, data) e corrigida citando-os; uma cifra **sem fonte** não tem estado a que voltar e só pode ser
+**removida**, nunca corrigida. O caso: "suíte … rodando em 108 minutos" no roteiro do orientador. O autor afirma que
+não tem origem, e nos capítulos 5 e 6 e no *runbook* da demonstração, que li, nenhuma execução tem esse tempo (as runs
+E e G levaram 81,7 e 83,9 min de relógio; a suíte de 360 execuções do baseline, 3 h 26 min a frio). Não conta entre as
+cinco instâncias acima: é outra categoria, e a contramedida delas (citar a execução e a data ao lado do número) nem se
+aplica, porque não há o que citar. **[b]** (um caso.)
 
 ### O instrumento fraco esconde o defeito do texto
 
@@ -859,6 +1031,65 @@ recusas num braço. A suíte vigente, de C em diante, não tem esses
 enunciados.) É o mesmo mecanismo do teste fora do regime, do lado do
 instrumento: o defeito estava no texto o tempo todo, e o gerador usado para
 medir era fraco demais para tropeçar nele.
+
+### Um documento falado e não revisado
+
+Perigo distinto do de um documento lido. O roteiro da reunião com o orientador (237 linhas, o documento menos revisado
+do projeto, e o único que é **dito** à pessoa que avalia o trabalho) foi lido por inteiro uma vez, em 2026-10-29, e
+trouxe dois itens que teriam sido falados: (1) a demonstração "o circuito falhou, o sistema diagnosticou, corrigiu,
+convergiu", contra as medições do §6.6: toda execução que gerou código e falhou chegou à iteração 5, **113 de 113 em
+C, 115 de 115 em E e em G, 118 de 118 em F**, e o laço só sai antes do teto nos sucessos (7 de 120 em C); (2) o "falta
+experimento" do §4, que diz que o aparato de inferência estatística saiu e que uma comparação reduzida "custaria uma
+semana", enquanto um experimento registrado de base contra ajustado, com limiares e previsões, está em andamento
+(`distill-pilot-families.md`). **O mecanismo:** um documento lido pode ser conferido pelo leitor; um documento falado
+sai, frase a frase, numa resposta ao vivo, e nada nela é conferido antes de sair. O ensaio piora: o roteiro soa fluente
+e seguro, e é o que se diz sob pressão. Nenhum dos dois itens veio de revisão; vieram de uma leitura completa, de uma
+vez. Contramedida: o que será falado passa por uma varredura (cada cifra e cada alegação contra os capítulos) antes do
+uso, e é **retirado, não remendado**, quando o estado que descreve deixou de existir (o roteiro foi retirado em
+2026-10-30). **[a]** para os números do primeiro item, **[b]** para o mecanismo (um documento, dois itens).
+
+### Observação final: onde estavam os erros desta seção e quem os pegou
+
+Derivada da lista numerada acima (itens 1 a 11), com o que o texto de cada item estabelece. Não é uma afirmação
+independente da lista.
+
+| # | onde a alegação errada foi feita | como foi pega |
+|---|---|---|
+| 1 | hipótese do orientador | medição sob reset por execução |
+| 2 | especificação (D3h) | busca no código do despacho |
+| 3 | proposta de desenho, aceita na revisão | derivação da lógica de conjuntos ao implementar (raciocínio; o texto não diz se houve teste) |
+| 4 | pedido de verificação | registros e quatro implementações medidas |
+| 5 | desenho do teste | leitura dos registros (o texto diz "sem rodar nada") |
+| 6 | pedido que originou a seção | registros de execução (o portão de versão recusou) |
+| 7 | análise do agente de código, promovida pela revisão | hash do código na traça |
+| 8 | avaliação do autor do pedido | leitura de três arquivos |
+| 9 | citação do autor do pedido | leitura de `analysis/eval_retrieval.py` |
+| 10 | esqueleto do relatório (assistente) | busca na literatura |
+| 11 | texto do assistente | objeção argumentada do autor, depois leitura das notas F4 |
+
+**O que a tabela sustenta.** Em todas as onze, a alegação errada estava num enunciado, hipótese, pedido ou revisão
+anterior a qualquer execução do código sob teste: é o que define a lista. Em nove (1, 2, 4 a 10) o erro foi desfeito
+ao confrontar a alegação com um artefato, que é uma medição, uma busca, registros ou um arquivo lido, e não com o
+argumento. **Duas começaram como raciocínio:** a 3, pega por derivação, e a 11, pega primeiro por uma objeção
+argumentada, e só então confirmada por leitura. Por isso "nenhuma foi pega por argumento" **não se sustenta**; o que se
+sustenta é que, nas nove, nenhuma foi pega *pelo próprio intercâmbio consultivo* debatendo a alegação.
+**Autoria:** o texto não permite derivar uma divisão do tipo "dez de onze são do mesmo lado". As origens registradas são
+o orientador (1), a especificação (2), a proposta de desenho (3), pedidos do autor (4, 6, 8, 9), o agente de código (7) e
+o assistente (10, 11). O que as onze compartilham é o lado, consultivo e anterior à execução, e que duas (3 e 7) são
+falhas de **revisão** registradas como tais: a revisão aceitou ou promoveu a alegação.
+
+**A observação, no tamanho que onze entradas sustentam.** Neste modo de trabalho, alegações fluentes e que encaixam num
+padrão esperado atravessaram o laço consultivo, e o que separou o que se sustenta do que não se sustenta foi, na
+maioria, execução ou confronto com um artefato. Uma revisão sem capacidade de verificar aceita o que soa certo (nos dois
+casos de revisão registrados, 3 e 7, foi isso que aconteceu) e gera, assim, erros plausíveis. É a tese deste trabalho
+sobre código gerado por LLM (saída fluente, no padrão esperado, separada do correto só por verificação determinística)
+aplicada ao laço de aconselhamento do próprio trabalho. **Limites:** onze entradas, de um projeto e de um modo de
+trabalho; a lista contém só erros que foram **achados** (erros não achados não aparecem, de modo que nada aqui estima
+uma taxa); e não há comparação com outro modo de trabalho. **[b]**
+
+*Nota.* A tabela e a observação foram derivadas dos itens 1 a 11. Os itens 12 e 13 nasceram do próprio ato de escrever
+a observação, e os dois foram pegos conferindo a frase contra a tabela, isto é, contra um artefato; não alteram a
+contagem acima e não foram incluídos nela.
 
 ---
 
