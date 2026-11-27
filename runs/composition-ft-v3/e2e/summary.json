@@ -1,0 +1,7 @@
+{
+ "what": "ft-v3 = ft-v2 recipe trained on multitask-v2 (canonical parameter-driven labels for 7 contracts); same evaluation as runs/composition-ft-v2; base controls unchanged (same base, same prompts)",
+ "planner_validation": {"ft_v2": "120/120", "ft_v3": "120/120"},
+ "generator_validation_teacher_planner_prompts": {"ft_v2": "78/115", "ft_v3": "90/115"},
+ "end_to_end_own_planner": {"ft_v2": "83/120", "ft_v3": "90/120", "planner_deficits_ft_v3": 0},
+ "final_val_loss": {"ft_v3": 0.1717, "note": "not comparable with ft-v2 0.192: validation labels of 7 contracts changed"}
+}
