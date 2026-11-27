@@ -45,11 +45,38 @@ O projeto explora essa propriedade. Em vez de confiar no modelo ou num segundo m
 
 **Benchmark de composição** (`bench/composition/`): 24 contratos paramétricos de circuitos (aritmética reversível, predicados com ancilla limpa, rotações controladas, excitações). Cada contrato tem uma referência construída independentemente (`main_references.py`) e um avaliador analítico. Foram geradas 2400 instâncias, com enunciados em português, e divididas antes de qualquer treino: 2279 de treino e 120 de validação (5 por contrato).
 
-**Destilação (QLoRA)**:
+**Processo de destilação**
 
-- Professor: DeepSeek V4.1 Flash via API, cujas respostas foram aceitas apenas quando aprovadas pelo verificador (115/115 na validação).
-- Aluno: Qwen2.5-Coder-1.5B-Instruct, NF4, LoRA r=16/α=32, LR 2e-4, 2 épocas, lote efetivo 16, contexto até 12.800 tokens, RTX 3070 8 GB (cerca de 8 h por treino).
-- Multitarefa: um único adapter faz o papel de planejador e de gerador.
+O modelo pequeno (aluno) aprende a partir das respostas de um modelo maior (professor). Ele só vê respostas que o verificador aprovou.
+
+```mermaid
+flowchart LR
+    A[24 contratos paramétricos] --> B[2400 enunciados<br/>split fixo: 2279 treino / 120 validação]
+    B --> C[Professor gera o código<br/>DeepSeek V4.1 Flash]
+    C --> D{Verificador<br/>determinístico}
+    D -- aprovado --> E[2399 respostas de código]
+    D -- reprovado --> X[descartado]
+    B --> F[Professor planeja<br/>requisitos]
+    F --> G{Parser do<br/>planejador}
+    G -- ok --> H[2275 planos]
+    G -- falha --> X
+    H --> I[Prompt real do agente:<br/>enunciado + requisitos +<br/>documentação recuperada]
+    E --> J[Dataset multitarefa<br/>4550 linhas]
+    I --> J
+    J --> K[QLoRA no Qwen2.5-Coder-1.5B<br/>RTX 3070 8 GB]
+    K --> L[Avaliação nos 120 enunciados<br/>de validação, pelo mesmo verificador]
+```
+
+1. **Enunciados e divisão.** O benchmark gera 2400 enunciados, em português, a partir de 24 contratos paramétricos. A divisão é feita antes de qualquer resposta do professor e fica congelada (hash gravado): 2279 de treino e 120 de validação, 5 por contrato. Um enunciado ficou sem resposta válida e foi excluído.
+2. **Professor gerando código.** O DeepSeek V4.1 Flash, via API, responde cada enunciado. Uma resposta só entra no dataset se o verificador a aprovar: execução isolada, transpilação e equivalência analítica do operador com a operação pedida. Ficaram 2399 respostas.
+3. **Professor planejando.** O mesmo professor responde ao prompt do planejador. A resposta é aceita quando o parser do agente a lê e a largura do circuito coincide com a do enunciado: 2275 de 2399 (114 ilegíveis, 10 recusas). Custo registrado dessa etapa: US$ 4,28.
+4. **Prompts no formato real.** O prompt de cada linha do gerador é montado pelo próprio pipeline do agente: o plano do professor passa pelo nó planejador, o recuperador busca no índice Qdrant fixado (verificado por hash antes e depois) e o prompt da primeira tentativa é renderizado. O aluno aprende exatamente com o formato que vai receber em produção.
+5. **Dataset multitarefa.** Uma linha de planejador e uma de gerador por enunciado: 4320 linhas de treino e 230 de validação. Um único adapter aprende os dois papéis.
+6. **Respostas canônicas (ft-v3 e ft-v4).** Nos 8 contratos em que o aluno errava, a resposta do professor foi trocada por uma construção única gerada por código, depois de passar pelo mesmo verificador. No ft-v4, as funções auxiliares viraram uma biblioteca importável (`qcagent.kit`), e a resposta passou a ter só as chamadas.
+7. **Treino.** QLoRA com o modelo base em 4 bits (NF4), LoRA r=16/α=32, dropout 0,05, LR 2e-4, 2 épocas (540 passos), lote efetivo 16, contexto de até 12.800 tokens, semente 1. Roda numa RTX 3070 de 8 GB em cerca de 8 h.
+8. **Avaliação.** O adapter é carregado sobre o modelo base em bf16 e gera com decodificação gulosa nos 120 enunciados de validação. O julgamento usa o mesmo verificador do passo 2.
+
+Scripts: `scripts/composition_teacher_planner.py` (passo 3), `scripts/composition_multitask_dataset.py` (passo 5), `scripts/composition_canonical_labels.py` e `scripts/composition_kit_labels.py` (passo 6), `scripts/train_qlora.py` (passo 7), `scripts/composition_val_*.py` e `scripts/composition_e2e_prompts.py` (passo 8). Dados publicados em [cslemes/qiskit-composition-1p5b-data](https://huggingface.co/datasets/cslemes/qiskit-composition-1p5b-data).
 
 **Iterações** (cada uma motivada por uma análise das falhas da anterior):
 
