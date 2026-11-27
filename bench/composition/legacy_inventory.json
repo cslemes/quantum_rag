@@ -1,0 +1,45 @@
+{
+  "source": "data/train-v3.jsonl",
+  "sha256": "1C1A848D0F899D0481013294F679B490F8A4AA13E42AC1992E53E9FBD2A6A151",
+  "rows": 2395,
+  "families": [
+    {
+      "family": "diagonal_phase_ising",
+      "count": 350
+    },
+    {
+      "family": "graph_state",
+      "count": 350
+    },
+    {
+      "family": "kickback_bv_dj",
+      "count": 298
+    },
+    {
+      "family": "pauli_hamiltonian_energy",
+      "count": 347
+    },
+    {
+      "family": "qaoa_p1",
+      "count": 350
+    },
+    {
+      "family": "qft",
+      "count": 350
+    },
+    {
+      "family": "qubit_permutation",
+      "count": 350
+    }
+  ],
+  "missing_schema_id": 2395,
+  "scope": "Inventory only: no semantic equivalence or composition audit completed",
+  "candidate_test_families": [
+    "amplitude_amplification",
+    "phase_estimation"
+  ],
+  "candidate_dev_families": [
+    "hadamard_test",
+    "swap_test"
+  ]
+}

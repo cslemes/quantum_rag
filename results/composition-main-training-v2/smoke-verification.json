@@ -1,0 +1,8 @@
+{
+  "smoke_passed": true,
+  "smoke_manifest_sha256": "3c8e6d45a0efb4219d86724c2ef5247f7af1605ae34a6158844be89c8b3e2e6f",
+  "smoke_log_sha256": "476c2d69daa04009bea3ef5f34a40faef1d1bab23794cb08763a3769e015f5e9",
+  "best_smoke_val_loss": 0.3173,
+  "protocol_sha256": "0fd1925026062068e5264530daee6d9f09369fcb3c38f17a95d2e18a70832be7",
+  "full_training_initialization": "fresh original base; smoke adapter not loaded"
+}

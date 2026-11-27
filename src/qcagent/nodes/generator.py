@@ -212,11 +212,33 @@ def _render_assertions(assertions: list[Assertion]) -> str:
     )
 
 
+def _render_task(spec: str) -> str:
+    """The user's statement, verbatim, ahead of the requirements (2026-11-16).
+
+    Until this section existed the generator saw ONLY the planner's requirements, and those do
+    not carry the instance: over the 120 suite tasks the planner kept every number of the
+    statement in 5 (1.5B) and 4 (7B), and none of them in 80 and 97; a student tuned on such
+    prompts reproduced the teacher's structure with the wrong parameters (4/122 in distribution).
+    See report-notes.md, 2026-11-16. The requirements stay: they are what the validators and the
+    assertion checks are keyed on.
+    """
+    return (
+        "## Task\n\n"
+        f"{spec.strip()}\n\n"
+        "The requirements below were extracted from this statement. Where they are less specific "
+        "than the statement, or disagree with it, the statement decides."
+    )
+
+
 def _build_prompt(
     requirements: list[Requirement], state: AgentState, last_errors: list[ErrorRecord]
 ) -> str:
     bundle = split_by_register(state.get("chunks", []))
-    sections = [
+    sections = []
+    spec = state.get("spec")
+    if spec:
+        sections.append(_render_task(spec))
+    sections += [
         "## Requirements",
         _render_requirements(requirements),
     ]
@@ -262,13 +284,16 @@ def make_generator_node(llm: BaseLLMClient, *, seed: int = 42) -> Callable[[Agen
                 "trace": [{"node": "generator", "infrastructure_error": str(exc)}],
             }
 
+        truncated = (response.provenance or {}).get("finish_reason") == "length" or is_truncated(
+            response.text, response.output_tokens
+        )
         code = _extract_code(response.text)
         iteration = state.get("iteration", 0) + 1
 
         return {
             "code": code,
             "iteration": iteration,
-            "generation_truncated": is_truncated(response.text, response.output_tokens),
+            "generation_truncated": truncated,
             # data-model.md: static/semantic/resource/decision hold ONLY the
             # current attempt, never accumulate. New code invalidates every
             # prior verdict, so a fresh attempt must start with all four
@@ -294,6 +319,7 @@ def make_generator_node(llm: BaseLLMClient, *, seed: int = 42) -> Callable[[Agen
                     "node": "generator",
                     "iteration": iteration,
                     **_attempt_descriptors(response.text, code, response.output_tokens),
+                    "generation_truncated": truncated,
                 }
             ],
         }

@@ -531,13 +531,16 @@ def test_index_status_classifies_missing_empty_unreachable_ok_and_mismatch() -> 
 # -- F-prime: the repetition penalty is part of the model's identity -------------------
 
 
-def test_the_f_prime_profile_differs_from_f_only_in_the_repetition_settings() -> None:
+def test_f_prime_preserves_generation_settings_and_its_documented_server_repin() -> None:
     from qcagent.llm.profiles import get_profile
 
     f, fp = get_profile("local-1.5b"), get_profile("local-1.5b-rp")
     assert f.determinism.repeat_penalty is None  # F inherits the server default: no penalty
     assert (fp.determinism.repeat_penalty, fp.determinism.repeat_last_n) == (1.1, 64)
-    same = {"client_type", "model", "expected_server_version", "base_url", "role"}
+    # Re-pin documented on 2026-11-12: these historical server builds differ.
+    # Preserve both pins; equality here would falsely imply a controlled pair.
+    assert (f.expected_server_version, fp.expected_server_version) == ("0.40.8", "0.40.15")
+    same = {"client_type", "model", "base_url", "role"}
     assert all(getattr(f, k) == getattr(fp, k) for k in same)
     assert (f.determinism.temperature, f.determinism.num_ctx, f.determinism.reset_strategy) == (
         fp.determinism.temperature,

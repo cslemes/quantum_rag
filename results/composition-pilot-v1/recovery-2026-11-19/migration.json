@@ -1,0 +1,14 @@
+{
+  "reason": "Explicit 429 reconciliation and reviewed collector upgrade",
+  "original_config_sha256": "062317f24b55e5e1d5fdb52b18ab677c59938034f3f215cfa819817cead055b6",
+  "new_config_sha256": "0182d17d9fbdccbee65a6a680c0432311cf0316598d9fc087d3ecd61f1c24073",
+  "changed_sources": [
+    "bench/composition/collection.py"
+  ],
+  "evidence": "HTTP 429: Provider returned error; deepseek/deepseek-v4.1-flash-1017 is temporarily rate-limited upstream. Observed in exec session 91291 stderr.",
+  "unconfirmed_reserved_usd": 0.006300671999999999,
+  "authorization_usd": 10,
+  "prepared": "bench/composition/pilot-ready-v3",
+  "tests": "52 passed; final collector 24 passed; Ruff passed",
+  "scientific_parameters_unchanged": true
+}

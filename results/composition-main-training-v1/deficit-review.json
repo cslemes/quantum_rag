@@ -1,0 +1,9 @@
+{
+  "version": "reviewed-training-deficit-v1",
+  "source_manifest_sha256": "2f551899a99ec83073e868209aa2f4ba2beb4384c5f444475c08e7563c8f9d18",
+  "original_split_sha256": "3263d9cd53f3a6c452de1ab78b7b6516b8dec453ba1b671b6767c4739fa73e96",
+  "diagnosis_sha256": "21330528258ca9a2f73a7f0d69d100371d91c83cb5472a1ee2addfff8b41d7b7",
+  "excluded_train": {
+    "main_85ef60d05d3fe844": "Three analytically incorrect teacher candidates; offline reproduced; no replacement; original validation IDs preserved."
+  }
+}

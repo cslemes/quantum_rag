@@ -1,0 +1,33 @@
+{
+  "kind": "local_smoke",
+  "training": false,
+  "status": "passed",
+  "response": {
+    "text": "OK",
+    "input_tokens": 24,
+    "output_tokens": 2,
+    "cost_usd": 0.0,
+    "latency_s": 1.2008259239955805,
+    "model_id": "transformers:weights@70227db7882c79f437929337c6303d56636663a90940992d1a3f4f59d694056c",
+    "num_ctx": 1024,
+    "provenance": {
+      "client": "TransformersClient",
+      "model": "transformers:weights@70227db7882c79f437929337c6303d56636663a90940992d1a3f4f59d694056c",
+      "num_ctx": "1024",
+      "artifact_sha256": "70227db7882c79f437929337c6303d56636663a90940992d1a3f4f59d694056c",
+      "dtype": "bf16",
+      "decoding": "greedy",
+      "device": "cuda",
+      "max_new_tokens": "16",
+      "versions": "{\"accelerate\": \"1.15.0\", \"tokenizers\": \"0.23.3\", \"torch\": \"2.11.0+cu128\", \"transformers\": \"5.21.0\"}",
+      "client_version": "1",
+      "finish_reason": "stop",
+      "effective_max_new_tokens": 16
+    }
+  },
+  "cache_hit": false,
+  "device": "NVIDIA GeForce RTX 3070",
+  "cuda": "12.8",
+  "peak_allocated_bytes": 3100458496,
+  "elapsed_s": 37.954701426962856
+}

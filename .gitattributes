@@ -1,0 +1,2 @@
+# Oracle bytes are part of the historical leakage-gate identity.
+/bench/oracles/*.json text eol=lf

@@ -1,0 +1,70 @@
+{
+  "collection": "qdocs",
+  "point_count": 1020,
+  "reported_points": 1020,
+  "points_sha256": "91d3bb147343b2778fffed0e14762f6d813c1d1a71049b388ca7005363b73449",
+  "collection_config": {
+    "params": {
+      "vectors": {
+        "dense": {
+          "size": 768,
+          "distance": "Cosine",
+          "hnsw_config": null,
+          "quantization_config": null,
+          "on_disk": null,
+          "datatype": null,
+          "multivector_config": null
+        }
+      },
+      "shard_number": 1,
+      "sharding_method": null,
+      "replication_factor": 1,
+      "write_consistency_factor": 1,
+      "read_fan_out_factor": null,
+      "on_disk_payload": true,
+      "sparse_vectors": {
+        "sparse": {
+          "index": null,
+          "modifier": "idf"
+        }
+      }
+    },
+    "hnsw_config": {
+      "m": 16,
+      "ef_construct": 100,
+      "full_scan_threshold": 10000,
+      "max_indexing_threads": 0,
+      "on_disk": false,
+      "payload_m": null
+    },
+    "optimizer_config": {
+      "deleted_threshold": 0.2,
+      "vacuum_min_vector_number": 1000,
+      "default_segment_number": 0,
+      "max_segment_size": null,
+      "memmap_threshold": null,
+      "indexing_threshold": 20000,
+      "flush_interval_sec": 5,
+      "max_optimization_threads": null
+    },
+    "wal_config": {
+      "wal_capacity_mb": 32,
+      "wal_segments_ahead": 0
+    },
+    "quantization_config": null
+  },
+  "snapshot": {
+    "name": "qdocs-691755301773167-2026-11-23-01-02-18.snapshot",
+    "local_path": "/app/results/composition-main-retrieval-pin-v1/qdocs-691755301773167-2026-11-23-01-02-18.snapshot",
+    "sha256": "71862f6cc7191d9f24bfdd3ee4e1668f6e2f07cc1a4670a09cd5c17154e1feb7",
+    "point_count": 1020,
+    "created_at": "2026-11-23T01:02:19.083795+00:00"
+  },
+  "dense_model": "jinaai/jina-embeddings-v2-base-code",
+  "sparse_model": "Qdrant/bm25",
+  "embedding_revisions": {
+    "jinaai/jina-embeddings-v2-base-code": "516f4baf13dec4ddddda8631e019b5737c8bc250",
+    "Qdrant/bm25": "22b8d2af71a76161e18dd432d2cee0eefa66e412"
+  },
+  "embedder_initialized": true
+}

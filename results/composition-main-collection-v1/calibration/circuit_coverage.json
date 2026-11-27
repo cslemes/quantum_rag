@@ -1,0 +1,1032 @@
+{
+  "inspected": 96,
+  "ancilla_contracts": 24,
+  "ancilla_touched": 21,
+  "raw_unitary_gate_solutions": 11,
+  "raw_state_synthesis_solutions": 11,
+  "limitation": "Descriptive circuit usage after transpilation, not proof of compute/uncompute learning. Functional cleanliness was checked independently by the collector.",
+  "details": [
+    {
+      "id": "main_22d212fcb474ceae",
+      "schema_id": "and_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "ccx": 2,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 22
+    },
+    {
+      "id": "main_756ab617939b0ac5",
+      "schema_id": "and_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "mcx": 2,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 136
+    },
+    {
+      "id": "main_4535605eab049b0c",
+      "schema_id": "and_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "ccx": 2,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 22
+    },
+    {
+      "id": "main_19ea421c24e36746",
+      "schema_id": "and_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "ccx": 2,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 22
+    },
+    {
+      "id": "main_23d61683bf750ffc",
+      "schema_id": "biased_cat_then_relative_phase",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "ry": 1,
+        "cx": 2,
+        "mcphase": 1
+      }
+    },
+    {
+      "id": "main_5efd2ad4b0dc825d",
+      "schema_id": "biased_cat_then_relative_phase",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "ry": 1,
+        "cx": 7,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_f20f29505b594449",
+      "schema_id": "biased_cat_then_relative_phase",
+      "skill_group": "1",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "ry": 1,
+        "cx": 3,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_b39428c825580f7f",
+      "schema_id": "biased_cat_then_relative_phase",
+      "skill_group": "1",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "ry": 1,
+        "cx": 3,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_9feaca6c6f27122a",
+      "schema_id": "controlled_add_then_data_rotate",
+      "skill_group": "2",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "cx": 1,
+        "swap": 2
+      }
+    },
+    {
+      "id": "main_298d12c7fde68aad",
+      "schema_id": "controlled_add_then_data_rotate",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "mcx": 7,
+        "ccx": 2,
+        "cx": 3,
+        "swap": 6
+      }
+    },
+    {
+      "id": "main_f0c68ae8099bf714",
+      "schema_id": "controlled_add_then_data_rotate",
+      "skill_group": "2",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "mcx": 1,
+        "ccx": 1,
+        "cx": 1,
+        "swap": 2
+      }
+    },
+    {
+      "id": "main_ccc3906cccf5a3ba",
+      "schema_id": "controlled_add_then_data_rotate",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_c44c099806918339",
+      "schema_id": "controlled_rx_then_target_rz",
+      "skill_group": "3",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_108168a8c744078e",
+      "schema_id": "controlled_rx_then_target_rz",
+      "skill_group": "3",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_b784b08d6d7469ad",
+      "schema_id": "controlled_rx_then_target_rz",
+      "skill_group": "3",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_adf3f0fbb0423f64",
+      "schema_id": "controlled_rx_then_target_rz",
+      "skill_group": "3",
+      "n_qubits": 6,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_64d2f40f32721de2",
+      "schema_id": "controlled_ry_then_spectator_rz",
+      "skill_group": "3",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "cry": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_9e0849551491a6f9",
+      "schema_id": "controlled_ry_then_spectator_rz",
+      "skill_group": "3",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "cry": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_8115a71928c3c74a",
+      "schema_id": "controlled_ry_then_spectator_rz",
+      "skill_group": "3",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "cry": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_da5375e184a5ba5e",
+      "schema_id": "controlled_ry_then_spectator_rz",
+      "skill_group": "3",
+      "n_qubits": 6,
+      "raw_instruction_counts": {
+        "cry": 1,
+        "rz": 1
+      }
+    },
+    {
+      "id": "main_6c810346afc5ecc4",
+      "schema_id": "controlled_rz_then_target_rx",
+      "skill_group": "3",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "crz": 1,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_8f61d1406816e449",
+      "schema_id": "controlled_rz_then_target_rx",
+      "skill_group": "3",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "crz": 1,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_a1a8930a0a96ed43",
+      "schema_id": "controlled_rz_then_target_rx",
+      "skill_group": "3",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "crz": 1,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_c3f391f1acfdef98",
+      "schema_id": "controlled_rz_then_target_rx",
+      "skill_group": "3",
+      "n_qubits": 6,
+      "raw_instruction_counts": {
+        "crz": 1,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_52352a7d5f3d4853",
+      "schema_id": "controlled_swap_then_target_ry",
+      "skill_group": "3",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "cswap": 1,
+        "ry": 1
+      }
+    },
+    {
+      "id": "main_c21dca62dd9b6a94",
+      "schema_id": "controlled_swap_then_target_ry",
+      "skill_group": "3",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "cswap": 1,
+        "ry": 1
+      }
+    },
+    {
+      "id": "main_b3642af298a48545",
+      "schema_id": "controlled_swap_then_target_ry",
+      "skill_group": "3",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "cswap": 1,
+        "ry": 1
+      }
+    },
+    {
+      "id": "main_303d4df4f5e6be69",
+      "schema_id": "controlled_swap_then_target_ry",
+      "skill_group": "3",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "cswap": 1,
+        "ry": 1
+      }
+    },
+    {
+      "id": "main_9be14c0a7801b86b",
+      "schema_id": "exact_weight_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 5,
+      "raw_instruction_counts": {
+        "x": 24,
+        "mcx": 6,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 110
+    },
+    {
+      "id": "main_72fc8418e288a6d4",
+      "schema_id": "exact_weight_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "x": 24,
+        "mcx": 12,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 806
+    },
+    {
+      "id": "main_3ccd5f152d4375da",
+      "schema_id": "exact_weight_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 6,
+      "raw_instruction_counts": {
+        "cx": 8,
+        "mcx": 8,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 154
+    },
+    {
+      "id": "main_87488b3ee5843eca",
+      "schema_id": "exact_weight_ry_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "x": 20,
+        "mcx": 10,
+        "cry": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 512
+    },
+    {
+      "id": "main_cbafab1967ca195a",
+      "schema_id": "mixed_control_ry_then_spectator_rx",
+      "skill_group": "3",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "x": 2,
+        "ccry": 1,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_7f4943a59045e5c7",
+      "schema_id": "mixed_control_ry_then_spectator_rx",
+      "skill_group": "3",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "x": 2,
+        "ccry": 1,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_66e67016ef23af7e",
+      "schema_id": "mixed_control_ry_then_spectator_rx",
+      "skill_group": "3",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "x": 2,
+        "ry": 2,
+        "ccx": 2,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_6317a8f68be341c9",
+      "schema_id": "mixed_control_ry_then_spectator_rx",
+      "skill_group": "3",
+      "n_qubits": 6,
+      "raw_instruction_counts": {
+        "x": 2,
+        "ccry": 1,
+        "rx": 1
+      }
+    },
+    {
+      "id": "main_3b913fdd80aa906e",
+      "schema_id": "modular_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_d3f00f03f2a67fde",
+      "schema_id": "modular_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "h": 16,
+        "cp": 56,
+        "swap": 8,
+        "p": 8,
+        "x": 5
+      }
+    },
+    {
+      "id": "main_d29ea639551a30c3",
+      "schema_id": "modular_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_8830c813518ea028",
+      "schema_id": "modular_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_ed4eb833c6469b80",
+      "schema_id": "nonuniform_product_then_path_cz",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "ry": 3,
+        "cz": 2
+      }
+    },
+    {
+      "id": "main_3dbc95d4b6c4d8fd",
+      "schema_id": "nonuniform_product_then_path_cz",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "ry": 8,
+        "cz": 7
+      }
+    },
+    {
+      "id": "main_10c4c6880754af7e",
+      "schema_id": "nonuniform_product_then_path_cz",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "ry": 3,
+        "cz": 2
+      }
+    },
+    {
+      "id": "main_c5511bed92bc9c83",
+      "schema_id": "nonuniform_product_then_path_cz",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "ry": 8,
+        "cz": 7
+      }
+    },
+    {
+      "id": "main_c6ac16f8b88bc843",
+      "schema_id": "odd_multiply_then_xor",
+      "skill_group": "2",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_8f91542dfaf0d161",
+      "schema_id": "odd_multiply_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_c6584f51915daa6e",
+      "schema_id": "odd_multiply_then_xor",
+      "skill_group": "2",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_fbc91a9e4b34bf06",
+      "schema_id": "odd_multiply_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_4ae8384107f8ce98",
+      "schema_id": "or_rx_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "cx": 4,
+        "ccx": 2,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 26
+    },
+    {
+      "id": "main_bd1b24657e410221",
+      "schema_id": "or_rx_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "x": 26,
+        "mcx": 2,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 138
+    },
+    {
+      "id": "main_e779cd97f31161ec",
+      "schema_id": "or_rx_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "x": 22,
+        "mcx": 2,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 106
+    },
+    {
+      "id": "main_0690e74bc199f05e",
+      "schema_id": "or_rx_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 6,
+      "raw_instruction_counts": {
+        "x": 18,
+        "mcx": 2,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 112
+    },
+    {
+      "id": "main_106d2a706517ef24",
+      "schema_id": "parity_rx_target_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "cx": 4,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 6
+    },
+    {
+      "id": "main_3307f281779a3111",
+      "schema_id": "parity_rx_target_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "cx": 4,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 6
+    },
+    {
+      "id": "main_497377606aa8cbd0",
+      "schema_id": "parity_rx_target_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "cx": 4,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 6
+    },
+    {
+      "id": "main_489e7989586ea778",
+      "schema_id": "parity_rx_target_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "cx": 4,
+        "crx": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 6
+    },
+    {
+      "id": "main_19db48090acf83cf",
+      "schema_id": "pattern_exchange_rotation_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 5,
+      "raw_instruction_counts": {
+        "x": 2,
+        "c-unitary": 1
+      },
+      "ancilla_touched": false,
+      "ancilla_gate_count": 0
+    },
+    {
+      "id": "main_cb0a33865482e678",
+      "schema_id": "pattern_exchange_rotation_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "x": 6,
+        "c-unitary": 1
+      },
+      "ancilla_touched": false,
+      "ancilla_gate_count": 0
+    },
+    {
+      "id": "main_a3672654f12fc1dd",
+      "schema_id": "pattern_exchange_rotation_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "x": 6,
+        "mcx": 2,
+        "ccx": 2,
+        "ry": 4,
+        "cx": 8
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 116
+    },
+    {
+      "id": "main_f66c7ea61cba957f",
+      "schema_id": "pattern_exchange_rotation_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "mcx": 2,
+        "unitary": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 123
+    },
+    {
+      "id": "main_06cd199e099f2403",
+      "schema_id": "product_ry_then_local_rz",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "ry": 3,
+        "rz": 3
+      }
+    },
+    {
+      "id": "main_669c99c141f2db1c",
+      "schema_id": "product_ry_then_local_rz",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "ry": 8,
+        "rz": 8
+      }
+    },
+    {
+      "id": "main_c68e3bd715655977",
+      "schema_id": "product_ry_then_local_rz",
+      "skill_group": "1",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "ry": 4,
+        "rz": 4
+      }
+    },
+    {
+      "id": "main_4ba58b71e6914049",
+      "schema_id": "product_ry_then_local_rz",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "ry": 8,
+        "rz": 8
+      }
+    },
+    {
+      "id": "main_23c14d5c902f9bd9",
+      "schema_id": "scaled_register_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "cx": 2,
+        "ccx": 1,
+        "x": 2
+      }
+    },
+    {
+      "id": "main_f0110cae494f1ea5",
+      "schema_id": "scaled_register_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "x": 12,
+        "mcx": 1,
+        "ccx": 2,
+        "cx": 3
+      }
+    },
+    {
+      "id": "main_da74a30d3c11c335",
+      "schema_id": "scaled_register_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_1c836256602ce6bb",
+      "schema_id": "scaled_register_add_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "unitary": 1
+      }
+    },
+    {
+      "id": "main_037aa15e6d91156f",
+      "schema_id": "threshold_rz_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 5,
+      "raw_instruction_counts": {
+        "ccx": 6,
+        "crz": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 62
+    },
+    {
+      "id": "main_6ff76c373d383a1a",
+      "schema_id": "threshold_rz_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "mcx": 70,
+        "crz": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 2342
+    },
+    {
+      "id": "main_72265c8729385832",
+      "schema_id": "threshold_rz_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "ccrz": 10,
+        "c3rz": 10,
+        "c4rz": 5,
+        "c5rz": 1
+      },
+      "ancilla_touched": false,
+      "ancilla_gate_count": 0
+    },
+    {
+      "id": "main_b745006b22028561",
+      "schema_id": "threshold_rz_clean_ancilla",
+      "skill_group": "4",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "mcx": 70,
+        "crz": 1
+      },
+      "ancilla_touched": true,
+      "ancilla_gate_count": 2342
+    },
+    {
+      "id": "main_cd5de00e314324a4",
+      "schema_id": "triangular_affine_then_xor",
+      "skill_group": "2",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "cx": 3,
+        "x": 2
+      }
+    },
+    {
+      "id": "main_154f4ffcbbb42184",
+      "schema_id": "triangular_affine_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "cx": 16,
+        "x": 4
+      }
+    },
+    {
+      "id": "main_961b3634963b026b",
+      "schema_id": "triangular_affine_then_xor",
+      "skill_group": "2",
+      "n_qubits": 6,
+      "raw_instruction_counts": {
+        "cx": 7,
+        "x": 1
+      }
+    },
+    {
+      "id": "main_d34a262d147b2d83",
+      "schema_id": "triangular_affine_then_xor",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "cx": 18,
+        "x": 7
+      }
+    },
+    {
+      "id": "main_4f018e66075c4672",
+      "schema_id": "two_controls_shared_target_rx_ry",
+      "skill_group": "3",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "cry": 1
+      }
+    },
+    {
+      "id": "main_036a1c5514f389ad",
+      "schema_id": "two_controls_shared_target_rx_ry",
+      "skill_group": "3",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "cry": 1
+      }
+    },
+    {
+      "id": "main_cf50fe63f173975a",
+      "schema_id": "two_controls_shared_target_rx_ry",
+      "skill_group": "3",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "cry": 1
+      }
+    },
+    {
+      "id": "main_85d44cd1b3bbb8d4",
+      "schema_id": "two_controls_shared_target_rx_ry",
+      "skill_group": "3",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "crx": 1,
+        "cry": 1
+      }
+    },
+    {
+      "id": "main_fca2c0ddb90e8b82",
+      "schema_id": "vacuum_plus_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_537de67ad161d642",
+      "schema_id": "vacuum_plus_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_f288653f8c4b4067",
+      "schema_id": "vacuum_plus_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_7ad187dd3653c6ed",
+      "schema_id": "vacuum_plus_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_638136a182ee6328",
+      "schema_id": "weighted_double_excitation",
+      "skill_group": "1",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_856fc3e22cbe7081",
+      "schema_id": "weighted_double_excitation",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "initialize": 1
+      }
+    },
+    {
+      "id": "main_3c5b9c891e5f671f",
+      "schema_id": "weighted_double_excitation",
+      "skill_group": "1",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_310cd3f255ad2c10",
+      "schema_id": "weighted_double_excitation",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_0a97aa01478e6718",
+      "schema_id": "weighted_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_2fd949b242287438",
+      "schema_id": "weighted_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "state_preparation": 1
+      }
+    },
+    {
+      "id": "main_2111c97d9f079842",
+      "schema_id": "weighted_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 3,
+      "raw_instruction_counts": {
+        "ry": 1,
+        "x": 4,
+        "cry": 1,
+        "ccx": 1,
+        "rz": 3
+      }
+    },
+    {
+      "id": "main_3c4af080831e64a2",
+      "schema_id": "weighted_single_excitation",
+      "skill_group": "1",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "initialize": 1
+      }
+    },
+    {
+      "id": "main_a0d5f253f757ec9b",
+      "schema_id": "xor_then_cyclic_permutation",
+      "skill_group": "2",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "x": 4,
+        "swap": 2
+      }
+    },
+    {
+      "id": "main_0487a4b1fcf480ae",
+      "schema_id": "xor_then_cyclic_permutation",
+      "skill_group": "2",
+      "n_qubits": 8,
+      "raw_instruction_counts": {
+        "x": 4,
+        "swap": 4
+      }
+    },
+    {
+      "id": "main_56955d7a2c74dd3f",
+      "schema_id": "xor_then_cyclic_permutation",
+      "skill_group": "2",
+      "n_qubits": 4,
+      "raw_instruction_counts": {
+        "x": 2,
+        "swap": 2
+      }
+    },
+    {
+      "id": "main_fe9eb29e6ed7e8cf",
+      "schema_id": "xor_then_cyclic_permutation",
+      "skill_group": "2",
+      "n_qubits": 7,
+      "raw_instruction_counts": {
+        "x": 7,
+        "swap": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "complete": false,
+  "ready_for_prompt_export": false,
+  "ready_for_training": false,
+  "remaining_step": "Render real attempt-1 base planner/retriever prompts; honor frozen split",
+  "missing_ids": [
+    "main_85ef60d05d3fe844"
+  ],
+  "accepted_by_schema": {
+    "biased_cat_then_relative_phase": 100,
+    "xor_then_cyclic_permutation": 100,
+    "controlled_ry_then_spectator_rz": 100,
+    "parity_rx_target_clean_ancilla": 100,
+    "and_ry_clean_ancilla": 100,
+    "controlled_add_then_data_rotate": 100,
+    "controlled_rx_then_target_rz": 100,
+    "controlled_rz_then_target_rx": 100,
+    "controlled_swap_then_target_ry": 100,
+    "exact_weight_ry_clean_ancilla": 100,
+    "mixed_control_ry_then_spectator_rx": 100,
+    "modular_add_then_xor": 100,
+    "nonuniform_product_then_path_cz": 100,
+    "odd_multiply_then_xor": 100,
+    "or_rx_clean_ancilla": 100,
+    "pattern_exchange_rotation_clean_ancilla": 99,
+    "product_ry_then_local_rz": 100,
+    "scaled_register_add_then_xor": 100,
+    "threshold_rz_clean_ancilla": 100,
+    "triangular_affine_then_xor": 100,
+    "two_controls_shared_target_rx_ry": 100,
+    "vacuum_plus_single_excitation": 100,
+    "weighted_double_excitation": 100,
+    "weighted_single_excitation": 100
+  },
+  "missing_by_schema": {
+    "pattern_exchange_rotation_clean_ancilla": 1
+  },
+  "stage": "verified_raw_candidates_before_prompt_export",
+  "preview": true,
+  "accepted_count": 2399,
+  "train_count": 2279,
+  "validation_count": 120,
+  "expected_count": 2400,
+  "missing_sources": [],
+  "preparation_sha256": "5c03eb4b1294af6f918bd9b207185d7d6f7f7fbb5b936b60ab325744d0e33887",
+  "frozen_split_sha256": "3263d9cd53f3a6c452de1ab78b7b6516b8dec453ba1b671b6767c4739fa73e96",
+  "source_sha256": {
+    "pilot/accepted.jsonl": "3fb6841666b5dd78ad0ab6b711eced32db8fa74cd2f04c2adfaa22b8eb6252b1",
+    "pilot/manifest.json": "b61033d41ef3bb474d55c9aa42488ca29a3a2cb4f7938b0e148a504a54923775",
+    "pilot/lineage.json": "ca81d89539235fdcbff64c04cf7a52392edce9dc61eea1558814be6f59e3ed4b",
+    "calibration/accepted.jsonl": "e95e278dcc655f0284d679739c3146cdb15cfb0e03f57b2687cb5db3494ba614",
+    "calibration/main_summary.json": "2af5d79fc9cf74973d8992818ecf885aa992766307d32b9e7326627336e5c462",
+    "calibration/collection_config.json": "c86c04dc9f4e0388f5f64a324557f589f550f3bccffc9278ff63b2c5c765f7b9",
+    "calibration/collection_journal.jsonl": "b24884e8dd9b5f56b1ef4cbccb358ede1a25ba08a7e4efb5f077eab53cfd2837",
+    "calibration/settled_budget_entry": "2965c7f6a0b6daa5f7c6207b4aa7cda59f7f87fa1c516fbd9b15947c9c73070e",
+    "remainder/accepted.jsonl": "e12555e5fd41900e5e44890bb7cac7cff9036f1e6fd9f4a9dd293132f9f69929",
+    "remainder/main_summary.json": "c122e79691a2332e4585e62be8c9eb6c067ec8e33daab75fc9eb736ec3c3ba9d",
+    "remainder/collection_config.json": "5e37043d87e95de5b63099948d1443470e39be1de77ba46133ab7020a0f6b4a9",
+    "remainder/collection_journal.jsonl": "6b8d45146907a1abfd2d2e112b33c6a40e7d21fe51f469d66bdebcb9eab3ada5",
+    "remainder/settled_budget_entry": "b7d4ebc32b0def8fe0a582585ee6ddc6ac12da3614f177d2ad99801343ce7309"
+  },
+  "implementation_sha256": "42698dfe6702ee729ccc8f071597f42eaf04c5ac076af63aae39c61f70616d7b",
+  "artifacts_sha256": {
+    "accepted.jsonl": "e83ede8d845c26c9d844e078ce94cf86c7be2d24bb6ed4e85c56daebe5e01b2e",
+    "lineage.json": "b86a34e9b627567ea8f582dcbfcf06874b6552c8f8f9340f4c85f2e497d83b4e",
+    "train-candidates.jsonl": "ad93a370a0f1f7713ffe5183c920c2bf7f63a195de530db0e0611463e7f42006",
+    "validation-candidates.jsonl": "0e16367a939d714606b7f63661a3aba17e715bfaf50e845a7bdabf01c2e8c11d"
+  }
+}

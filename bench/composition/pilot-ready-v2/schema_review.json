@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "status": "pass",
+  "scope": "diagnostic_pilot_200_only",
+  "reviewer": "Codex offline contract review, 2026-11-18; agent-authored, not independent human certification",
+  "catalog_sha256": "5a1784b27784f5a7b9ab068d7416247fb636a743d85a22d2717473c17576aa7a",
+  "parameters_sha256": "0f9c805a323a800537ab42887e5437d6fefa91c94e2f85c2790f0465368f863e",
+  "rows_sha256": "ab6416d364d1867ff4637cdf93f26ad258a42100eb6680c22769f993e220334c",
+  "assessed_schema_ids": [
+    "biased_cat_then_relative_phase",
+    "controlled_ry_then_spectator_rz",
+    "parity_rx_target_clean_ancilla",
+    "xor_then_cyclic_permutation"
+  ],
+  "counts": {
+    "biased_cat_then_relative_phase": 50,
+    "xor_then_cyclic_permutation": 50,
+    "controlled_ry_then_spectator_rz": 50,
+    "parity_rx_target_clean_ancilla": 50
+  },
+  "pending": [],
+  "main_training_diversity_approved": false,
+  "criteria": [
+    {
+      "criterion": "Complete reserved B schemas absent",
+      "status": "pass"
+    },
+    {
+      "criterion": "Complete final and development C families absent",
+      "status": "pass"
+    },
+    {
+      "criterion": "Four distinct diagnostic skill contracts, 50 parameterized rows each",
+      "status": "pass"
+    },
+    {
+      "criterion": "Shared elementary primitives explicitly allowed",
+      "status": "pass"
+    },
+    {
+      "criterion": "Complete development B schemas absent",
+      "status": "pass"
+    }
+  ],
+  "training_contracts": {
+    "biased_cat_then_relative_phase": "Prepare two-support biased cat from zero with nonuniform theta amplitudes and relative phi. It does not prepare two independent registers then interact, or a uniform control plus separate rotation plus Toffoli.",
+    "xor_then_cyclic_permutation": "Full-domain affine map x -> rotate(x XOR mask). No conjugation P^-1 V P, Fourier, conditional rotation or phase estimation. Shares permutation primitives and the broad affine class with group A; exact instance/relabeling exclusion is a separate semantic audit.",
+    "controlled_ry_then_spectator_rz": "Full-domain controlled Y rotation and spectator Z rotation. No initial-state preparation, target flip after preparation, entangling sandwich, or interaction of two prepared registers.",
+    "parity_rx_target_clean_ancilla": "On clean-ancilla subspace, odd parity x0 XOR x1 controls RX on data q2, then restores workspace. Shares compute/uncompute primitive with B, but requests a data rotation, not the reserved diagonal phase on x0 XOR (x1 AND x2)."
+  },
+  "reserved_B_review": {
+    "prepare_control": "Reserved: uniform q0 and rotated q1 followed by doubly-controlled X on last qubit, from zero. Pilot cat support and coefficients differ; other pilot schemas require full-domain or clean-ancilla actions without that preparation.",
+    "predicate_phase_uncompute": "Reserved: diagonal exp(i*a*(x0 XOR (x1 AND x2))) with clean workspace and preserved data. Pilot parity computes a different predicate and rotates a data target; other pilot actions are state preparation, permutation or controlled rotation.",
+    "permute_transform_unpermute": "Reserved: conjugate RY then CX by cyclic permutation over all inputs. Pilot affine contains no mixing rotation or inverse sandwich; pilot controlled RY uses a different conditional action; the state and parity contracts differ in domain and action.",
+    "entangle_phase_disentangle": "Reserved: conjugate diagonal phase by H-plus-fanout entangler over all inputs. Pilot cat has preparation only and no inverse; spectator phase and parity RX do not implement that complete sandwich contract.",
+    "two_registers_interaction": "Reserved: Bell block plus independently rotated block, controlled phase and CX interaction from zero. Pilot biased cat directly populates only all-zero/all-one support; other schemas specify operators, not that prepared interacting state."
+  },
+  "reserved_C_review": {
+    "amplitude_amplification": "No pilot schema applies marked-state oracle followed by reflection about a uniform state, or repeated Grover iterations.",
+    "phase_estimation": "No pilot schema applies controlled powers of U across an estimation register followed by inverse Fourier.",
+    "hadamard_test": "No pilot schema implements control Hadamard, controlled observable and closing Hadamard to estimate an overlap.",
+    "swap_test": "No pilot schema implements control Hadamard, controlled exchange of two prepared states and closing Hadamard."
+  },
+  "shared_primitives": [
+    "single-qubit rotations and phases",
+    "controlled operations",
+    "entangling gates",
+    "permutations",
+    "compute/uncompute with clean ancilla"
+  ],
+  "diversity_decision": "Accept four schemes x 50 parameterized instances for a diagnostic teacher/evaluator pilot: state preparation, reversible affine action, full-domain controlled rotation, and coherent subspace action with clean workspace. Fifty parameter settings are not fifty compositional schemes. This does not approve the approximately 2400-example main training distribution. Design that distribution only after measured pilot quality, failures, cost and coverage; add allowed structural variety then.",
+  "limits": "Schema review covers complete contracts, not labels alone. It does not certify mathematical non-equivalence, cross-width embeddings, relabelings, teacher quality or spending; those have separate gates. Final contracts were inspected for exclusion only after development lexical fixture and threshold were fixed; no final outcomes or completions were used.",
+  "requests_sha256": "69cbec8137441b9b0dfb23a3d5d12751f0108fcbbea076eb64f399cfe7ddedf4",
+  "requests_match_reviewed_rows": true,
+  "reserved_development_B_review": {
+    "phase_then_graph": "Reserved: equal-magnitude all-basis graph state with phase on q0 and star CZ. Pilot biased cat has only two basis components with unequal amplitudes; remaining pilot groups specify transformations, not this prepared graph.",
+    "control_then_fourier": "Reserved: full-domain CX from last qubit to q0 followed by Fourier on the lower register. Pilot controlled rotation contains no Fourier, and affine action has no superposition mixing; no complete schema occurs.",
+    "register_product": "Reserved: three-qubit GHZ-phase block tensor |1> and independent |+> spectators. Pilot cat spans the whole register with nonuniform amplitudes and does not prepare independent blocks; no pilot transformation is this preparation contract.",
+    "phase_then_rotate": "Reserved: nontrivial controlled phase on q0,q2 followed by cyclic permutation. Pilot reversible composition has XOR and permutation without input-dependent phases; other groups do not combine phase with permutation.",
+    "parity_into_output": "Reserved: full-domain three-data-bit parity XORed into arbitrary output and Z on that output. Pilot uses two-bit parity to rotate a separate data target with workspace restored; it neither writes parity into arbitrary output nor applies its conditional sign."
+  }
+}

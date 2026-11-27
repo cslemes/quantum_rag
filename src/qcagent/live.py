@@ -69,6 +69,9 @@ class LiveServices:
     qdrant: QdrantClient
     embedder: Embedder
     pool: WorkerPool
+    planner_llm: BaseLLMClient | None = None
+    generator_llm: BaseLLMClient | None = None
+    critic_llm: BaseLLMClient | None = None
 
 
 def build_live_graph(
@@ -104,14 +107,25 @@ def build_live_graph(
         else make_semantic_check_node(oracle_loader, distribution_tolerance=distribution_tolerance)
     )
     return build_graph(
-        planner_node=make_planner_node(services.llm, max_qubits=max_qubits, seed=seed),
+        planner_node=make_planner_node(
+            services.planner_llm if services.planner_llm is not None else services.llm,
+            max_qubits=max_qubits,
+            seed=seed,
+        ),
         retriever_node=make_retriever_node(services.qdrant, services.embedder),
-        generator_node=make_generator_node(services.llm, seed=seed),
+        generator_node=make_generator_node(
+            services.generator_llm if services.generator_llm is not None else services.llm,
+            seed=seed,
+        ),
         static_check_node=make_static_check_node(services.pool),
         assertion_check_node=make_assertion_check_node(),
         semantic_check_node=semantic_node,
         resource_check_node=make_resource_check_node(oracle_loader),
-        critic_node=make_critic_node(services.llm, max_iter=max_iter, seed=seed),
+        critic_node=make_critic_node(
+            services.critic_llm if services.critic_llm is not None else services.llm,
+            max_iter=max_iter,
+            seed=seed,
+        ),
     )
 
 

@@ -1,0 +1,19 @@
+{
+ "stage": "multitask_with_kit_labels",
+ "source_dataset": "results/composition-main-training-multitask-v1",
+ "source_train_sha256": "8bdbaca939d24ad23e420ba7ada489c17b15792b76d74790f6ec04b26ab50892",
+ "kit_sha256": "dec22627cef429efc7ba9c48c453b3bb567c72e5133b7b7eddf251e5f110ed18",
+ "replaced_by_schema": {
+  "pattern_exchange_rotation_clean_ancilla": 96,
+  "threshold_rz_clean_ancilla": 91,
+  "controlled_add_then_data_rotate": 97,
+  "and_ry_clean_ancilla": 98,
+  "exact_weight_ry_clean_ancilla": 93,
+  "or_rx_clean_ancilla": 96,
+  "xor_then_cyclic_permutation": 99,
+  "triangular_affine_then_xor": 90
+ },
+ "implementation_sha256": "89f71f2999f0e0925b07a07247ef1f0d06502888d5d9f4da4792c02f252699f0",
+ "train_sha256": "93f519e4866d99a3d421669e086bc04728d88b0f7c5bae5631240b6fede7b1f8",
+ "split_sha256": "5cd3cc305977fff40c9a2c3a8d5faa155e45789a2422c404d003704350d41d8e"
+}

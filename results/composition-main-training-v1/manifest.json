@@ -1,0 +1,28 @@
+{
+  "stage": "rendered_training_subset_before_token_preflight",
+  "source_manifest_sha256": "1888211241b5cc3c316609c2cab455d509c4388f50601eb31c9d4782ffa089b1",
+  "original_counts": {
+    "train": 2279,
+    "validation": 120
+  },
+  "effective_counts": {
+    "train": 970,
+    "validation": 50
+  },
+  "teacher_missing_train_ids": [
+    "main_85ef60d05d3fe844"
+  ],
+  "rendering_deficit_count": 1379,
+  "ready_for_training": false,
+  "validation_scope": "Loss conditional on planner/retriever success, not population accuracy",
+  "implementation_sha256": "ac38dcc9c3e14c62cfb71eb4df9ea0d6aa10e81c5f2b3c0a6220d20b40384b98",
+  "artifacts_sha256": {
+    "deficit-review.json": "de72529dadd95a6905ec3fac136563d16ad1e60b2df4248a78b641021a9662ce",
+    "exclusions.json": "2ff11c4094001b2d1537ddbb3266977a2f33a1b994f459730bba0c65d61351c9",
+    "original-split.json": "3263d9cd53f3a6c452de1ab78b7b6516b8dec453ba1b671b6767c4739fa73e96",
+    "population-split.json": "1aeb24f832ea3e82db8d0b4cd0561a9ffbb83c527292ded122456a5808d2ccec",
+    "prompt-manifest.json": "1888211241b5cc3c316609c2cab455d509c4388f50601eb31c9d4782ffa089b1",
+    "split.json": "22546aa6d44507339972139dc8cd28027a8808d5656b8eb59784f24dff984592",
+    "train.jsonl": "1673ecd696434e238fdc0524d6c080ade1a6776df47bfb111c86aa7aea0ecf94"
+  }
+}

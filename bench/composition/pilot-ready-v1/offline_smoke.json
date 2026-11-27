@@ -1,0 +1,14 @@
+{
+  "kind": "offline_reference_fixture_not_teacher_quality",
+  "external_api_calls": 0,
+  "actual_spend_usd": 0,
+  "synthetic_transport_calls": 4,
+  "accepted_by_group": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+  },
+  "resume_repeated_calls": 0,
+  "real_sandbox": true
+}

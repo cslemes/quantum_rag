@@ -1,0 +1,254 @@
+{
+  "accepted": 2103,
+  "accepted_by_skill_group": {
+    "1": 526,
+    "2": 526,
+    "3": 526,
+    "4": 525
+  },
+  "accepted_sha256": "e12555e5fd41900e5e44890bb7cac7cff9036f1e6fd9f4a9dd293132f9f69929",
+  "actual_usd": 2.0407080199999994,
+  "api_calls": 2168,
+  "batch_allocation_usd": 9.798690302,
+  "budget_accounted_usd": 2.0407080199999994,
+  "cache_hits": 0,
+  "calls": 2168,
+  "complete": false,
+  "completion_characters": {
+    "max": 1810,
+    "mean": 408.0042796005706,
+    "min": 78
+  },
+  "experiment_ceiling_usd": 10.0,
+  "halted": null,
+  "input_tokens": 785366,
+  "latency_s": 41572.50615514451,
+  "output_tokens": 7337440,
+  "per_contract": {
+    "and_ry_clean_ancilla": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.09315157500000003,
+      "calls": 100,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "biased_cat_then_relative_phase": {
+      "accepted": 46,
+      "budget_accounted_usd": 0.01762759,
+      "calls": 46,
+      "infrastructure_failures": 0,
+      "target": 46
+    },
+    "controlled_add_then_data_rotate": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.19695274,
+      "calls": 99,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "controlled_rx_then_target_rz": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.012125425000000004,
+      "calls": 96,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "controlled_ry_then_spectator_rz": {
+      "accepted": 46,
+      "budget_accounted_usd": 0.00636221,
+      "calls": 46,
+      "infrastructure_failures": 0,
+      "target": 46
+    },
+    "controlled_rz_then_target_rx": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.017355910000000002,
+      "calls": 96,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "controlled_swap_then_target_ry": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.04427836500000002,
+      "calls": 96,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "exact_weight_ry_clean_ancilla": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.19561226000000004,
+      "calls": 107,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "mixed_control_ry_then_spectator_rx": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.06247792000000003,
+      "calls": 100,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "modular_add_then_xor": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.08711495499999997,
+      "calls": 99,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "nonuniform_product_then_path_cz": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.010968209999999999,
+      "calls": 96,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "odd_multiply_then_xor": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.06486117000000001,
+      "calls": 101,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "or_rx_clean_ancilla": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.11128603000000001,
+      "calls": 101,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "parity_rx_target_clean_ancilla": {
+      "accepted": 46,
+      "budget_accounted_usd": 0.027833740000000003,
+      "calls": 46,
+      "infrastructure_failures": 0,
+      "target": 46
+    },
+    "pattern_exchange_rotation_clean_ancilla": {
+      "accepted": 95,
+      "budget_accounted_usd": 0.305830635,
+      "calls": 105,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "product_ry_then_local_rz": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.015515395,
+      "calls": 96,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "scaled_register_add_then_xor": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.12763076,
+      "calls": 97,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "threshold_rz_clean_ancilla": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.22094339000000002,
+      "calls": 102,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "triangular_affine_then_xor": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.07469430999999997,
+      "calls": 97,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "two_controls_shared_target_rx_ry": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.011375165000000003,
+      "calls": 96,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "vacuum_plus_single_excitation": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.12462994,
+      "calls": 103,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "weighted_double_excitation": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.054270925000000005,
+      "calls": 96,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "weighted_single_excitation": {
+      "accepted": 96,
+      "budget_accounted_usd": 0.11439576000000005,
+      "calls": 101,
+      "infrastructure_failures": 0,
+      "target": 96
+    },
+    "xor_then_cyclic_permutation": {
+      "accepted": 46,
+      "budget_accounted_usd": 0.043413639999999996,
+      "calls": 46,
+      "infrastructure_failures": 0,
+      "target": 46
+    }
+  },
+  "per_skill_group": {
+    "1": {
+      "accepted": 526,
+      "api_calls": 538,
+      "cost_usd": 0.33740781999999986,
+      "input_tokens": 205693,
+      "latency_s": 9476.62256665816,
+      "output_tokens": 1204610,
+      "requests": 538,
+      "reserved_unconfirmed_usd": 0,
+      "truncated": 1
+    },
+    "2": {
+      "accepted": 526,
+      "api_calls": 539,
+      "cost_usd": 0.5946675750000002,
+      "input_tokens": 179793,
+      "latency_s": 12365.928259562119,
+      "output_tokens": 2143875,
+      "requests": 539,
+      "reserved_unconfirmed_usd": 0,
+      "truncated": 1
+    },
+    "3": {
+      "accepted": 526,
+      "api_calls": 530,
+      "cost_usd": 0.15397499499999995,
+      "input_tokens": 187641,
+      "latency_s": 2946.074224234093,
+      "output_tokens": 539495,
+      "requests": 530,
+      "reserved_unconfirmed_usd": 0,
+      "truncated": 0
+    },
+    "4": {
+      "accepted": 525,
+      "api_calls": 561,
+      "cost_usd": 0.95465763,
+      "input_tokens": 212239,
+      "latency_s": 16783.88110469014,
+      "output_tokens": 3449460,
+      "requests": 561,
+      "reserved_unconfirmed_usd": 0,
+      "truncated": 2
+    }
+  },
+  "preparation_sha256": "5c03eb4b1294af6f918bd9b207185d7d6f7f7fbb5b936b60ab325744d0e33887",
+  "rate_limited_calls": 0,
+  "rejected": 65,
+  "rejection_reasons": {
+    "analytic_mismatch": 30,
+    "static_failed": 31,
+    "truncated": 4
+  },
+  "remaining_unallocated_usd": 7.757982282,
+  "reserved_unconfirmed_usd": 0,
+  "target_count": 2104
+}

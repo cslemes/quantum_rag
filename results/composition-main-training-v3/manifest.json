@@ -1,0 +1,28 @@
+{
+  "stage": "rendered_training_subset_before_token_preflight",
+  "source_manifest_sha256": "dbbea0c9421c571e0a30962bef1b72a823e850be0446e4fe87368e68b8e87811",
+  "original_counts": {
+    "train": 2279,
+    "validation": 120
+  },
+  "effective_counts": {
+    "train": 2160,
+    "validation": 115
+  },
+  "teacher_missing_train_ids": [
+    "main_85ef60d05d3fe844"
+  ],
+  "rendering_deficit_count": 124,
+  "ready_for_training": false,
+  "validation_scope": "Conditional validation loss; not population accuracy",
+  "implementation_sha256": "ac38dcc9c3e14c62cfb71eb4df9ea0d6aa10e81c5f2b3c0a6220d20b40384b98",
+  "artifacts_sha256": {
+    "deficit-review.json": "de72529dadd95a6905ec3fac136563d16ad1e60b2df4248a78b641021a9662ce",
+    "exclusions.json": "b86c9cf4a021b0271cf13b8f573a442571fcadd4a5ba1a85cd18a524ef8f8bd5",
+    "original-split.json": "3263d9cd53f3a6c452de1ab78b7b6516b8dec453ba1b671b6767c4739fa73e96",
+    "population-split.json": "1aeb24f832ea3e82db8d0b4cd0561a9ffbb83c527292ded122456a5808d2ccec",
+    "prompt-manifest.json": "dbbea0c9421c571e0a30962bef1b72a823e850be0446e4fe87368e68b8e87811",
+    "split.json": "af52bdf9526721bd9a177753935c25d3817a6a8d385aa61460edfd80b4411abb",
+    "train.jsonl": "8bd465f3fd93a9aea3442df25c5835bf99e2588ace491359a858470866eb893c"
+  }
+}

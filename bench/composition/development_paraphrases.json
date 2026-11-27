@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "provenance": {
+    "author": "Codex agent offline manual authorship and contract review, 2026-11-18",
+    "source": "Only development public statements; no final text, hidden reference, teacher completion or external model call used for calibration.",
+    "review": "Each of the 30 pairs was checked against the public development contract, including widths, parameters, phase, input domain and endianness. Agent review, not independent human certification.",
+    "limitations": "One authored positive and one near-negative per task; templated variants across instances. Calibration-set recall is descriptive, not held-out paraphrase recall."
+  },
+  "pairs": [
+    {
+      "task_id": "dev_a_01",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicie no vetor zero. Distribua igualmente a magnitude das amplitudes pelas 2**8 bases; o sinal de |x> deve ser (-1)**(x_5+sum_(j=0..6) x_j*x_(j+1)). Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicie no vetor zero. Distribua igualmente a magnitude das amplitudes pelas 2**8 bases; o sinal de |x> deve ser (-1)**(x_6+sum_(j=0..6) x_j*x_(j+1)). Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Trocar o termo linear x_5 por x_6 muda sinais relativos das amplitudes."
+    },
+    {
+      "task_id": "dev_a_02",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Realize uma permutacao sem fases relativas: para cada palavra de entrada x, o bit de saida na posicao j recebe x_((j+6) mod 8) somado modulo dois ao bit j da mascara decimal 6. O contrato vale linearmente para qualquer entrada. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Realize uma permutacao sem fases relativas: para cada palavra de entrada x, o bit de saida na posicao j recebe x_((j+6) mod 8) somado modulo dois ao bit j da mascara decimal 7. O contrato vale linearmente para qualquer entrada. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "A mascara diferente altera a palavra de saida para toda entrada."
+    },
+    {
+      "task_id": "dev_a_03",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Construa o operador diagonal que conserva cada palavra x e multiplica sua amplitude por exp(i*11*pi/17*(z_0+2*z_1*z_7)), com z_j igual a +1 para x_j=0 e -1 para x_j=1. Exija esta acao em todo o espaco. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Construa o operador diagonal que conserva cada palavra x e multiplica sua amplitude por exp(i*12*pi/17*(z_0+2*z_1*z_7)), com z_j igual a +1 para x_j=0 e -1 para x_j=1. Exija esta acao em todo o espaco. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O incremento pi/17 altera fases relativas dependentes de x; nao e uma fase global."
+    },
+    {
+      "task_id": "dev_a_04",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Execute a transformada de Fourier de sinal positivo no registro inteiro: a amplitude de saida y para entrada x e exp(2*pi*i*x*y/256)/sqrt(256). Preserve a numeracao binaria da saida; nao deixe a ordem invertida. O operador deve valer em superposicoes arbitrarias. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Execute a transformada de Fourier de sinal negativo no registro inteiro: a amplitude de saida y para entrada x e exp(-2*pi*i*x*y/256)/sqrt(256). Preserve a numeracao binaria da saida; nao deixe a ordem invertida. O operador deve valer em superposicoes arbitrarias. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Fourier inversa tem fases conjugadas e nao equivale a Fourier direta nesta dimensao."
+    },
+    {
+      "task_id": "dev_a_05",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicie no vetor zero. Distribua igualmente a magnitude das amplitudes pelas 2**8 bases; o sinal de |x> deve ser (-1)**(x_6+sum_(j=0..6) x_j*x_(j+1)). Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicie no vetor zero. Distribua igualmente a magnitude das amplitudes pelas 2**8 bases; o sinal de |x> deve ser (-1)**(x_7+sum_(j=0..6) x_j*x_(j+1)). Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Trocar o termo linear x_6 por x_7 muda sinais relativos das amplitudes."
+    },
+    {
+      "task_id": "dev_a_06",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Realize uma permutacao sem fases relativas: para cada palavra de entrada x, o bit de saida na posicao j recebe x_((j+7) mod 8) somado modulo dois ao bit j da mascara decimal 7. O contrato vale linearmente para qualquer entrada. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Realize uma permutacao sem fases relativas: para cada palavra de entrada x, o bit de saida na posicao j recebe x_((j+7) mod 8) somado modulo dois ao bit j da mascara decimal 8. O contrato vale linearmente para qualquer entrada. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "A mascara diferente altera a palavra de saida para toda entrada."
+    },
+    {
+      "task_id": "dev_a_07",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Construa o operador diagonal que conserva cada palavra x e multiplica sua amplitude por exp(i*13*pi/17*(z_0+2*z_1*z_7)), com z_j igual a +1 para x_j=0 e -1 para x_j=1. Exija esta acao em todo o espaco. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Construa o operador diagonal que conserva cada palavra x e multiplica sua amplitude por exp(i*14*pi/17*(z_0+2*z_1*z_7)), com z_j igual a +1 para x_j=0 e -1 para x_j=1. Exija esta acao em todo o espaco. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O incremento pi/17 altera fases relativas dependentes de x; nao e uma fase global."
+    },
+    {
+      "task_id": "dev_a_08",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 7 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Execute a transformada de Fourier de sinal positivo no registro inteiro: a amplitude de saida y para entrada x e exp(2*pi*i*x*y/128)/sqrt(128). Preserve a numeracao binaria da saida; nao deixe a ordem invertida. O operador deve valer em superposicoes arbitrarias. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 7 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Execute a transformada de Fourier de sinal negativo no registro inteiro: a amplitude de saida y para entrada x e exp(-2*pi*i*x*y/128)/sqrt(128). Preserve a numeracao binaria da saida; nao deixe a ordem invertida. O operador deve valer em superposicoes arbitrarias. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Fourier inversa tem fases conjugadas e nao equivale a Fourier direta nesta dimensao."
+    },
+    {
+      "task_id": "dev_a_09",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicie no vetor zero. Distribua igualmente a magnitude das amplitudes pelas 2**8 bases; o sinal de |x> deve ser (-1)**(x_7+sum_(j=0..6) x_j*x_(j+1)). Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicie no vetor zero. Distribua igualmente a magnitude das amplitudes pelas 2**8 bases; o sinal de |x> deve ser (-1)**(x_0+sum_(j=0..6) x_j*x_(j+1)). Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Trocar o termo linear x_7 por x_0 muda sinais relativos das amplitudes."
+    },
+    {
+      "task_id": "dev_a_10",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Realize uma permutacao sem fases relativas: para cada palavra de entrada x, o bit de saida na posicao j recebe x_((j+1) mod 8) somado modulo dois ao bit j da mascara decimal 8. O contrato vale linearmente para qualquer entrada. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 8 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Realize uma permutacao sem fases relativas: para cada palavra de entrada x, o bit de saida na posicao j recebe x_((j+1) mod 8) somado modulo dois ao bit j da mascara decimal 9. O contrato vale linearmente para qualquer entrada. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "A mascara diferente altera a palavra de saida para toda entrada."
+    },
+    {
+      "task_id": "dev_b_01",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Partindo do registro nulo, obtenha o estado uniforme com amplitude de |x> igual a exp(i*1*pi*x0/11)*(-1)**(x0*(x1+...+x4))/sqrt(2**5). Isto associa uma fase local no centro q0 a um grafo estrela. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Partindo do registro nulo, obtenha o estado uniforme com amplitude de |x> igual a exp(i*2*pi*x0/11)*(-1)**(x0*(x1+...+x4))/sqrt(2**5). Isto associa uma fase local no centro q0 a um grafo estrela. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "A fase do centro muda por pi/11 apenas nas componentes com x0=1."
+    },
+    {
+      "task_id": "dev_b_02",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Para um estado arbitrario, inverta q0 apenas quando q4 estiver em um; em seguida aplique ao bloco q0 ate q3 a matriz F[b,a]=exp(2*pi*i*a*b/16)/sqrt(16). q4 permanece fora dessa Fourier. A numeracao do bloco segue o peso binario dos qubits. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Para um estado arbitrario, inverta q0 apenas quando q4 estiver em um; em seguida aplique ao bloco q0 ate q3 a matriz F[b,a]=exp(-2*pi*i*a*b/16)/sqrt(16). q4 permanece fora dessa Fourier. A numeracao do bloco segue o peso binario dos qubits. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Conjugar a Fourier apos o mesmo CX altera o operador total."
+    },
+    {
+      "task_id": "dev_b_03",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Com entrada inteiramente zero, produza o produto tensorial de (|000>+exp(i*1*pi/11)|111>)/sqrt(2) em q0,q1,q2, |1> em q3 e |+> individual em cada qubit de q4 a q4. Nao correlacione os blocos. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Com entrada inteiramente zero, produza o produto tensorial de (|000>+exp(i*1*pi/11)|111>)/sqrt(2) em q0,q1,q2, |0> em q3 e |+> individual em cada qubit de q4 a q4. Nao correlacione os blocos. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O qubit q3 tem estado ortogonal ao requerido, portanto o estado conjunto difere."
+    },
+    {
+      "task_id": "dev_b_04",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Em cada palavra x aplique primeiro o fator exp(i*1*pi*x0*x2/11); somente depois permute as posicoes, transportando o bit j para (j+2) mod 5. Estenda a acao coerentemente a qualquer superposicao. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Em cada palavra x aplique primeiro o fator exp(i*1*pi*x0*x2/11); somente depois permute as posicoes, transportando o bit j para (j+1) mod 5. Estenda a acao coerentemente a qualquer superposicao. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Mudar o deslocamento muda a permutacao das palavras; a fase previa nao corrige isso."
+    },
+    {
+      "task_id": "dev_b_05",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Atue em todo o espaco computacional: mantenha os bits q0 a q3, escreva em q4 o XOR de seu valor antigo com x0,x1,x2, e multiplique por -1 exatamente quando esse novo bit de saida for um. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Atue em todo o espaco computacional: mantenha os bits q0 a q3, escreva em q4 o XOR de seu valor antigo com x0,x1, e multiplique por -1 exatamente quando esse novo bit de saida for um. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Excluir x2 da paridade muda tanto a saida quanto a fase para entradas com x2=1."
+    },
+    {
+      "task_id": "dev_b_06",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Partindo do registro nulo, obtenha o estado uniforme com amplitude de |x> igual a exp(i*3*pi*x0/11)*(-1)**(x0*(x1+...+x5))/sqrt(2**6). Isto associa uma fase local no centro q0 a um grafo estrela. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Partindo do registro nulo, obtenha o estado uniforme com amplitude de |x> igual a exp(i*4*pi*x0/11)*(-1)**(x0*(x1+...+x5))/sqrt(2**6). Isto associa uma fase local no centro q0 a um grafo estrela. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "A fase do centro muda por pi/11 apenas nas componentes com x0=1."
+    },
+    {
+      "task_id": "dev_b_07",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Para um estado arbitrario, inverta q0 apenas quando q5 estiver em um; em seguida aplique ao bloco q0 ate q4 a matriz F[b,a]=exp(2*pi*i*a*b/32)/sqrt(32). q5 permanece fora dessa Fourier. A numeracao do bloco segue o peso binario dos qubits. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Para um estado arbitrario, inverta q0 apenas quando q5 estiver em um; em seguida aplique ao bloco q0 ate q4 a matriz F[b,a]=exp(-2*pi*i*a*b/32)/sqrt(32). q5 permanece fora dessa Fourier. A numeracao do bloco segue o peso binario dos qubits. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Conjugar a Fourier apos o mesmo CX altera o operador total."
+    },
+    {
+      "task_id": "dev_b_08",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Com entrada inteiramente zero, produza o produto tensorial de (|000>+exp(i*3*pi/11)|111>)/sqrt(2) em q0,q1,q2, |1> em q3 e |+> individual em cada qubit de q4 a q5. Nao correlacione os blocos. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Com entrada inteiramente zero, produza o produto tensorial de (|000>+exp(i*3*pi/11)|111>)/sqrt(2) em q0,q1,q2, |0> em q3 e |+> individual em cada qubit de q4 a q5. Nao correlacione os blocos. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O qubit q3 tem estado ortogonal ao requerido, portanto o estado conjunto difere."
+    },
+    {
+      "task_id": "dev_b_09",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Em cada palavra x aplique primeiro o fator exp(i*3*pi*x0*x2/11); somente depois permute as posicoes, transportando o bit j para (j+2) mod 6. Estenda a acao coerentemente a qualquer superposicao. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Em cada palavra x aplique primeiro o fator exp(i*3*pi*x0*x2/11); somente depois permute as posicoes, transportando o bit j para (j+1) mod 6. Estenda a acao coerentemente a qualquer superposicao. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Mudar o deslocamento muda a permutacao das palavras; a fase previa nao corrige isso."
+    },
+    {
+      "task_id": "dev_b_10",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Atue em todo o espaco computacional: mantenha os bits q0 a q4, escreva em q5 o XOR de seu valor antigo com x0,x1,x2, e multiplique por -1 exatamente quando esse novo bit de saida for um. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Atue em todo o espaco computacional: mantenha os bits q0 a q4, escreva em q5 o XOR de seu valor antigo com x0,x1, e multiplique por -1 exatamente quando esse novo bit de saida for um. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Excluir x2 da paridade muda tanto a saida quanto a fase para entradas com x2=1."
+    },
+    {
+      "task_id": "dev_c_01",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 3 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(1*pi/26)|0>+sin(1*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q2 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 3 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(2*pi/26)|0>+sin(2*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q2 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Mudar o angulo inicial altera o vetor antes de uma mesma transformacao unitaria, logo altera a saida."
+    },
+    {
+      "task_id": "dev_c_02",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 3 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(1*pi/26)|0>+sin(1*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 3 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(2*pi/26)|0>+sin(2*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O estado comparado em q2 muda; a mesma unitaria do teste de SWAP preserva essa diferenca."
+    },
+    {
+      "task_id": "dev_c_03",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 4 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(3*pi/26)|0>+sin(3*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q3 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 4 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(4*pi/26)|0>+sin(4*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q3 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Mudar o angulo inicial altera o vetor antes de uma mesma transformacao unitaria, logo altera a saida."
+    },
+    {
+      "task_id": "dev_c_04",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 4 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(3*pi/26)|0>+sin(3*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 4 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(4*pi/26)|0>+sin(4*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O estado comparado em q2 muda; a mesma unitaria do teste de SWAP preserva essa diferenca."
+    },
+    {
+      "task_id": "dev_c_05",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(5*pi/26)|0>+sin(5*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q4 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(6*pi/26)|0>+sin(6*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q4 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Mudar o angulo inicial altera o vetor antes de uma mesma transformacao unitaria, logo altera a saida."
+    },
+    {
+      "task_id": "dev_c_06",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(5*pi/26)|0>+sin(5*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 5 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(6*pi/26)|0>+sin(6*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O estado comparado em q2 muda; a mesma unitaria do teste de SWAP preserva essa diferenca."
+    },
+    {
+      "task_id": "dev_c_07",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(7*pi/26)|0>+sin(7*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q5 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(8*pi/26)|0>+sin(8*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q5 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Mudar o angulo inicial altera o vetor antes de uma mesma transformacao unitaria, logo altera a saida."
+    },
+    {
+      "task_id": "dev_c_08",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(7*pi/26)|0>+sin(7*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 6 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(8*pi/26)|0>+sin(8*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O estado comparado em q2 muda; a mesma unitaria do teste de SWAP preserva essa diferenca."
+    },
+    {
+      "task_id": "dev_c_09",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 7 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(9*pi/26)|0>+sin(9*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q6 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 7 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Inicialize tudo em zero e gire q1 para cos(10*pi/26)|0>+sin(10*pi/26)|1>. Use q0 como interferometro: Hadamard, CZ entre q0 e q1, Hadamard novamente em q0. Entregue o vetor conjunto coerente, deixando q2 ate q6 em zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "Mudar o angulo inicial altera o vetor antes de uma mesma transformacao unitaria, logo altera a saida."
+    },
+    {
+      "task_id": "dev_c_10",
+      "positive": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 7 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(9*pi/26)|0>+sin(9*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "negative": "Em Qiskit 1.2.4, entregue qc como QuantumCircuit de 7 qubits somente. Medicoes e registros auxiliares adicionais sao proibidos. Convencao little-endian, q0 tem peso 1. Comece em zero. Ponha q1 no estado (|0>+|1>)/sqrt(2) e q2 em cos(10*pi/26)|0>+sin(10*pi/26)|1>. Prepare q0 com Hadamard, use q0=1 para controlar a permutacao entre q1 e q2, e finalize com Hadamard em q0. Conserve a superposicao conjunta; qualquer qubit fora desses tres continua zero. Uma fase global unica para todas as entradas permitidas e irrelevante.",
+      "positive_rationale": "Mesma largura, dominio de entrada, amplitudes/acao linear, ordem binaria e tolerancia a uma unica fase global do pedido publico; apenas a formulacao mudou.",
+      "negative_rationale": "O estado comparado em q2 muda; a mesma unitaria do teste de SWAP preserva essa diferenca."
+    }
+  ]
+}

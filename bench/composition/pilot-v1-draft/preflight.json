@@ -1,0 +1,1053 @@
+{
+  "status": "needs_review",
+  "rows": 200,
+  "groups": {
+    "1": 50,
+    "2": 50,
+    "3": 50,
+    "4": 50
+  },
+  "schemas": {
+    "biased_cat_then_relative_phase": 50,
+    "xor_then_cyclic_permutation": 50,
+    "controlled_ry_then_spectator_rz": 50,
+    "parity_rx_target_clean_ancilla": 50
+  },
+  "catalog_sha256": "5a1784b27784f5a7b9ab068d7416247fb636a743d85a22d2717473c17576aa7a",
+  "reference_failures": [],
+  "structural_issues": [],
+  "duplicate_pairs": [],
+  "semantic_overlaps": [],
+  "lexical_nearest": [
+    {
+      "training_id": "pilot_c30fec4eb509e8ca",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_004e1ce5de00ec46",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_045f70a2729012af",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_01a8dd08747f9367",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_767a726f5ee3adad",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_ea2e7372cd9e5df2",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_dfffce772c504038",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_d17416d893aca0cc",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_80f66980cd752504",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_517d21faceb16e95",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_209bab021853593d",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_e26db1668ef00c7e",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_6bd2132273b15445",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_340c9cfb23f0dd7b",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_aaed196bc2af8c8b",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_9e0b0442ac06fbbd",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_e49c73c7c91889a9",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_857312f41ded8d48",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_4dfbf3a520a6e289",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_f54a21801ddf99f7",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_bfdfe8d13f0b1f79",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_ee03487befe12399",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_13e29631e8cf1d34",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_3659b9928f9fc8aa",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_90b73c618f41e8ee",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_8dc82375fdad1ea4",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_82d4c38bee9cc210",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_ceadb9654122df4b",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_a39d6d8e8ac63c87",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_eb96df98b25a06c7",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_1d10bb37a716899c",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_4254949cd6e6ce4b",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_43175148b09f05f5",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_cf198b4ce8ddc09a",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_e35838943c17df07",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_f4e15f2fcfdbadcc",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_d3febb28a180ed99",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_fe6eeb6c13d9e0d4",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_53a1075a59bd6760",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_80d87cb0189c522e",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_11aec2c4bd33cd42",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_d5f09e8cd07de44d",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_52f3ddd43e101f0d",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_6b75d8b97f8e203f",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_35e3460c8f41c404",
+      "task_id": "test_a_09",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_d42415e9add6e88a",
+      "task_id": "test_a_13",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_badec33f2eec1212",
+      "task_id": "test_a_17",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_fcc08f16da8631be",
+      "task_id": "dev_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_38a098e7607fe8de",
+      "task_id": "test_a_01",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_09e84b2b11032549",
+      "task_id": "test_a_05",
+      "similarity": 0.5555555555555556
+    },
+    {
+      "training_id": "pilot_67eecfdc45ce77d6",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_4d1b8477e724f4a4",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_3a47f03bc47b7a63",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_29a8cfcb50dee9dd",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_2f194e441d4e8fc0",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_10397aa4138cb684",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_a87e15050ad889e5",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_d0cb73cb5e8417c0",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_0e751d7ad0c01a06",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_e89c9b3ef750676c",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_ece1e06c872d3a89",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_afdde7c2e9a211e7",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_e20a0b0006e40148",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_3fccdd461a9fbed9",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_ff634dc55b52f01b",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_5f27230f1a6a4277",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_60dc297a3fd85d3f",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_d69719d7bc124e24",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_a8f3ed2e6eefbddb",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_5850e6533f149377",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_dd7cd8a8d4929ea6",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_e72e676f4bc5518a",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_ab474860e7c4c140",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_9aa9f80ab9b78ede",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_525dc6971d1c2e00",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_d33f2b9d2dca6152",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_4845b30873b068f1",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_c3bee3df03f7da85",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_ffd149b86ce63b2f",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_5e561111d6d45ff4",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_75b2ace80ef904cc",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_078856f7e0a5452b",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_e622fac308bdea01",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_44d9afa71f4a5851",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_778ef30945dcb72c",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_20642365f56ad6c3",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_d9405d0629d86954",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_84b0f54c53d6249e",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_e6d75bdc96f07205",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_cca67f63b5e59296",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_73840cc4159a9e7e",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_38da6b0d0280d092",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_7f700b599999728f",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_b0a8cbf496cd9b3f",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_71f8ff9acb264d4f",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_d2bd6dbe0dc21824",
+      "task_id": "test_a_06",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_b541a91a1d3fbfa6",
+      "task_id": "test_a_10",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_2311d2d7a7f67dda",
+      "task_id": "test_a_14",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_000177312c1f6f52",
+      "task_id": "test_a_18",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_4e9afe46372f4b42",
+      "task_id": "dev_a_02",
+      "similarity": 0.43243243243243246
+    },
+    {
+      "training_id": "pilot_a1499f5ecb6e5f3f",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_93e66d424f314e97",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_05a6ea2b02b1236f",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_f5ec92badda1922d",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_fdfd8cf62f00d563",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_335471e769c54b53",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_b1a48013b5d68ab1",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_f1138d3c7da92945",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_5959c317feb00bca",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_d15b4290cc3fdb6f",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_8974a8cebf6cc244",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_475d7bf67bfec1da",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_b52db80cf47dddea",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_157d8216d3b6de8d",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_5c8064f3c488ab6f",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_a237521861dcb2a1",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_26fa943aff1469a3",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_a75ae613cda6e629",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_ef049f8223b8d710",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_4e6f37e2afaf8590",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_3b78e4bd509efbb8",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_6b2c4fce7527c50b",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_f403574a87b5f56a",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_ccf22df5cb254ae5",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_098594fd2bcd0de8",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_36649593e485e391",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_3220c3af58b64dc7",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_b70183addeeaadc2",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_30ccad8e6b33d05c",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_552e531366373172",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_5c2b919fa8ae0572",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_77cb169e65fa8fc0",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_43548ecdbf981a93",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_3cead5b301ff8b8b",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_8e7cae9ef1c8ffa0",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_9b0c092d63e882fc",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_4df09e5d1e9fdb52",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_2da6524a032f10ab",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_3202514f95203b13",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_56f56a91b8f609ed",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_a03ac64d9cbecd38",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_37e0d1edf968fe7c",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_668830cf34277a86",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_f7de622b6dfa747b",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_d9d906b46d5de599",
+      "task_id": "test_b_06",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_28106452e22783f7",
+      "task_id": "test_b_11",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_c3d1bf1438715d45",
+      "task_id": "test_b_16",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_d9f58eb3be3360a9",
+      "task_id": "dev_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_99f93e4c631c8bfa",
+      "task_id": "test_a_03",
+      "similarity": 0.42424242424242425
+    },
+    {
+      "training_id": "pilot_0519e20a4cb290e6",
+      "task_id": "test_b_01",
+      "similarity": 0.45714285714285713
+    },
+    {
+      "training_id": "pilot_0d084c475526b11f",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_802685ff745b4ae0",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_e3f1fba3f23069c9",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_bc6a160b8410c534",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_fabbd5eb9deb2dfb",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_1e86d8109016c6c1",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_f3a5c3f40b9898f0",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_df3c3a5c802fb07f",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_4e8d05953078101c",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_f8c3cdd7e80ff3b8",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_abe6bd9b2ec33918",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_00724e99408d466e",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_b455820c346a4a89",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_56cc06355d53d05a",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_312bfcd19389fcdf",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_a8b0187a71db24c2",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_3cbb22ce714d11e0",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_cb27e41ea968d8a9",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_61ca1fb922250482",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_1ee3e2703d07495e",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_9b4f581b149e56ab",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_f3612b91886253f1",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_fe80908c2a2e533e",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_0a854b4d5774a6c8",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_a0722c7058592cfc",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_af22ef26109370f8",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_6587def58756d058",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_00c1d1f71d52cb8a",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_1c7272462849e403",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_b8b5b5c868de86e7",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_ef159c6e12b0149d",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_969545b2660a6a98",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_a28507720bbb63da",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_6836ad403bc1442d",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_3facc0df2dd3e7d3",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_a44e6b437cdd52d4",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_93772240f57e4e5c",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_4baefe551dedb3e2",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_102a96fcf615598f",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_d37a9668e556ab1c",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_c8b2bd6ae2115b6e",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_cef44fd8ec4fed4b",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_1946844c7eaac33b",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_b1b2c71475334366",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_5a2d52b9b1d67b37",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    },
+    {
+      "training_id": "pilot_76526aff4081fa7f",
+      "task_id": "test_b_02",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_dfb3bfa41917ebfd",
+      "task_id": "test_b_07",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_a667f6043d259900",
+      "task_id": "test_b_12",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_5f087e606f193b3a",
+      "task_id": "test_b_17",
+      "similarity": 0.4111111111111111
+    },
+    {
+      "training_id": "pilot_a8fc20566862f15d",
+      "task_id": "test_b_02",
+      "similarity": 0.3804347826086957
+    }
+  ],
+  "lexical_metric": "token_jaccard_uncalibrated",
+  "ready_for_paid_collection": false,
+  "pending": [
+    "Calibrate lexical near-duplicate threshold using development pairs.",
+    "Review complete schema separation and diversity (four proposed schemas).",
+    "Audit cross-width embeddings and wire permutations for new pilot.",
+    "Implement teacher collection, spend guard, resume and completion verification."
+  ],
+  "semantic_scope": "Equal widths and nested valid-input domains; no cross-width certification.",
+  "dry_run": true,
+  "api_calls": 0,
+  "teacher_completions": 0,
+  "requests_sha256": "32c771d8f4b193973ca710ba22569badfb4844b765d8996563f83714b7166a46",
+  "protocol_sha256": "5e3aa076c454b07cb1dd397a86de3e1f0c289317fc236907a3ca49478f8a9407",
+  "protocol": {
+    "version": "composition-v1-draft",
+    "seed": 1,
+    "max_attempts": 3,
+    "max_new_tokens": 2048,
+    "planner_max_tokens": 2048,
+    "critic_max_tokens": 2048,
+    "context_length": 16384,
+    "decoding": "greedy",
+    "dtype": "bf16",
+    "profiles": {},
+    "versions": {},
+    "hashes": {},
+    "partitions": {}
+  },
+  "frozen": false
+}

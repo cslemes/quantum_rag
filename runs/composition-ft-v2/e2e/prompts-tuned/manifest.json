@@ -1,0 +1,14 @@
+{
+ "answers": "runs/composition-ft-v2/eval/plan-tuned.jsonl",
+ "answers_sha256": "44b1c3d9b4af4419a1001bb21d3517550868af883897816a77433d11e0bcba44",
+ "population_sha256": "1aeb24f832ea3e82db8d0b4cd0561a9ffbb83c527292ded122456a5808d2ccec",
+ "workload_sha256": "151339b1bed63b674cbc2767101ce771c92168919dfaafefa8fecf7ad52b741b",
+ "pin_sha256": "e9c566a8b8b3930f32b2e329adfc4d57bfd4c09ddbe22fea1a85bf9a68265363",
+ "points_sha256": "91d3bb147343b2778fffed0e14762f6d813c1d1a71049b388ca7005363b73449",
+ "implementation_sha256": "1189724d4bba908b8d97d390a016ca492d65549f50ea39d05e17a57be24c4c94",
+ "statements": 120,
+ "rendered": 120,
+ "deficits": 0,
+ "prompts_sha256": "9350137d89c69dced484fa25d0de73be3930c9bd9921a1e84681b9019371d032",
+ "split_sha256": "1f9c51c133892a5c229375f42c0a6326610d3db7cd614cea0cc68c9692904703"
+}

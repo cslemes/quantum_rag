@@ -1,0 +1,15 @@
+{
+  "price_upper_usd_per_mtok": [
+    0.6,
+    2.4
+  ],
+  "total_output_token_cap": 34048,
+  "per_call_upper_usd": 0.0841728,
+  "all_calls_upper_usd": 50.50368,
+  "max_calls": 600,
+  "max_input_tokens": 4096,
+  "max_tokens": 2048,
+  "headroom": 32000,
+  "basis": "Maximum listed provider/time-window prices; no cache discount",
+  "excludes": "Credit purchase fees/taxes; not charged by inference collector"
+}

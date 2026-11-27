@@ -1,0 +1,6 @@
+{
+ "what": "planner -> planner node (width recovery) -> pinned retriever -> generator, same model for both roles; validation population of 120 statements",
+ "tuned_ft_v2": {"statements": 120, "planner_deficits": 0, "accepted": 83},
+ "base_1.5b": {"statements": 120, "planner_deficits": 70, "accepted": 0},
+ "reference_generator_only_teacher_planner_prompts": {"tuned": "78/115", "base": "2/115", "teacher": "115/115"}
+}

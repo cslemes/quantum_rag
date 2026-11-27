@@ -451,7 +451,12 @@ def build_graph(
     graph.add_conditional_edges(
         "planner",
         route_after_planner,
-        {"retriever": "retriever", "rejected_input": END, "infrastructure_error": END},
+        {
+            "retriever": "retriever",
+            "rejected_input": END,
+            "infrastructure_error": END,
+            "aborted": END,
+        },
     )
     graph.add_edge("retriever", "generator")
     graph.add_conditional_edges(

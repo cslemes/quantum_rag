@@ -1,0 +1,15 @@
+{
+  "status": "interrupted_upstream_429",
+  "completed_calls": 1,
+  "accepted": 1,
+  "reported_cost_usd": 0.000369805,
+  "authorization_usd": 10,
+  "price_caps_usd_per_mtok": [
+    0.042,
+    0.18
+  ],
+  "unreconciled_requests": [
+    "pilot_004e1ce5de00ec46:0"
+  ],
+  "note": "Second request returned HTTP 429 upstream rate limit. No automatic resend. Journal preserved; reconciliation required before resume."
+}

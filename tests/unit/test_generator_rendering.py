@@ -186,6 +186,20 @@ def test_prompts_without_assertions_are_byte_identical_to_before_the_change() ->
     ), "the system prompt changed: every regression-suite prompt changed with it"
 
 
+def test_the_statement_reaches_the_generator_ahead_of_the_requirements() -> None:
+    """2026-11-16, deliberate: every suite prompt changes with this (the suite always carries a
+    statement), so runs before it are a different system. The no-statement prompt above is the
+    only one that stays byte-identical."""
+    spec = "Prepare (|00> - |11>)/sqrt(2) with RZ(0.35) on qubit 1."
+    prompt = _build_prompt(_REQS, {"chunks": [], "spec": f"  {spec}\n"}, [])
+
+    assert prompt.startswith(f"## Task\n\n{spec}\n\nThe requirements below were extracted")
+    assert "the statement decides." in prompt
+    assert prompt.index("## Task") < prompt.index("## Requirements")
+    assert prompt.endswith("- (n_qubits) 2 qubits = 2\n- (property) produce a Bell state")
+    assert "## Task" not in _build_prompt(_REQS, {"chunks": [], "spec": ""}, [])
+
+
 def test_declared_assertions_reach_the_generator_on_the_first_attempt() -> None:
     assertions = parse_assertions('PROBABILITY(|11>) ~= 0.5\nGATES_SUBSET_OF({"h", "cx"})', 2)
     prompt = _build_prompt(_REQS, {"chunks": [], "assertions": assertions}, [])

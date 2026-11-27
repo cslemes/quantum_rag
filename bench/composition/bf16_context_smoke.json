@@ -1,0 +1,63 @@
+{
+  "kind": "context_capacity_probe",
+  "context_length": 16384,
+  "max_new_tokens": 2048,
+  "training": false,
+  "cases": [
+    {
+      "target_input_tokens": 4096,
+      "input_tokens": 4092,
+      "output_tokens": 2,
+      "finish": "stop",
+      "cache_hit": false,
+      "elapsed_s": 1.5543667080346495,
+      "peak_allocated_bytes": 3487164416,
+      "peak_reserved_bytes": 3531603968
+    },
+    {
+      "target_input_tokens": 8192,
+      "input_tokens": 8192,
+      "output_tokens": 2,
+      "finish": "stop",
+      "cache_hit": false,
+      "elapsed_s": 0.939006895001512,
+      "peak_allocated_bytes": 3877402624,
+      "peak_reserved_bytes": 3972005888
+    },
+    {
+      "target_input_tokens": 14336,
+      "input_tokens": 14332,
+      "output_tokens": 2,
+      "finish": "stop",
+      "cache_hit": false,
+      "elapsed_s": 1.735403067956213,
+      "peak_allocated_bytes": 4462487552,
+      "peak_reserved_bytes": 4745854976
+    }
+  ],
+  "forced_capacity": {
+    "input_tokens": 14332,
+    "output_tokens": 2048,
+    "min_new_tokens": 2048,
+    "evaluation_result": false,
+    "elapsed_s": 76.09696599800372,
+    "peak_allocated_bytes": 4462487552,
+    "peak_reserved_bytes": 4745854976
+  },
+  "status": "passed",
+  "identity": {
+    "client": "TransformersClient",
+    "model": "transformers:weights@70227db7882c79f437929337c6303d56636663a90940992d1a3f4f59d694056c",
+    "num_ctx": "16384",
+    "artifact_sha256": "70227db7882c79f437929337c6303d56636663a90940992d1a3f4f59d694056c",
+    "implementation_sha256": "f4e8d40202c3687ad7b7da83591eab5bd8d73342c4c7c9eca1c4e44f6afaa7eb",
+    "dtype": "bf16",
+    "decoding": "greedy",
+    "device": "cuda",
+    "max_new_tokens": "2048",
+    "versions": "{\"accelerate\": \"1.15.0\", \"tokenizers\": \"0.23.3\", \"torch\": \"2.11.0+cu128\", \"transformers\": \"5.21.0\"}",
+    "client_version": "1"
+  },
+  "device": "NVIDIA GeForce RTX 3070",
+  "cuda": "12.8"
+}

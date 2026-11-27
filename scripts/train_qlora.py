@@ -18,7 +18,8 @@ Input, one JSON object per line (the exporter must produce exactly this):
 `_build_prompt(...)` from src/qcagent/nodes/generator.py, requirements + retrieved context), rendered by the
 real planner and retriever at the pinned build. This script does not build prompts.
 
-The validation split is drawn from THIS file (the training distribution), stratified by family. It never
+By default validation is drawn from THIS file, stratified by family. Composition main records
+require --frozen-split and --frozen-split-sha256; no resampling or length drops are allowed. It never
 reads bench/tasks/: the only contact with the 120 is a refusal, below, if a training prompt equals a test prompt.
 """
 
@@ -81,6 +82,56 @@ def split(records: list[dict], fraction: float, seed: int) -> tuple[list[dict], 
     return train, val
 
 
+def select_split(records, frozen_path, expected_sha256, fraction, seed):
+    """Bind full exported membership to the pre-outcome split; never replace missing rows."""
+    if (frozen_path is None) != (expected_sha256 is None):
+        raise ValueError("frozen split path and expected hash must be supplied together")
+    if frozen_path is None:
+        if any(r["id"].startswith("main_") for r in records):
+            raise ValueError("composition main records require a frozen split")
+        train, val = split(records, fraction, seed)
+        return train, val, {"mode": "resampled", "seed": seed, "val_fraction": fraction}
+    raw = frozen_path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != expected_sha256:
+        raise ValueError("frozen split hash mismatch")
+    payload = json.loads(raw)
+    if not isinstance(payload, dict):
+        raise ValueError("frozen split must be an object")
+    parts = [payload.get(k) for k in ("train", "validation")]
+    for ids in parts:
+        if (not isinstance(ids, list) or not ids
+                or any(not isinstance(i, str) or not i for i in ids)):
+            raise ValueError("frozen partitions must be nonempty lists of IDs")
+        if len(set(ids)) != len(ids):
+            raise ValueError("duplicate frozen IDs")
+    train_ids, val_ids = parts
+    if set(train_ids) & set(val_ids):
+        raise ValueError("frozen train/validation overlap")
+    by_id = {r["id"]: r for r in records}
+    if len(by_id) != len(records):
+        raise ValueError("duplicate input IDs")
+    wanted = set(train_ids) | set(val_ids)
+    if set(by_id) != wanted:
+        raise ValueError(f"frozen membership mismatch: missing={len(wanted - set(by_id))}, "
+                         f"extra={len(set(by_id) - wanted)}")
+    meta = {"mode": "frozen", "source_sha256": digest, "source_path": str(frozen_path),
+            "seed": payload.get("seed")}
+    return [by_id[i] for i in train_ids], [by_id[i] for i in val_ids], meta
+
+
+def validate_encoded_counts(
+    n_train, n_val, encoded_train, encoded_val, frozen, max_drop_fraction
+):
+    if not encoded_train or not encoded_val:
+        raise ValueError("empty encoded train or validation partition")
+    dropped = n_train + n_val - encoded_train - encoded_val
+    if frozen and dropped:
+        raise ValueError(f"frozen split would lose {dropped} examples; inspect prompt sizes")
+    if dropped > max_drop_fraction * (n_train + n_val):
+        raise ValueError(f"{dropped} examples exceed --max-len: inspect prompt sizes")
+
+
 def encode(tok, record: dict, max_len: int) -> dict | None:
     """Prompt tokens are masked (-100); only the completion, closed by <|im_end|>, is learned."""
     prompt = tok.apply_chat_template(record["messages"], tokenize=False, add_generation_prompt=True)
@@ -96,6 +147,8 @@ def main() -> None:
     ap.add_argument("--train", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--base", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
+    ap.add_argument("--frozen-split", type=Path)
+    ap.add_argument("--frozen-split-sha256")
     ap.add_argument("--val-fraction", type=float, default=0.05)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--epochs", type=int, default=2)
@@ -110,6 +163,14 @@ def main() -> None:
     ap.add_argument("--smoke", action="store_true", help="the 64 LONGEST examples, 20 steps, to find the first error cheaply")
     args = ap.parse_args()
 
+    records = load_records(args.train)
+    refuse_test_prompts(records)
+    try:
+        train_r, val_r, split_meta = select_split(
+            records, args.frozen_split, args.frozen_split_sha256, args.val_fraction, args.seed)
+    except ValueError as exc:
+        sys.exit(str(exc))
+
     import torch
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
@@ -120,17 +181,16 @@ def main() -> None:
     torch.manual_seed(args.seed)
     args.out.mkdir(parents=True, exist_ok=True)
 
-    records = load_records(args.train)
-    refuse_test_prompts(records)
-    train_r, val_r = split(records, args.val_fraction, args.seed)
     tok = AutoTokenizer.from_pretrained(args.base)
     enc_train = [e for r in train_r if (e := encode(tok, r, args.max_len))]
     enc_val = [e for r in val_r if (e := encode(tok, r, args.max_len))]
     dropped = (len(train_r) - len(enc_train)) + (len(val_r) - len(enc_val))
     print(f"train {len(enc_train)}  val {len(enc_val)}  dropped for length {dropped}")
-    if dropped > args.max_drop_fraction * (len(train_r) + len(val_r)):
-        sys.exit(f"{dropped} examples exceed --max-len {args.max_len}: more than "
-                 f"{args.max_drop_fraction:.0%}. Do not raise the cap blindly; look at the prompt sizes first.")
+    try:
+        validate_encoded_counts(len(train_r), len(val_r), len(enc_train), len(enc_val),
+                                args.frozen_split is not None, args.max_drop_fraction)
+    except ValueError as exc:
+        sys.exit(str(exc))
     lens = sorted(len(e["input_ids"]) for e in enc_train)
     print(f"tokens/example  median {lens[len(lens) // 2]}  p95 {lens[int(len(lens) * .95)]}  max {lens[-1]}")
     if args.smoke:
@@ -143,7 +203,7 @@ def main() -> None:
               f"tokens down to {len(enc_train[-1]['input_ids'])}")
 
     (args.out / "split.json").write_text(json.dumps(
-        {"seed": args.seed, "val_fraction": args.val_fraction,
+        {**split_meta, "smoke": args.smoke,
          "train_ids": sorted(r["id"] for r in train_r), "val_ids": sorted(r["id"] for r in val_r)}, indent=1))
 
     bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
@@ -238,6 +298,7 @@ def main() -> None:
     (args.out / "manifest.json").write_text(json.dumps({
         "base": args.base, "args": {k: str(v) for k, v in vars(args).items()},
         "train_file_sha256": hashlib.sha256(args.train.read_bytes()).hexdigest(),
+        "split": split_meta,
         "n_train": len(enc_train), "n_val": len(enc_val), "best_val_loss": best_val,
         "libs": {p: md.version(p) for p in ("torch", "transformers", "peft", "bitsandbytes", "accelerate")},
         "note": "adapter-best = lowest validation loss; adapter-last = final step",

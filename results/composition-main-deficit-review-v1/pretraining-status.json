@@ -1,0 +1,35 @@
+{
+  "stage": "reviewed_deficit_and_local_planner_preflight",
+  "training_started": false,
+  "effective_split": {
+    "train": 2279,
+    "validation": 120,
+    "original_preserved": true
+  },
+  "review_sha256": "de72529dadd95a6905ec3fac136563d16ad1e60b2df4248a78b641021a9662ce",
+  "base_weights_sha256": "36de7e9f51d9978a26d0e7afc33cff6eecaa204d4b80bb71e1fcc1ce25aabc91",
+  "base_weights_snapshot": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "planner_runtime_image": "quantum-composition-planner:latest",
+  "planner_runtime_image_manifest": "sha256:b2dabb525754e92f7ab4a9670529a7a5913b4632f42dcc92b00e59afba1e2f00",
+  "base_planner_diagnostic": {
+    "cases": 24,
+    "rejected_valid_tasks": 14,
+    "running": 10
+  },
+  "retrieval": {
+    "points": 1020,
+    "points_sha256": "91d3bb147343b2778fffed0e14762f6d813c1d1a71049b388ca7005363b73449",
+    "folder": "results/composition-main-retrieval-pin-v1"
+  },
+  "tests_passed": 48,
+  "guidance_candidate": "results/composition-main-planner-guidance-diagnostic-workload-v1; not adopted",
+  "next": "Full original-base planner pass running in quantum-composition-planner-main-v1; audit every response and quantify rendering deficits. Do not bypass malformed/rejected planner outputs. Further prompt deficits require explicit derived split accounting; current exclusion policy only covers teacher missing training row.",
+  "network_spend_new_usd": 0,
+  "guidance_candidate_result": {
+    "valid_running": 10,
+    "valid_rejected": 14,
+    "invalid_rejected": 3,
+    "adopted": false
+  },
+  "active_container": "quantum-composition-planner-main-v1"
+}

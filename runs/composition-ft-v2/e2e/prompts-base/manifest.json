@@ -1,0 +1,14 @@
+{
+ "answers": "runs/composition-ft-v2/eval/plan-base.jsonl",
+ "answers_sha256": "4c5d8b854b3cf3408233e51117198a8529103f005ff1878948ffb6d0410ffa2d",
+ "population_sha256": "1aeb24f832ea3e82db8d0b4cd0561a9ffbb83c527292ded122456a5808d2ccec",
+ "workload_sha256": "151339b1bed63b674cbc2767101ce771c92168919dfaafefa8fecf7ad52b741b",
+ "pin_sha256": "e9c566a8b8b3930f32b2e329adfc4d57bfd4c09ddbe22fea1a85bf9a68265363",
+ "points_sha256": "91d3bb147343b2778fffed0e14762f6d813c1d1a71049b388ca7005363b73449",
+ "implementation_sha256": "1189724d4bba908b8d97d390a016ca492d65549f50ea39d05e17a57be24c4c94",
+ "statements": 120,
+ "rendered": 50,
+ "deficits": 70,
+ "prompts_sha256": "18be5ac064c4668ecb6dd7dd1f0dead08049078c347a0ed95f22aab706538d9e",
+ "split_sha256": "fae6dd58b863156a345813e3002239a65f465fe3ff82d8c1c5997de5c818be8c"
+}
