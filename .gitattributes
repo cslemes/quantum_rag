@@ -1,2 +1,12 @@
+# Source and data files are hashed in manifests (bench/composition, results/*): keep LF on every
+# platform so a Windows checkout produces the same bytes as the recorded hashes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.qpy binary
+*.npy binary
+*.safetensors binary
+*.gguf binary
 # Oracle bytes are part of the historical leakage-gate identity.
 /bench/oracles/*.json text eol=lf
