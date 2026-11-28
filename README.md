@@ -1,7 +1,7 @@
 # Agente com Loop de Validação Executável e RAG Versionado para Síntese de Circuitos Quânticos com um Modelo de 1,5B
 
 #### Aluno: [Cristiano da Silva Lemes](https://github.com/cslemes)
-#### Orientador(a): a definir
+#### Orientador: Leonardo Alfredo Forero Mendonza
 
 ---
 
