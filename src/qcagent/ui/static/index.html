@@ -75,6 +75,13 @@
      the honest unit, and a fake percentage would imply knowledge we lack. */
   .stage { font-size: 13px; color: var(--muted); margin: 10px 0; }
   .attempts { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 10px; }
+  .warm { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-top: 6px; font-size: 13px; line-height: 1.5; }
+  .warm .head { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  .warm .clock { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; }
+  .warm .note { color: var(--muted); margin-top: 6px; }
+  .spin { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--fg); border-radius: 50%; animation: spin 0.9s linear infinite; flex: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
   .attempt { padding: 10px 13px; border-top: 1px solid var(--line); font-size: 13px; }
   .attempt:first-child { border-top: 0; }
   .attempt .why { color: var(--fail); font: 12px/1.5 ui-monospace, Menlo, monospace; }
@@ -360,14 +367,17 @@ $("go").onclick = () => {
   if (!spec) { $("spec").focus(); return; }
   $("go").disabled = true;
   const maxIter = +$("maxiter").value || 5;
+  startWaiting();
   const src = new EventSource("/api/run?spec=" + encodeURIComponent(spec)
     + "&profile=" + encodeURIComponent($("profile").value)
     + "&assertions=" + encodeURIComponent($("assertions").value)
     + "&max_iter=" + maxIter);
 
-  src.addEventListener("stage", e => renderProgress(JSON.parse(e.data)));
-  src.addEventListener("done", e => { renderDone(JSON.parse(e.data)); src.close(); $("go").disabled = false; });
+  src.addEventListener("warmup", e => showWarmth(JSON.parse(e.data)));
+  src.addEventListener("stage", e => { stopWaiting(); renderProgress(JSON.parse(e.data)); });
+  src.addEventListener("done", e => { stopWaiting(); renderDone(JSON.parse(e.data)); src.close(); $("go").disabled = false; });
   src.addEventListener("refused", e => {
+    stopWaiting();
     const d = JSON.parse(e.data);
     $("right").innerHTML = `<div class="report unverified"><div class="verdict">NOT RUN — generator unavailable</div>
       <div class="verdict-body">${esc(d.message)}<br><br>
@@ -376,6 +386,7 @@ $("go").onclick = () => {
     src.close(); $("go").disabled = false; recheckSelected();
   });
   src.addEventListener("error", e => {
+    stopWaiting();
     let d = {}; try { d = JSON.parse(e.data); } catch {}
     $("right").innerHTML = `<div class="report unverified"><div class="verdict">RUN FAILED</div>
       <div class="verdict-body">This is a fault in the tool, not a verdict about your circuit.
@@ -383,6 +394,32 @@ $("go").onclick = () => {
     src.close(); $("go").disabled = false;
   });
 };
+
+// Waiting panel: the first stage event only arrives when the planner call returns, which on a
+// serverless GPU that is switched off includes a cold start of a few minutes. Show something live.
+let waitTimer = null, waitStart = 0, waitMsg = null;
+function waitingHtml() {
+  const s = Math.floor((Date.now() - waitStart) / 1000);
+  const clock = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const m = waitMsg || { head: "Starting the run…", note: "Checking the generator." };
+  return `<label>Progress</label><div class="warm" role="status" aria-live="polite">
+    <div class="head"><span class="spin" aria-hidden="true"></span>${esc(m.head)}<span class="clock">${clock}</span></div>
+    <div class="note">${m.note}</div></div>`;
+}
+function startWaiting() {
+  waitStart = Date.now(); waitMsg = null;
+  $("right").innerHTML = waitingHtml();
+  clearInterval(waitTimer);
+  waitTimer = setInterval(() => { const el = $("right").querySelector(".clock"); if (el) $("right").innerHTML = waitingHtml(); }, 1000);
+}
+function stopWaiting() { clearInterval(waitTimer); waitTimer = null; }
+function showWarmth(w) {
+  waitMsg = w.warm
+    ? { head: "GPU ready — reading your description…", note: "The model is already loaded; a run usually takes about 10–15 seconds." }
+    : { head: "Starting the GPU (cold start)…",
+        note: "The model runs on a serverless GPU that switches off when nobody is using it. Starting it and loading the model usually takes <strong>2–3 minutes</strong> on the first run; the next runs take about 10–15 seconds. Keep this page open." };
+  if (waitTimer) $("right").innerHTML = waitingHtml();
+}
 
 function attemptsHtml(failures, attempt, maxIter, label, elapsed) {
   const rows = failures.map(f => `<div class="attempt">

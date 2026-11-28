@@ -78,3 +78,44 @@ def test_an_unknown_profile_in_the_allowlist_fails_loudly(monkeypatch) -> None:
     monkeypatch.setenv("QCAGENT_PROFILES", "runpod-serverless-qweniskit,nope")
     with pytest.raises(ValueError, match="nope"):
         load_profiles()
+
+
+def _serverless_profile():
+    from qcagent.llm.profiles import Profile
+
+    return Profile(
+        name="sls", label="Serverless", client_type="openai_compatible",
+        base_url="https://api.example.test/v1", model="m", credential_env="SLS_KEY",
+        probe_url_env="SLS_HEALTH",
+        determinism={"reset_strategy": "none", "temperature": 0.0, "num_ctx": None},
+    )
+
+
+def test_serverless_warmth_reads_the_worker_counts(monkeypatch) -> None:
+    import httpx
+
+    from qcagent.llm.profiles import serverless_warmth
+
+    monkeypatch.setenv("SLS_KEY", "k")
+    monkeypatch.setenv("SLS_HEALTH", "https://api.example.test/v2/x/health")
+    counts = {"idle": 0, "ready": 0, "running": 0, "initializing": 0}
+
+    def handler(request):
+        return httpx.Response(200, json={"jobs": {}, "workers": counts})
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    assert serverless_warmth(_serverless_profile(), client=http)["warm"] is False
+    counts["idle"] = 1
+    assert serverless_warmth(_serverless_profile(), client=http)["warm"] is True
+
+
+def test_serverless_warmth_is_silent_for_other_profiles_and_on_errors(monkeypatch) -> None:
+    import httpx
+
+    from qcagent.llm.profiles import get_profile, serverless_warmth
+
+    assert serverless_warmth(get_profile("local-7b")) is None
+    monkeypatch.setenv("SLS_KEY", "k")
+    monkeypatch.setenv("SLS_HEALTH", "https://api.example.test/v2/x/health")
+    broken = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
+    assert serverless_warmth(_serverless_profile(), client=broken) is None

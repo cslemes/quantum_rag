@@ -353,6 +353,38 @@ def _gate(profile: Profile, actual: str | None) -> VersionGate:
     return "matched" if actual == profile.expected_server_version else "mismatch"
 
 
+def serverless_warmth(
+    profile: Profile,
+    *,
+    timeout: float = 3.0,
+    env_file: Path = ENV_FILE,
+    client: httpx.Client | None = None,
+) -> dict | None:
+    """For a serverless profile (one with a health URL), whether a GPU worker is up right now.
+
+    Returns {"warm": bool, "workers": {...}} from the endpoint's /health, or None when the profile
+    has no health URL or the health answer cannot be read. Only informs the UI (a cold start takes
+    minutes); it never gates a run. `ready` and `idle` workers answer at once; `running` ones are up.
+    """
+    if not profile.probe_url_env:
+        return None
+    url = (_env(profile.probe_url_env, env_file) or "").rstrip("/")
+    secret = _resolve_credential(profile, env_file)
+    if not url or not secret:
+        return None
+    http = client or httpx.Client(timeout=timeout)
+    try:
+        workers = http.get(url, headers={"Authorization": f"Bearer {secret}"}).raise_for_status().json()
+        workers = workers.get("workers", {}) if isinstance(workers, dict) else {}
+    except (httpx.HTTPError, ValueError):
+        return None
+    finally:
+        if client is None:
+            http.close()
+    up = sum(int(workers.get(k, 0) or 0) for k in ("idle", "ready", "running"))
+    return {"warm": up > 0, "workers": {k: workers.get(k, 0) for k in ("idle", "ready", "running", "initializing")}}
+
+
 def probe(
     profile: Profile,
     *,

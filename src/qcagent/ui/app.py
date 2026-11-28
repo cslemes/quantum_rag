@@ -44,6 +44,7 @@ from qcagent.llm.profiles import (
     probe,
     redact,
     reset_server_state,
+    serverless_warmth,
 )
 from qcagent.retrieval.embedding import FastEmbedEmbedder
 from qcagent.ui.session import (
@@ -285,6 +286,10 @@ def run(spec: str, profile: str = "", assertions: str = "", max_iter: int = 5) -
             )
             return
         identity = identity_stamps(chosen, status)
+        # A serverless GPU may need a cold start (minutes): tell the page now, before the first
+        # stage event, which only arrives when the planner call returns.
+        if (warmth := serverless_warmth(chosen)) is not None:
+            yield f"event: warmup\ndata: {json.dumps(warmth)}\n\n"
         reset_server_state(chosen)  # the profile's determinism: reset before the run
         for event in run_streaming(
             services(chosen),
