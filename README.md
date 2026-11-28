@@ -150,7 +150,7 @@ Os pesos dos adapters (74 MB cada) e os conjuntos de treino (até 86 MB por arqu
 
 ### 7. Como executar
 
-**No Google Colab (GPU T4 gratuita):** [`notebooks/qweniskit_colab.ipynb`](notebooks/qweniskit_colab.ipynb) <a href="https://colab.research.google.com/github/cslemes/quantum_rag/blob/main/notebooks/qweniskit_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a> carrega o modelo do Hugging Face, roda o planejador e o gerador em enunciados de validação e verifica cada circuito com o mesmo verificador do trabalho.
+**No Google Colab (GPU T4 gratuita):** [`notebooks/qweniskit_colab.ipynb`](notebooks/qweniskit_colab.ipynb) <a href="https://colab.research.google.com/github/cslemes/quantum_rag/blob/main/notebooks/qweniskit_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a> usa só o modelo, sem instalar o agente: baixa o adapter do Hugging Face, roda o planejador e o gerador em enunciados de validação e confere o operador de cada circuito gerado. Sem a documentação recuperada pelo agente, o modelo sozinho acerta 75/120 (contra 102/120 dentro do agente); o notebook mostra essa diferença num exemplo.
 
 A interface e o `make run` usam por padrão o modelo final (perfil `local-1.5b-qweniskit` em `generator_profiles.yaml`), que faz o planejamento e a geração. Para instalá-lo no Ollama (versão 0.40.16):
 
