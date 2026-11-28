@@ -17,6 +17,10 @@ the browser asks this endpoint and this endpoint calls `parse_assertions`.
 """
 
 import json
+import os
+import threading
+import time
+from collections import deque
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -57,6 +61,25 @@ app = FastAPI(title="qcircuit-agent", docs_url=None, redoc_url=None)
 
 _shared: dict | None = None
 _clients: dict[str, BaseLLMClient] = {}
+
+# Hosted deployments cap generation runs per hour (RUN_LIMIT_PER_HOUR), so a public URL cannot burn
+# the GPU budget. Unset (the local default) means no limit. Per process: the hosted app runs one.
+_run_times: deque[float] = deque()
+_run_lock = threading.Lock()
+
+
+def _run_allowed(now: float | None = None) -> bool:
+    limit = int(os.environ.get("RUN_LIMIT_PER_HOUR", "0") or 0)
+    if limit <= 0:
+        return True
+    now = time.time() if now is None else now
+    with _run_lock:
+        while _run_times and now - _run_times[0] > 3600:
+            _run_times.popleft()
+        if len(_run_times) >= limit:
+            return False
+        _run_times.append(now)
+        return True
 
 
 def _shared_services() -> dict:
@@ -218,6 +241,14 @@ def run(spec: str, profile: str = "", assertions: str = "", max_iter: int = 5) -
         yield f"event: refused\ndata: {json.dumps({'message': message, **extra})}\n\n"
 
     def stream() -> Iterator[str]:
+        if not _run_allowed():
+            yield from refused(
+                "This hosted demo has reached its hourly limit of generation runs. "
+                "Try again later. Nothing was generated.",
+                profile=profile or None,
+                state="rate_limited",
+            )
+            return
         try:
             chosen = get_profile(profile)
         except ProfileError:

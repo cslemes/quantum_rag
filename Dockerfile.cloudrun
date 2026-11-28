@@ -1,0 +1,54 @@
+# Hosted image (Google Cloud Run): the web UI, the verifier and the pinned Qdrant index in ONE
+# container, CPU only. The model is not here: generation goes to the RunPod Serverless endpoint
+# (profile runpod-serverless-qweniskit), whose URL and key come from the service's environment.
+#
+#   docker build -f Dockerfile.cloudrun -t qcagent-web .
+#   docker run -p 8080:8080 --env-file .env.cloudrun qcagent-web
+FROM qdrant/qdrant:v1.12.4 AS qdrant
+
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/opt/venv
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates libunwind8 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Same TLS-interception provision as the local Dockerfile (research.md D18): no-op without the file.
+COPY corporate-ca.crt* /usr/local/share/ca-certificates/
+RUN update-ca-certificates
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
+    SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/
+COPY --from=qdrant /qdrant/qdrant /usr/local/bin/qdrant
+
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-install-project --no-dev
+COPY src ./src
+COPY bench ./bench
+COPY scripts/fetch_models.py ./scripts/fetch_models.py
+COPY generator_profiles.yaml config.yaml README.md ./
+COPY docker/cloudrun/entrypoint.sh /entrypoint.sh
+RUN uv sync --frozen --no-dev && chmod +x /entrypoint.sh
+ENV PATH="/opt/venv/bin:${PATH}"
+
+# Embedding models at the pinned revisions, baked in (loaded offline at run time).
+ENV FASTEMBED_CACHE_PATH=/opt/fastembed
+RUN python scripts/fetch_models.py /opt/fastembed
+
+# The pinned retrieval index (1020 points, Qdrant 1.12.4 snapshot) from the project's dataset.
+RUN mkdir -p /opt/qdrant-snapshot && curl -fsSL -o /opt/qdrant-snapshot/qdocs.snapshot \
+    "https://huggingface.co/datasets/cslemes/qiskit-composition-1p5b-data/resolve/main/results/composition-main-retrieval-pin-v1/qdocs-691755301773167-2026-11-23-01-02-18.snapshot"
+
+ENV QDRANT_URL=http://127.0.0.1:6333 \
+    WORKER_POOL_SIZE=2 \
+    QCAGENT_DEFAULT_PROFILE=runpod-serverless-qweniskit \
+    RUN_LIMIT_PER_HOUR=30 \
+    PORT=8080
+
+EXPOSE 8080
+CMD ["/entrypoint.sh"]

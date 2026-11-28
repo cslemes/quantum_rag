@@ -238,7 +238,12 @@ class ProfileSet(BaseModel):
 
 
 def load_profiles(path: Path = PROFILES_FILE) -> ProfileSet:
-    return ProfileSet.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    # A deployment picks its default without editing the file (the hosted app has no local Ollama):
+    # QCAGENT_DEFAULT_PROFILE names a profile that must exist, or loading fails loudly.
+    if override := os.environ.get("QCAGENT_DEFAULT_PROFILE"):
+        data["default"] = override
+    return ProfileSet.model_validate(data)
 
 
 def get_profile(name: str, path: Path = PROFILES_FILE) -> Profile:

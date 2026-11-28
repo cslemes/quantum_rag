@@ -1,0 +1,15 @@
+# Build context for Dockerfile.cloudrun (BuildKit reads <Dockerfile>.dockerignore): only what the
+# hosted image copies. Everything else (runs/ with multi-GB weights, results/, data/) stays out.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!config.yaml
+!generator_profiles.yaml
+!src/
+!bench/
+!scripts/fetch_models.py
+!docker/cloudrun/
+!corporate-ca.crt
+**/__pycache__
+**/*.pyc
