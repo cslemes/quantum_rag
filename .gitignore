@@ -55,3 +55,9 @@ docs/README (2).md
 runs/_tools/llama.cpp/
 *.bak
 *.last.patch
+
+# Terraform (deploy/gcp): state and local variables never go to git
+**/.terraform/
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars

@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) and fill in the RunPod endpoint id.
+project_id        = "puc-classroom-sync"
+region            = "us-central1"
+image_tag         = "v1"
+runpod_base_url   = "https://api.runpod.ai/v2/<endpoint-id>/openai/v1"
+runpod_health_url = "https://api.runpod.ai/v2/<endpoint-id>/health"
