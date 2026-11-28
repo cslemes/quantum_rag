@@ -14,6 +14,7 @@ message (see `redact`).
 """
 
 import json
+import os
 
 import httpx
 
@@ -55,7 +56,16 @@ class OpenAICompatibleClient(OpenRouterClient):
             json.dumps(provider_options, sort_keys=True) if provider_options else None
         )
         self._base_url = base_url.rstrip("/")
-        self._http = httpx.Client(timeout=timeout_s, headers={"Authorization": f"Bearer {api_key}"})
+        # QCAGENT_FORCE_IPV4: hosts with no IPv6 egress (Cloud Run) hang on an AAAA address until the
+        # kernel's TCP connect timeout (~127 s) before falling back; binding to 0.0.0.0 forces IPv4.
+        transport = (
+            httpx.HTTPTransport(local_address="0.0.0.0")
+            if os.environ.get("QCAGENT_FORCE_IPV4", "").lower() in ("1", "true", "yes")
+            else None
+        )
+        self._http = httpx.Client(
+            timeout=timeout_s, headers={"Authorization": f"Bearer {api_key}"}, transport=transport
+        )
         self.finish_reasons: dict[str, int] = {}
         self.served_by: dict[str, int] = {}
 

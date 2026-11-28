@@ -243,6 +243,14 @@ def load_profiles(path: Path = PROFILES_FILE) -> ProfileSet:
     # QCAGENT_DEFAULT_PROFILE names a profile that must exist, or loading fails loudly.
     if override := os.environ.get("QCAGENT_DEFAULT_PROFILE"):
         data["default"] = override
+    # QCAGENT_PROFILES (comma-separated names) restricts the set a deployment offers: the hosted demo
+    # shows only its RunPod profile. Unknown names fail loudly, like an unknown default.
+    if only := os.environ.get("QCAGENT_PROFILES"):
+        wanted = [n.strip() for n in only.split(",") if n.strip()]
+        known = {p["name"] for p in data["profiles"]}
+        if missing := [n for n in wanted if n not in known]:
+            raise ValueError(f"QCAGENT_PROFILES names unknown profiles: {missing}")
+        data["profiles"] = [p for p in data["profiles"] if p["name"] in wanted]
     return ProfileSet.model_validate(data)
 
 
