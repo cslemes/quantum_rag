@@ -11,23 +11,13 @@ Trabalho apresentado ao curso [GenAI e LLM MASTER](https://ica.ele.puc-rio.br/cu
 
 ### Demonstração
 
-<table><tr>
-<td width="300" valign="top">
-<video src="https://github.com/cslemes/quantum_rag/raw/main/docs/media/gato_schrodinger_pitch.mp4" poster="docs/media/gato_schrodinger_poster.jpg" controls width="280"></video>
-<br><a href="docs/media/gato_schrodinger_pitch.mp4"><img src="docs/media/gato_schrodinger_poster.jpg" width="140" alt="Vídeo: o gato de Schrödinger apresenta o projeto"></a>
-</td>
-<td valign="top">
+**O gato de Schrödinger apresenta o projeto** (52 s, vertical). Ele abre a aplicação local, escolhe um exemplo, o modelo de 1,5B gera o circuito e o verificador confirma as propriedades declaradas. Vídeo feito com IA: imagem e sincronia labial no Weave, voz e efeitos no ElevenLabs; a tela é uma gravação real da aplicação ([arquivo no repositório](docs/media/gato_schrodinger_pitch.mp4)).
 
-**O gato de Schrödinger apresenta o projeto** (52 s, vertical). Ele abre a aplicação local, escolhe um exemplo, o modelo de 1,5B gera o circuito e o verificador confirma as propriedades declaradas. Vídeo feito com IA: imagem e sincronia labial no Weave, voz e efeitos no ElevenLabs; a tela é uma gravação real da aplicação.
+https://github.com/user-attachments/assets/0955432f-d973-4108-a7c0-3208d6197170
 
-**Testar o modelo no Google Colab** (GPU T4 gratuita):
-
-<a href="https://colab.research.google.com/github/cslemes/quantum_rag/blob/main/notebooks/qweniskit_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+**Testar o modelo no Google Colab** (GPU T4 gratuita): <a href="https://colab.research.google.com/github/cslemes/quantum_rag/blob/main/notebooks/qweniskit_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
 
 O notebook [`notebooks/qweniskit_colab.ipynb`](notebooks/qweniskit_colab.ipynb) usa só o modelo, sem instalar o agente: baixa o adapter do Hugging Face, roda o planejador e o gerador em enunciados de validação e confere o operador de cada circuito gerado. Sem a documentação recuperada pelo agente, o modelo sozinho acerta 75/120 (contra 102/120 dentro do agente); o notebook mostra essa diferença num exemplo.
-
-</td>
-</tr></table>
 
 - [Link para o código](https://github.com/cslemes/quantum_rag).
 
@@ -42,7 +32,7 @@ O notebook [`notebooks/qweniskit_colab.ipynb`](notebooks/qweniskit_colab.ipynb) 
 
 Modelos de linguagem geram código Qiskit plausível, mas frequentemente errado: usam APIs removidas entre versões e produzem circuitos que executam sem implementar a operação pedida. Este trabalho constrói um agente (`qcagent`) que transforma um enunciado em linguagem natural num circuito Qiskit 1.2.4 e só o aceita depois de verificá-lo de forma determinística: execução isolada, transpilação e comparação analítica do operador do circuito com a operação pedida. Nenhum modelo de linguagem participa do veredito.
 
-O agente é um grafo LangGraph com quatro etapas: planejador (extrai requisitos verificáveis do enunciado), recuperador (RAG híbrido sobre a documentação do Qiskit 1.2.4, num índice Qdrant com versão fixada), gerador e verificador. A restrição central do projeto é usar o menor modelo possível: Qwen2.5-Coder-1.5B-Instruct, ajustado com QLoRA numa GPU de 8 GB.
+O agente é um grafo LangGraph com quatro etapas: planejador (extrai requisitos verificáveis do enunciado), recuperador (RAG híbrido (Lewis et al., 2020) sobre a documentação do Qiskit 1.2.4, num índice Qdrant com versão fixada), gerador e verificador. A restrição central do projeto é usar o menor modelo possível: Qwen2.5-Coder-1.5B-Instruct (Hui et al., 2024), ajustado com QLoRA (Dettmers et al., 2023) numa GPU de 8 GB.
 
 Num conjunto de 120 enunciados de validação (24 contratos de circuito, 5 enunciados cada, nunca vistos no treino), o modelo base de 1,5B não produz nenhum circuito correto de ponta a ponta (0/120; o planejador recusa 70 enunciados). O mesmo modelo, ajustado por destilação de um professor verificado, chega a 102/120 (ft-v4), usando o próprio planejador, o recuperador e o gerador. Os ganhos vieram tanto de dados quanto de código: respostas canônicas determinísticas para os contratos difíceis, uma pequena biblioteca de blocos reversíveis importável pelo código gerado e recuperação da largura do circuito a partir do texto do planejador.
 
@@ -54,9 +44,11 @@ Language models write plausible but often wrong Qiskit code: deprecated APIs and
 
 ### 1. Introdução
 
-Gerar código quântico com LLMs tem dois problemas que se somam. O primeiro é a deriva de API: o Qiskit mudou bastante entre as versões 0.x e 1.x, e modelos treinados em código antigo usam funções que não existem mais (Wang et al., 2024; Guo et al., 2025). O segundo é o problema do oráculo (Barr et al., 2015): em código comum, saber se a saída está correta exige testes escritos à mão ou um juiz subjetivo. Em circuitos pequenos isso não acontece: a operação implementada por um circuito é uma matriz que pode ser calculada e comparada exatamente com a pedida.
+Gerar código quântico com LLMs tem dois problemas que se somam. O primeiro é a deriva de API: o Qiskit mudou bastante entre as versões 0.x e 1.x, e modelos treinados em código antigo usam funções que não existem mais (Wang et al., 2025; Guo et al., 2025). O segundo é o problema do oráculo (Barr et al., 2015): em código comum, saber se a saída está correta exige testes escritos à mão ou um juiz subjetivo. Em circuitos pequenos isso não acontece: a operação implementada por um circuito é uma matriz que pode ser calculada e comparada exatamente com a pedida.
 
 O projeto explora essa propriedade. Em vez de confiar no modelo ou num segundo modelo como juiz, o agente verifica cada circuito por simulação e devolve diagnósticos estruturados ao gerador quando algo falha. A segunda pergunta do trabalho é até onde um modelo pequeno, executável localmente, chega nesse cenário. Por isso a restrição é corrigir o modelo de 1,5B com treino, dados e código, nunca trocá-lo por um maior.
+
+Os trabalhos mais próximos medem esse problema em benchmarks de código quântico avaliados por execução (Vishwakarma et al., 2024; Guo et al., 2025), na linha do HumanEval (Chen et al., 2021), ou treinam modelos maiores especializados em Qiskit (Dupuis et al., 2024). Aqui a verificação faz parte do agente, e o objetivo é tornar útil um modelo pequeno.
 
 ### 2. Modelagem
 
@@ -97,7 +89,7 @@ flowchart LR
 4. **Prompts no formato real.** O prompt de cada linha do gerador é montado pelo próprio pipeline do agente: o plano do professor passa pelo nó planejador, o recuperador busca no índice Qdrant fixado (verificado por hash antes e depois) e o prompt da primeira tentativa é renderizado. O aluno aprende exatamente com o formato que vai receber em produção.
 5. **Dataset multitarefa.** Uma linha de planejador e uma de gerador por enunciado: 4320 linhas de treino e 230 de validação. Um único adapter aprende os dois papéis.
 6. **Respostas canônicas (ft-v3 e ft-v4).** Nos 8 contratos em que o aluno errava, a resposta do professor foi trocada por uma construção única gerada por código, depois de passar pelo mesmo verificador. No ft-v4, as funções auxiliares viraram uma biblioteca importável (`qcagent.kit`), e a resposta passou a ter só as chamadas.
-7. **Treino.** QLoRA com o modelo base em 4 bits (NF4), LoRA r=16/α=32, dropout 0,05, LR 2e-4, 2 épocas (540 passos), lote efetivo 16, contexto de até 12.800 tokens, semente 1. Roda numa RTX 3070 de 8 GB em cerca de 8 h.
+7. **Treino.** QLoRA (Dettmers et al., 2023) com o modelo base em 4 bits (NF4), LoRA (Hu et al., 2021) r=16/α=32, dropout 0,05, LR 2e-4, 2 épocas (540 passos), lote efetivo 16, contexto de até 12.800 tokens, semente 1. Roda numa RTX 3070 de 8 GB em cerca de 8 h.
 8. **Avaliação.** O adapter é carregado sobre o modelo base em bf16 e gera com decodificação gulosa nos 120 enunciados de validação. O julgamento usa o mesmo verificador do passo 2.
 
 Scripts: `scripts/composition_teacher_planner.py` (passo 3), `scripts/composition_multitask_dataset.py` (passo 5), `scripts/composition_canonical_labels.py` e `scripts/composition_kit_labels.py` (passo 6), `scripts/train_qlora.py` (passo 7), `scripts/composition_val_*.py` e `scripts/composition_e2e_prompts.py` (passo 8). Dados publicados em [cslemes/qiskit-composition-1p5b-data](https://huggingface.co/datasets/cslemes/qiskit-composition-1p5b-data).
@@ -153,16 +145,16 @@ Na suíte aberta, com tarefas fora da família de treino, o modelo pequeno conti
 
 ### 5. Referências
 
-- Barr, E. T.; Harman, M.; McMinn, P.; Shahbaz, M.; Yoo, S. *The Oracle Problem in Software Testing: A Survey.* IEEE Transactions on Software Engineering 41(5), 507–525, 2015.
-- Chen, M. et al. *Evaluating Large Language Models Trained on Code.* arXiv:2107.03374, 2021.
-- Dettmers, T.; Pagnoni, A.; Holtzman, A.; Zettlemoyer, L. *QLoRA: Efficient Finetuning of Quantized LLMs.* arXiv:2305.14314, 2023.
-- Dupuis, N. et al. *Qiskit Code Assistant: Training LLMs for generating Quantum Computing Code.* arXiv:2405.19495, 2024.
-- Guo, X.; Wang, M.; Zhao, J. *QuanBench: Benchmarking Quantum Code Generation with Large Language Models.* arXiv:2510.16779, 2025.
-- Hu, E. J. et al. *LoRA: Low-Rank Adaptation of Large Language Models.* arXiv:2106.09685, 2021.
-- Hui, B. et al. *Qwen2.5-Coder Technical Report.* arXiv:2409.12186, 2024.
-- Lewis, P. et al. *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.* NeurIPS, 2020.
-- Vishwakarma, S. et al. *Qiskit HumanEval: An Evaluation Benchmark For Quantum Code Generative Models.* arXiv:2406.14712, 2024.
-- Wang, C. et al. *LLMs Meet Library Evolution: Evaluating Deprecated API Usage in LLM-based Code Completion.* arXiv:2406.09834, 2024 (ICSE 2025).
+- Barr, E. T.; Harman, M.; McMinn, P.; Shahbaz, M.; Yoo, S. *The Oracle Problem in Software Testing: A Survey.* IEEE Transactions on Software Engineering 41(5), 507–525, 2015. DOI: [10.1109/TSE.2014.2372785](https://doi.org/10.1109/TSE.2014.2372785).
+- Chen, M. et al. *Evaluating Large Language Models Trained on Code.* [arXiv:2107.03374](https://arxiv.org/abs/2107.03374), 2021.
+- Dettmers, T.; Pagnoni, A.; Holtzman, A.; Zettlemoyer, L. *QLoRA: Efficient Finetuning of Quantized LLMs.* [arXiv:2305.14314](https://arxiv.org/abs/2305.14314), 2023.
+- Dupuis, N. et al. *Qiskit Code Assistant: Training LLMs for generating Quantum Computing Code.* [arXiv:2405.19495](https://arxiv.org/abs/2405.19495), 2024.
+- Guo, X.; Wang, M.; Zhao, J. *QuanBench: Benchmarking Quantum Code Generation with Large Language Models.* [arXiv:2510.16779](https://arxiv.org/abs/2510.16779), 2025.
+- Hu, E. J. et al. *LoRA: Low-Rank Adaptation of Large Language Models.* [arXiv:2106.09685](https://arxiv.org/abs/2106.09685), 2021.
+- Hui, B. et al. *Qwen2.5-Coder Technical Report.* [arXiv:2409.12186](https://arxiv.org/abs/2409.12186), 2024.
+- Lewis, P. et al. *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.* [NeurIPS 2020](https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html); [arXiv:2005.11401](https://arxiv.org/abs/2005.11401).
+- Vishwakarma, S. et al. *Qiskit HumanEval: An Evaluation Benchmark For Quantum Code Generative Models.* [arXiv:2406.14712](https://arxiv.org/abs/2406.14712), 2024.
+- Wang, C. et al. *LLMs Meet Library Evolution: Evaluating Deprecated API Usage in LLM-based Code Completion.* ICSE 2025, DOI: [10.1109/ICSE55347.2025.00245](https://doi.org/10.1109/ICSE55347.2025.00245); [arXiv:2406.09834](https://arxiv.org/abs/2406.09834).
 
 ### 6. Instalação
 
