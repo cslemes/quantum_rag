@@ -7,6 +7,8 @@
 
 Trabalho apresentado ao curso [GenAI e LLM MASTER](https://ica.ele.puc-rio.br/cursos/ia-generativa-large-language-models/) como pré-requisito para conclusão de curso e obtenção de crédito na disciplina "Projetos de Sistemas Inteligentes de Apoio à Decisão".
 
+> **Status: MVP.** O sistema completo funciona (planejador, recuperação, gerador, verificador e interface), mas o modelo de 1,5B foi treinado em 24 contratos de circuito e só é confiável dentro deles. Fora desse escopo, como em Grover, QPE ou QAOA, ele quase sempre falha. Para ser uma ferramenta geral, o projeto precisa de mais famílias de contratos, mais dados destilados e verificados, e de um conjunto de teste selado. Veja as seções 3 e 4.
+
 - [Link para o código](https://github.com/cslemes/quantum_rag).
 
 - Trabalhos relacionados:
@@ -24,9 +26,11 @@ O agente é um grafo LangGraph com quatro etapas: planejador (extrai requisitos 
 
 Num conjunto de 120 enunciados de validação (24 contratos de circuito, 5 enunciados cada, nunca vistos no treino), o modelo base de 1,5B não produz nenhum circuito correto de ponta a ponta (0/120; o planejador recusa 70 enunciados). O mesmo modelo, ajustado por destilação de um professor verificado, chega a 102/120 (ft-v4), usando o próprio planejador, o recuperador e o gerador. Os ganhos vieram tanto de dados quanto de código: respostas canônicas determinísticas para os contratos difíceis, uma pequena biblioteca de blocos reversíveis importável pelo código gerado e recuperação da largura do circuito a partir do texto do planejador.
 
+O resultado é um MVP: o método funciona de ponta a ponta, mas o modelo cobre apenas os 24 contratos em que foi treinado. Tarefas fora deles continuam perto de zero. Ampliar o escopo exige mais contratos e mais dados destilados e verificados.
+
 ### Abstract
 
-Language models write plausible but often wrong Qiskit code: deprecated APIs and circuits that run without implementing the requested operation. This work builds an agent (`qcagent`) that turns a natural-language statement into a Qiskit 1.2.4 circuit and accepts it only after deterministic verification (sandboxed execution, transpilation, and analytic comparison of the circuit operator with the requested operation); no language model takes part in the verdict. The agent is a LangGraph pipeline (planner, versioned hybrid RAG over the Qiskit 1.2.4 documentation, generator, verifier) running on the smallest practical model, Qwen2.5-Coder-1.5B-Instruct, fine-tuned with QLoRA on an 8 GB GPU. On 120 held-out validation statements (24 circuit contracts), the base 1.5B model solves 0/120 end to end; the distilled model solves 102/120 (107/120 when served as an 8-bit GGUF through Ollama).
+Language models write plausible but often wrong Qiskit code: deprecated APIs and circuits that run without implementing the requested operation. This work builds an agent (`qcagent`) that turns a natural-language statement into a Qiskit 1.2.4 circuit and accepts it only after deterministic verification (sandboxed execution, transpilation, and analytic comparison of the circuit operator with the requested operation); no language model takes part in the verdict. The agent is a LangGraph pipeline (planner, versioned hybrid RAG over the Qiskit 1.2.4 documentation, generator, verifier) running on the smallest practical model, Qwen2.5-Coder-1.5B-Instruct, fine-tuned with QLoRA on an 8 GB GPU. On 120 held-out validation statements (24 circuit contracts), the base 1.5B model solves 0/120 end to end; the distilled model solves 102/120 (107/120 when served as an 8-bit GGUF through Ollama). The result is an MVP: the method works end to end, but the model covers only the 24 contracts it was trained on; tasks outside them remain near zero.
 
 ### 1. Introdução
 
@@ -120,7 +124,12 @@ A verificação determinística tornou possível iterar com segurança: cada mud
 
 Os maiores ganhos não vieram de mais dados nem de um modelo maior. Vieram de tornar a tarefa mais fácil de aprender: uma única forma canônica por contrato, aritmética binária feita pelo Python em vez do modelo, e auxiliares reutilizáveis numa biblioteca em vez de copiadas a cada resposta. A lição prática é que, para modelos pequenos, a consistência dos dados de treino pesa mais que a quantidade.
 
-Na suíte aberta, com tarefas fora da família de treino, o modelo pequeno continua perto do piso. Ampliar a cobertura de contratos e medir num conjunto selado são os próximos passos.
+Na suíte aberta, com tarefas fora da família de treino, o modelo pequeno continua perto do piso. Por isso o trabalho é um MVP: demonstra o método e a arquitetura, não uma ferramenta geral de síntese de circuitos. Próximos passos:
+
+- **Mais contratos:** novas famílias (QFT, estimação de fase, oráculos de Grover, ansätze variacionais), cada uma com um gerador de enunciados e um oráculo analítico para o verificador.
+- **Mais dados destilados e verificados:** a mesma esteira de professor e verificador, com respostas canônicas onde o professor varia demais.
+- **Conjunto de teste selado:** enunciados novos, gerados com outra semente, medidos uma única vez, porque os 120 de validação também guiaram as iterações.
+- **Menos dependência da documentação recuperada:** o modelo sozinho cai de 102 para 75/120 sem os trechos de documentação; treinar com e sem contexto reduziria essa dependência.
 
 ### 5. Referências
 
