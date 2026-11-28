@@ -9,7 +9,7 @@ navegador ──► Cloud Run (qcagent-web)            ──► RunPod Serverle
 
 ## Credenciais
 
-Use `.	f.ps1 <comando>` no lugar de `terraform <comando>`: o script passa ao Terraform um token temporário da conta ativa do `gcloud` (as Application Default Credentials podem ser de outra conta) e o `CLOUDFLARE_API_TOKEN` do `.env`, só para aquela execução.
+Use `.\tf.ps1 <comando>` no lugar de `terraform <comando>`: o script passa ao Terraform um token temporário da conta ativa do `gcloud` (as Application Default Credentials podem ser de outra conta) e o `CLOUDFLARE_API_TOKEN` do `.env`, só para aquela execução.
 
 ## Passos
 
@@ -33,7 +33,7 @@ Use `.	f.ps1 <comando>` no lugar de `terraform <comando>`: o script passa ao Ter
    .\tf.ps1 output url
    ```
 
-Nova versão da aplicação: construir e enviar com outra tag (`v2`), `terraform apply -var image_tag=v2`.
+Nova versão da aplicação: construir e enviar com outra tag (`v2`), `.\tf.ps1 apply -var image_tag=v2`.
 
 ## Custos
 
