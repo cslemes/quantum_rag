@@ -323,7 +323,7 @@ the 2-to-5 point estimate suggests. Reported with it: `compila@1`, `sigma_error`
 
 ## RESULT — F-prime (`cf4ba1617908dd4a`, 2026-10-27): the prediction failed; the premise it tested stands
 
-1.5B, Ollama 0.40.8, profile `local-1.5b-rp` (repeat_penalty 1.1, repeat_last_n 64), code at commit `960ef21`
+1.5B, Ollama 0.40.8, profile `local-1.5b-rp` (repeat_penalty 1.1, repeat_last_n 64), code at commit `545c8c2`
 (with the `GenerationTruncated` label), one seed, 120 tasks, `reset_per_run`, protocol canary passed, response
 cache COLD (0 of 950 calls answered by an older entry; 168 self-hits). Time: 52.6 min of execution, 65.8 min of
 clock (launch to exit). Figures below are F-prime against F (`a6a6a63fb3611cb6`, same build, no penalty).
@@ -490,7 +490,7 @@ reviewer failure on record, and its mechanism differs from the first two (chapte
 
 ## RESULT — the 7B under the penalty (`local-7b-rp`, `03c22cdf06da02e1`, 2026-10-27): the prediction held
 
-7B, Ollama 0.40.8, `repeat_penalty` 1.1, `repeat_last_n` 64, code at commit `99ce169`, one seed, 120 tasks, cache COLD (0
+7B, Ollama 0.40.8, `repeat_penalty` 1.1, `repeat_last_n` 64, code at commit `6e57700`, one seed, 120 tasks, cache COLD (0
 of 1,092 calls answered by an older entry). 55.6 min of execution, 70 min of clock (launch to exit). Against E
 (`7fd09e27763b34ee`, same model and build, no penalty):
 

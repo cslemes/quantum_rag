@@ -11,7 +11,7 @@ count (988 cache files existed before G, all run E's, in the old key format;
 952) and is in section 5.3 of the chapter 5 and in report-notes.md. Chapter 5
 governs; this label does not.
 
-The summary code was changed afterwards (commit 6e311d8) to report pre-existing
+The summary code was changed afterwards (commit 9822d6d) to report pre-existing
 hits and self-hits separately. Records of runs A–G predate that and carry no
 split, so re-summarising them would still print PARTLY WARM.
 

@@ -718,12 +718,12 @@ semantic check reached (22 vs 99 of 120). Headline unchanged: base versus tuned,
   that was certain; the check (the statement's formula written independently) showed the opposite. Rule taken
   from it: a cause for oracle rejections is not reported before the statement's literal formula has been tested
   against the oracle.
-- **Effect on train-v1 (committed, bab4f0e; kept as the record).** 106 answers that satisfy their statement are
+- **Effect on train-v1 (committed, c6dfbac; kept as the record).** 106 answers that satisfy their statement are
   filed `rejected_by_oracle:strict_unitary`; 4 answers that do NOT satisfy it are filed `verified_against_oracle`
   (48f5221ce84fe2f1, 446af36fb43758bb, e4d086abe6a9a925, d442b02dd1ca600f) and are in the first export. The 73%
   qft acceptance was the oracle's: under the corrected oracle it is 96.4% (452 of 469 asked), and about 100 qft
   calls were paid only because the family could not reach 350. **The first export (`data/train.jsonl`, sha256
-  114d82cc..., described by `data/train.meta.json` in commit b78bba5) must not be trained on.**
+  114d82cc..., described by `data/train.meta.json` in commit e153044) must not be trained on.**
 - **Fix.** The oracle follows the statement. The statement text is unchanged, so statement ids, the registry and
   the gate version are unchanged. The inverse flips the sign of the exponent BEFORE the bit reversal; the
   construction and the negative-control code negate the controlled-phase angles instead of reversing the circuit.

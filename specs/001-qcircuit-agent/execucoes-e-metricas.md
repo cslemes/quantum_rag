@@ -357,7 +357,7 @@ sistema, não ruído.
 > concordância entre run A e run A2 é replay e não separa as duas causas. A
 > checagem de independência com ordem de seeds invertida sob `reset_per_run`
 > separa. **A refutação desta seção não era evidência (F29)**, qualquer que
-> seja o resultado da predição `9ce9b42`: o instrumento não separava efeito de
+> seja o resultado da predição `cb677c8`: o instrumento não separava efeito de
 > seed de efeito de história.
 
 **O que a dimensão de seed compra (run A):**
@@ -635,7 +635,7 @@ continua dependendo da otimização da espera ou reprova por minutos.
 
 ### RESULTADO — CONFIRMADA: 16/16 tarefas com os três seeds byte-idênticos (S0 refeito, `21494e564a3a119c`, 2026-09-26)
 
-Commit limpo `e489ec3`, `generator_state=reset_before_each_run`,
+Commit limpo `4d82c6d`, `generator_state=reset_before_each_run`,
 `qdocs_points=1019` (corpus antigo), cache de disco frio. Para **todas** as 16
 tarefas, os seeds 1, 2 e 3 produziram `final_code`, sequência de erros e
 trace idênticos. Nenhuma exceção; a condição de refutação (uma tarefa
@@ -730,7 +730,7 @@ recuperação.
 
 ### RESULTADO S0 → S1 (corpus 1.2, `9c62799eaeab9a40`, 2026-09-26) — efeito principal confirmado; o CONTROLE disparou, e o defeito era do controle
 
-Commit limpo `325a1fe`, `qdocs_points=875`, `reset_before_each_run`, cache
+Commit limpo `25c4aab`, `qdocs_points=875`, `reset_before_each_run`, cache
 frio. **16/16 tarefas com os três seeds idênticos de novo** — H-red replica
 sob o corpus novo. Por tarefa (contagens ÷ 3), contra o S0 limpo
 (`21494e56`):
@@ -784,7 +784,7 @@ tal.
 
 ### RESULTADO S1 → S2 (corretor, `fafbb93db8cd7c63`, 2026-09-26) — o mecanismo funciona como previsto; o laço passa a OSCILAR, e há uma segunda causa não prevista
 
-Commit limpo `513acf7`, corpus 1.2 (875), `reset_before_each_run`, cache
+Commit limpo `a166979`, corpus 1.2 (875), `reset_before_each_run`, cache
 frio. **16/16 com seeds idênticos** — terceira réplica de H-red. Por tarefa:
 
 | métrica | S1 | S2 | predição | |
@@ -852,7 +852,7 @@ estabelecida.
 
 ### RESULTADO S3 — T115 (todas as importações de uma vez), `1eb35fad922ec8ef`, 2026-09-26
 
-Commit `41a7b21`, 1 seed (redundância confirmada 120/120), mesmo subconjunto
+Commit `4abc982`, 1 seed (redundância confirmada 120/120), mesmo subconjunto
 e corpus. Contra o seed 1 de S2, por tarefa:
 
 | | S2 | S3 |
@@ -874,10 +874,10 @@ fronteira rodado no mesmo código.
 
 ### EXECUÇÃO COMPLETA sob o protocolo novo (`9e19fa1225e65c9d`, 2026-09-26) — reportada à parte, nada condicionado a ela
 
-Commit `df596b7` (corpus 1.2, `reset_before_each_run`, corretor T113; ANTES
+Commit `4c96f60` (corpus 1.2, `reset_before_each_run`, corretor T113; ANTES
 de T115), `seeds: [1, 2, 3]`, 360 runs, 0 `harness_error`.
 
-**1. Generalização de H-red (predição `9ce9b42`): CONFIRMADA sobre as 120
+**1. Generalização de H-red (predição `cb677c8`): CONFIRMADA sobre as 120
 tarefas.** 120/120 com os três seeds byte-idênticos em código, erros e trace.
 A redundância medida no subconjunto vale para a suíte inteira — o que
 sustenta a decisão de `seeds: [1]` tomada antes deste resultado.
@@ -1042,7 +1042,7 @@ antes de rodar; `tests/unit/test_openrouter_arm.py::test_the_messages_sent_are_b
 | parâmetro | qwen (S3) | Luna | igual? |
 |---|---|---|---|
 | mensagens enviadas | `[system, user]`, strings dos nós | idem | **byte-idêntico** (teste) |
-| prompts de sistema, recuperação (k=8, corpus 1.2), validadores, roteamento, corretor | código de `41a7b21` | idem | idêntico |
+| prompts de sistema, recuperação (k=8, corpus 1.2), validadores, roteamento, corretor | código de `4abc982` | idem | idêntico |
 | `temperature` | 0,0 fixado | **não suportado** pelo modelo (não enviado) | NÃO — decodificação no padrão do provedor |
 | teto de saída visível | `num_predict` = orçamento do nó (512/2048/4096) | orçamento do nó + 12.000 de raciocínio, compartilhados | NÃO — o Luna pode escrever mais texto visível que o qwen podia |
 | janela de contexto | 16.384, com recusa acima disso | ~1.050.000 | NÃO na regra; SIM na prática: a recusa do qwen **nunca disparou** (0 em S2, S3 e na execução completa) |
@@ -1055,7 +1055,7 @@ antes de rodar; `tests/unit/test_openrouter_arm.py::test_the_messages_sent_are_b
 
 ### RESULTADO — braço de API, `gpt-6-luna` via API da OpenAI (L1 `9422188cca9dbcdf`, L2 `03fd12066865c628`, L0 `dbb915edaf9f7e32`, 2026-09-26)
 
-Commit `9caf370`, 16 tarefas, seed 1, mesmo corpus/validadores/roteamento/
+Commit `1eee4ce`, 16 tarefas, seed 1, mesmo corpus/validadores/roteamento/
 corretor de S3. 0 `harness_error`. **Retrato, não medição reprodutível**
 (Threats): temperatura 1 imposta pela API, modelo remoto.
 
@@ -1310,7 +1310,7 @@ nessas 53 tarefas carregam a mudança de texto.
 
 ### RESULTADO — braço RunPod, `qwen3-coder:30b` auto-hospedado (`bbc5b05c62a59fd4`, 2026-09-27)
 
-Commit `8c2ac36`. Pod `75qrd0lpj570r1`: RTX A5000 24 GB, Secure Cloud,
+Commit `8145cc9`. Pod `75qrd0lpj570r1`: RTX A5000 24 GB, Secure Cloud,
 EU-SE-1, **US$ 0,27/h**. Ollama 0.34.4 no pod, só em localhost, via túnel SSH
 com chave. **Pré-condições: ambas passaram** — `ollama ps` 100% GPU (20,1 GB
 em VRAM a `num_ctx` 16384) e canário de protocolo 2 × 3 byte-idênticos no
@@ -1446,8 +1446,8 @@ antes/depois é comparável por tarefa sem piso de ruído.
 ### PREDIÇÃO REGISTRADA — remedição RunPod: R1 (T116) e R2 (T116 + T117), escrita antes de criar o pod (2026-09-27)
 
 Mesmo modelo, versão do Ollama, GPU (tipo), subconjunto e protocolo de R0
-(`bbc5b05c`). Um pod NOVO — R0 rodou noutro. R1 no commit `c5c3b0b` (T116);
-R2 no mesmo pod, depois de incorporar T117 (`d298b2c`).
+(`bbc5b05c`). Um pod NOVO — R0 rodou noutro. R1 no commit `8ff52ad` (T116);
+R2 no mesmo pod, depois de incorporar T117 (`94cef8b`).
 
 **R0 → R1 (só T116):**
 - 12 das 16 tarefas têm enunciado INALTERADO. Controle de estrutura: o
@@ -1851,7 +1851,7 @@ transfere por si só.
 
 ### RESULTADO — linha de base local completa (qwen2.5-coder:7b, `1bf505bf84beb040`, 2026-10-06)
 
-Commit `d1eab80` (predição) + código de T090d; 120 runs, `seeds: [1]`, 0 erros
+Commit `0452cf0` (predição) + código de T090d; 120 runs, `seeds: [1]`, 0 erros
 de infraestrutura, 0 de harness. **Tempo de parede 72 min** (01:21–02:33 UTC),
 dentro do teto de SC-007 (3 h). Custo US$ 0.
 
@@ -1939,7 +1939,7 @@ nenhum erro de estágio `static` na iteração 1), seed 1 nos dois:
 `field_coupling_linear5_scattered_perturbed`, `ising_linear5_mixed_perturbed`.
 Troca de 2 por 2, ou seja, havia churn que se cancelava. **Mas é localizado**:
 as 4 são `_perturbed` e as 4 têm o enunciado alterado desde o run antigo (53
-arquivos de tarefa mudaram entre `df596b7` e o HEAD, todos `_perturbed`). Nas
+arquivos de tarefa mudaram entre `4c96f60` e o HEAD, todos `_perturbed`). Nas
 **67 tarefas sem enunciado alterado: 13/120 em ambos, 0 trocas**; nas 53
 alteradas: 7 → 7, 4 trocas. A atribuição ao enunciado é por construção, não
 por intervenção isolada. A afirmação "o gargalo continua sendo compilar" se
@@ -2018,7 +2018,7 @@ do item 3.
 ### PREDIÇÃO REGISTRADA — run D: confound de versão do servidor (Ollama 0.34.4 vs 0.35.1), escrita antes de rodar (2026-10-06)
 
 Run D = run C (`1bf505bf84beb040`) com TUDO igual — mesmo código do laço
-(`d1eab80`), mesmos enunciados, mesma semente, `reset_per_run`, mesmo modelo —
+(`0452cf0`), mesmos enunciados, mesma semente, `reset_per_run`, mesmo modelo —
 exceto o servidor: Ollama **0.34.4** no host em vez de 0.35.1.
 
 **Predição: 5 a 9 de 120.** Uma troca de versão menor de um servidor de
@@ -2158,7 +2158,7 @@ pretendia, e os dois runs têm o mesmo denominador de tarefas.
 
 ### Reconciliação das figuras 1,8% / 84% / 331-de-335 (2026-10-06) — as três se re-derivam; uma está mal enunciada
 
-**Origem**: o baseline T102, run **`ce9614fa3a6f60a6`**, 2026-09-19, sha `3ef5c21`,
+**Origem**: o baseline T102, run **`ce9614fa3a6f60a6`**, 2026-09-19, sha `7144953`,
 Ollama 0.34.1, corpus 1019 pontos, `qwen2.5-coder:7b`, **120 tarefas × 3 seeds =
 360 execuções**. Registros em disco; recontados hoje, sem reconstruir nada:
 
@@ -2284,7 +2284,7 @@ enunciados, uma semente, `reset_per_run`, Ollama no host):
 - **E** = qwen2.5-coder:7b, 120 tarefas, Ollama 0.40.8 [escrito 0.40.7 no momento do registro; corrigido, ver "Deriva do servidor do host"] — o mesmo arquivo de modelo
   (não foi baixado de novo desde C). **C vs E isola a VERSÃO DO SERVIDOR.**
 - **F** = qwen2.5-coder:1.5b, 120 tarefas, Ollama 0.40.8 [idem]. **E vs F isola a ESCALA
-  DO MODELO.** A predição de F é a registrada em `f8d3100` (0 a 3 sucessos,
+  DO MODELO.** A predição de F é a registrada em `29f04dc` (0 a 3 sucessos,
   `compila@1` ≤ 10/120), antes escrita em termos de "C"; a comparação válida é
   com E. Duas comparações, relatadas SEPARADAS.
 
@@ -2471,8 +2471,8 @@ Versões do Ollama do HOST nos registros, com data (UTC):
 | baselines T102 e execuções A/A2 (`99960870…`, `7de38e77…`) | 2026-09-17 a 09-22 | 0.34.1 |
 | execução B (`9e19fa12…`) | 2026-09-26 | 0.34.4 |
 | execução C (`1bf505bf…`) | 2026-10-06 | 0.35.1 |
-| leitura ao criar o perfil `local-1.5b` (commit `a368d4b`, 01:10:42) | 2026-10-22 ~01:10 | **0.40.7** |
-| recusa do gate ao lançar E (commit `5c18a58`, 01:48:14) | 2026-10-22 ~01:47 | **0.40.8** |
+| leitura ao criar o perfil `local-1.5b` (commit `5073efd`, 01:10:42) | 2026-10-22 ~01:10 | **0.40.7** |
+| recusa do gate ao lançar E (commit `2ff2938`, 01:48:14) | 2026-10-22 ~01:47 | **0.40.8** |
 | E e F (`7fd09e27…`, `a6a6a63f…`); host ainda 0.40.8 às 18:37 | 2026-10-22 | 0.40.8 |
 
 (O braço do pod, 30B, ficou em 0.34.4 por instalação fixada, não por deriva.)
@@ -2485,7 +2485,7 @@ Versões do Ollama do HOST nos registros, com data (UTC):
 do mesmo dia UTC (noite de 21/10 no fuso local, UTC−3).
 
 **Fixação commitada:** `local-7b` e `local-1.5b` fixam **0.40.8**
-(`5c18a58`). 0.40.7 esteve fixado por ~10 minutos de histórico (`acce8aa`,
+(`2ff2938`). 0.40.7 esteve fixado por ~10 minutos de histórico (`2f4f59e`,
 01:37 → 01:48) e nunca foi usado por uma execução. Os registros de E e F dizem
 `server_version_reported: 0.40.8` e `ollama_version_gate: matched`: pino e
 registros coincidem. (Os registros dos braços de API mostram `ollama: 0.34.4`
@@ -2542,7 +2542,7 @@ insensível a mudanças que não alteram a mensagem.
 
 **Achado associado, mais forte que a pergunta:** a entrada do PLANEJADOR é só o
 enunciado da tarefa (+ prompt de sistema fixo); nada mudou em `nodes/`, `graph.py`,
-`live.py`, `retrieval/` nem em `bench/tasks/` entre `6c379c2` e HEAD. Ainda
+`live.py`, `retrieval/` nem em `bench/tasks/` entre `11aa94b` e HEAD. Ainda
 assim, **em 34 das 120 tarefas os requisitos que o planejador devolveu em C
 (0.35.1) e em E (0.40.8) diferem** (p.ex. `vqe_h2_r055`: `output_format`
 "numeric" em C, "fixed_circuit" em E). Mesma entrada, mesmos pesos, temperatura 0,
@@ -2655,7 +2655,7 @@ comando, `--allow-index-mismatch`, carimbado no registro).
 ### Re-derivação do 0/360 (runs A e A2) e correção da atribuição no capítulo 5 (2026-10-23)
 
 Re-derivado dos registros. **Qual execução:** A `99960870239e97e7` (2026-09-22
-02:23–05:43 UTC) e A2 `7de38e77ac071bd3` (05:49–09:09), mesmo commit `3ef5c217`,
+02:23–05:43 UTC) e A2 `7de38e77ac071bd3` (05:49–09:09), mesmo commit `7144953d`,
 Ollama **0.34.1**, 360 registros cada (120 tarefas × sementes 1, 2, 3), corpus de
 1.019 pontos, servidor descarregado **uma vez** por execução (não por run),
 `temperature=0`, `num_ctx` fixado. **As quatro métricas:** status, classificação
@@ -2784,7 +2784,7 @@ deixar a aceitação por família do piloto decidir se fica ou se tenta o próxi
 registrar uma vez os termos de licença do autor do modelo (URL, data, hash do
 texto); toda a demais permissão é confirmada por chamada, pelo código.
 
-**Implementado** (commit `6167467`; nada gerado, nada gasto): `ProviderOptions`
+**Implementado** (commit `bdd3c95`; nada gerado, nada gasto): `ProviderOptions`
 (`enforce_distillable_text`, nada mais); `Profile.role` e `Profile.provider_options`
 com validação (professor ⇒ API hospedada, credencial, garantia ligada) e segunda
 checagem em `build_client`; `OpenAICompatibleClient` envia o objeto `provider` e
@@ -2814,7 +2814,7 @@ a afirmação a fazer na documentação do conjunto.
 **Imperfeição de proveniência na run G (repetição de E):** o processo foi
 lançado antes de este commit e carregou os módulos de antes dele; os registros
 trazem o `git_sha` da árvore no momento em que a suíte gravou o `run_id`
-(`8e2ed92`, posterior; o commit `6167467` é o que mudou o código). A diferença entre o código que rodou (`09047ca`) e o
+(`a953c19`, posterior; o commit `bdd3c95` é o que mudou o código). A diferença entre o código que rodou (`05bf88e`) e o
 carimbado só toca a máquina do professor, a proveniência, os papéis de perfil e a
 chave de cache de clientes hospedados: nada em `nodes/`, no grafo, na
 recuperação nem no caminho de requisição do Ollama.
@@ -2825,7 +2825,7 @@ recuperação nem no caminho de requisição do Ollama.
 
 7B, Ollama **0.40.8**, `reset_before_each_run`, 120 tarefas, uma semente, gate
 `matched`, verificador de protocolo passou, índice a 875. Estampa
-`git_sha=8e2ed92` (o processo carregou os módulos de `09047ca`; ver acima).
+`git_sha=a953c19` (o processo carregou os módulos de `05bf88e`; ver acima).
 Tempo: 02:15:54–03:39:46 UTC (83,9 min de relógio; 68,1 min de execução).
 
 **G × E: 0/120** em status, classificação da tentativa 1, `final_code` byte a
@@ -2949,7 +2949,7 @@ Identificação (do próprio `runs.jsonl`, não de anotação à mão):
 | campo | valor |
 |---|---|
 | `run_id` | `ce9614fa3a6f60a6` |
-| `git_sha` | `3ef5c217` |
+| `git_sha` | `7144953d` |
 | modelo | `qwen2.5-coder:7b`, 100% GPU confirmado antes da largada |
 | `qdocs_points` | 1019 (ver F13 — corpus não reprodutível; comparações exigem este número igual) |
 | qiskit / langgraph / fastembed | 1.2.4 / 0.2.76 / 0.3.6 |
@@ -3055,7 +3055,7 @@ parametrizados (VQE/QAOA/QUBO), que disparam o bug 19.
 4. **Precisão (corrigida 2026-09-26, F29)**: as 341 runs NÃO são 341
    sorteios independentes — são ~3 por tarefa em 119 tarefas, e a tarefa é a
    unidade de amostragem. Isto vale qualquer que seja o resultado da predição
-   `9ce9b42`: seeds de uma mesma tarefa são correlacionados de qualquer modo;
+   `cb677c8`: seeds de uma mesma tarefa são correlacionados de qualquer modo;
    se forem redundantes, o n efetivo é exatamente o número de tarefas.
    Intervalos de 95%, sorteio independente vs. bootstrap por tarefa (5.000
    reamostragens):

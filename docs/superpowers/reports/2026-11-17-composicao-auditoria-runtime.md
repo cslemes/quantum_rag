@@ -51,6 +51,6 @@ Limitação registrada da validação pública: o número de qubits extraído pe
 
 ## Validação e pendências
 
-Regressão atualizada: **155/155 testes passaram**, com Ruff aprovado. A falha antiga foi corrigida no teste, que agora exige explicitamente os dois pins históricos: Ollama 0.40.8 e 0.40.15. Nenhum valor de perfil foi alterado; os comentários foram esclarecidos. A mudança intencional do pin já estava documentada no commit `b78bba5`.
+Regressão atualizada: **155/155 testes passaram**, com Ruff aprovado. A falha antiga foi corrigida no teste, que agora exige explicitamente os dois pins históricos: Ollama 0.40.8 e 0.40.15. Nenhum valor de perfil foi alterado; os comentários foram esclarecidos. A mudança intencional do pin já estava documentada no commit `e153044`.
 
 Faltam os controles finais dos dados novos, o piloto de destilação e a execução pareada base/ajustado. Não foram feitas chamadas pagas, treinamento ou inferência sobre os 60 casos finais nesta etapa. O protocolo e o catálogo não foram congelados.

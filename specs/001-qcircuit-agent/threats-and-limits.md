@@ -14,11 +14,11 @@ Tudo que limita o que pode ser afirmado a partir deste desenho experimental.
 - **Dois critérios de sucesso foram emendados DEPOIS de medir, e por isso
   descrevem o sistema em vez de restringi-lo (F23).** A independência de um
   critério é por critério e por versão, não por documento:
-  - **SC-001 a SC-006 e SC-009**: alterados pela última vez em `401dd58`
+  - **SC-001 a SC-006 e SC-009**: alterados pela última vez em `c32320f`
     (2026-09-11), antes da primeira execução completa (2026-09-19). São
     critérios independentes no sentido forte — foram escritos sem conhecer o
     artefato, e a anterioridade é checável na ordem dos commits.
-  - **SC-007**: teto passou de 3 h para 4 h em `a837d85` (2026-09-23), depois
+  - **SC-007**: teto passou de 3 h para 4 h em `329a5c5` (2026-09-23), depois
     de medir 3 h 26 min. A emenda é argumentada (o 3 h era estimativa anterior
     a qualquer medição, e as medições que pareciam cumpri-lo tinham cache
     quente), e ainda assim "SC-007 passa" não é evidência do mesmo tipo que

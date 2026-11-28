@@ -1859,7 +1859,7 @@ protocolo contaminado de F28, em que o seed 2 herdava o estado do seed 1 — a
 diferença pode ser história, não seed. Declarar o seed continua certo por
 comparabilidade (o ponto deste achado); "o seed 2 é o que funciona" é
 conselho possivelmente derivado de um artefato, sob teste na predição
-`9ce9b42`.]** Uma demonstração por
+`cb677c8`.]** Uma demonstração por
 `run_single` sem seed explícito falharia pelo motivo errado — não porque o
 sistema não resolve GHZ, mas porque saiu num seed que não converge.
 
@@ -2208,9 +2208,9 @@ torna verificável em vez de afirmada:
 
 | critério | última alteração | relação com a medição | status |
 |---|---|---|---|
-| SC-001 … SC-006, SC-009 | `401dd58`, 2026-09-11 | anterior à primeira execução (2026-09-19) | **independente** |
-| SC-007 | `a837d85`, 2026-09-23 | emendado APÓS medir 3 h 26 min | **descritivo** |
-| SC-008 | `a837d85`, 2026-09-23 | reescrito APÓS medir 50%/36,7% de divergência | **descritivo** |
+| SC-001 … SC-006, SC-009 | `c32320f`, 2026-09-11 | anterior à primeira execução (2026-09-19) | **independente** |
+| SC-007 | `329a5c5`, 2026-09-23 | emendado APÓS medir 3 h 26 min | **descritivo** |
+| SC-008 | `329a5c5`, 2026-09-23 | reescrito APÓS medir 50%/36,7% de divergência | **descritivo** |
 
 **O nome estabelecido disso é HARKing** (*Hypothesizing After the Results are
 Known*, Kerr 1998): apresentar como *a priori* uma hipótese formulada depois
@@ -2576,9 +2576,9 @@ o protocolo novo. Duas tarefas não sustentam isso; o S0 refeito (16 tarefas
 × 3 seeds) mede.
 
 **Proveniência imperfeita, registrada**: as duas execuções da checagem
-gravaram `git_sha=41517c1`, commit que NÃO continha o código de reset que
-elas rodaram (estava no working tree, commitado depois em `7d0468f`).
-`git_sha()` não detectava árvore suja; passou a marcar `-dirty` (`aca59d2`) —
+gravaram `git_sha=1e08e66`, commit que NÃO continha o código de reset que
+elas rodaram (estava no working tree, commitado depois em `a313c96`).
+`git_sha()` não detectava árvore suja; passou a marcar `-dirty` (`c26ae42`) —
 F21 aplicado à proveniência.
 
 **Fonte**: `results/f5a69657457574a3` (S0), `results/4c19589509bcf833`
@@ -2607,7 +2607,7 @@ diferença de HISTÓRIA. E a concordância entre as duas execuções — o que f
 a refutação parecer sólida — era replay: as duas repetiam a mesma sequência
 de chamadas, então reproduziam o mesmo artefato. Sob reset por run, as duas
 tarefas examinadas deram os três seeds idênticos. Se o seed tem algum efeito
-é a predição registrada em `9ce9b42`, ainda não lida; **este achado não
+é a predição registrada em `cb677c8`, ainda não lida; **este achado não
 depende dela**: mesmo que o seed tenha efeito real, a evidência usada para
 refutar a hipótese não distinguia efeito de seed de efeito de história, e não
 era evidência de nada.
@@ -2657,7 +2657,7 @@ recomendação que o próprio relatório havia dado ao orientador.
 
 **Fonte**: "Os seeds NÃO são redundantes sob `temperature=0`" (a refutação);
 F20 (o conselho de demonstração); F28 (o mecanismo); checagem de
-independência `75ffb6d1b523bbe8`/`3692b5d527adc945`; predição `9ce9b42`; F16.
+independência `75ffb6d1b523bbe8`/`3692b5d527adc945`; predição `cb677c8`; F16.
 
 ---
 
