@@ -150,6 +150,15 @@ Os pesos dos adapters (74 MB cada) e os conjuntos de treino (até 86 MB por arqu
 
 ### 7. Como executar
 
+A interface e o `make run` usam por padrão o modelo final (perfil `local-1.5b-qweniskit` em `generator_profiles.yaml`), que faz o planejamento e a geração. Para instalá-lo no Ollama (versão 0.40.16):
+
+```bash
+hf download cslemes/qweniskit-coder-1.5b qweniskit-coder-1.5b-Q8_0.gguf Modelfile --local-dir .
+ollama create qweniskit-coder:1.5b -f Modelfile
+```
+
+O índice de recuperação tem de ser o fixado: coleção `qdocs` com 1020 pontos, manifest em `results/composition-main-retrieval-pin-v1/`. O snapshot do Qdrant está no [dataset](https://huggingface.co/datasets/cslemes/qiskit-composition-1p5b-data) e pode ser restaurado com `POST /collections/qdocs/snapshots/upload`. Sem esse índice, o agente se recusa a rodar.
+
 ```bash
 make test                                              # testes unitários, de contrato e de integração
 make ui                                                # interface web em http://localhost:8000

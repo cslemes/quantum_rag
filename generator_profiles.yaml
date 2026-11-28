@@ -15,9 +15,26 @@
 # is not up is reported as unreachable, with the reason; it is never replaced
 # by another profile.
 
-default: local-7b
+default: local-1.5b-qweniskit
 
 profiles:
+  # FINAL MODEL of the project (composition-ft-v4, 2026-11-28): one 1.5B model serves both the planner
+  # and the generator, as it was trained. GGUF Q8_0 from runs/composition-ft-v4 (sha256 7b523f6a...),
+  # published as cslemes/qweniskit-coder-1.5b. Measured on Ollama 0.40.16: end to end 107/120 on the
+  # composition validation set (runs/composition-ft-v4/e2e-gguf). Greedy, no repeat penalty, like the
+  # evaluation. Create it with: ollama create qweniskit-coder:1.5b -f Modelfile (from the HF repo).
+  - name: local-1.5b-qweniskit
+    label: "Local — Qweniskit-Coder 1.5B (modelo final, Q8_0)"
+    client_type: ollama
+    base_url: http://localhost:11434
+    base_url_env: OLLAMA_BASE_URL
+    model: qweniskit-coder:1.5b
+    expected_server_version: "0.40.16"
+    determinism:
+      reset_strategy: per_run
+      temperature: 0.0
+      num_ctx: 16384
+
   - name: local-7b
     label: "Local — qwen2.5-coder 7B (host GPU)"
     client_type: ollama

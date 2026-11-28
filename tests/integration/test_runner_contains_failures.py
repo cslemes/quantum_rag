@@ -281,4 +281,5 @@ def test_the_repo_pin_is_the_corpus_the_measured_runs_used() -> None:
     from bench.runner import ENVIRONMENT_FILE
 
     pin = yaml.safe_load(ENVIRONMENT_FILE.read_text())["retrieval_index"]
-    assert pin == {"collection": "qdocs", "expected_points": 875}
+    # 1020 = the composition corpus of the final model (re-pinned 2026-11-28, see bench/environment.yaml)
+    assert pin == {"collection": "qdocs", "expected_points": 1020}

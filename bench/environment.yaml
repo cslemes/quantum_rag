@@ -16,7 +16,11 @@
 #   retrieval_index The Qdrant collection and its point count, probed live before
 #                   every run (check_retrieval_index). A different size is a
 #                   different corpus. 875 is the corpus runs B, C, E and F used;
-#                   run A (1019) predates it. Re-indexing is a deliberate act:
+#                   run A (1019) predates it. RE-PINNED 875 -> 1020 on 2026-11-28: 1020 is the
+#                   corpus the final model (composition-ft-v4, profile local-1.5b-qweniskit) was
+#                   trained and evaluated on, verified byte-identical to
+#                   results/composition-main-retrieval-pin-v1 (points_sha256 91d3bb14...). Runs A-F of
+#                   the open suite no longer match this pin. Re-indexing is a deliberate act:
 #                   change `expected_points` in the same commit, say why in
 #                   report-notes.md, and say which earlier runs it no longer matches.
 #
@@ -25,4 +29,4 @@
 gpu_model: "NVIDIA GeForce RTX 3070 (8 GB)"   # as declared in plan.md, host Windows
 retrieval_index:
   collection: qdocs
-  expected_points: 875
+  expected_points: 1020
