@@ -13,7 +13,7 @@ Trabalho apresentado ao curso [GenAI e LLM MASTER](https://ica.ele.puc-rio.br/cu
 
 **O gato de Schrödinger apresenta o projeto** (52 s, vertical). Ele abre a aplicação local, escolhe um exemplo, o modelo de 1,5B gera o circuito e o verificador confirma as propriedades declaradas. Vídeo feito com IA: imagem e sincronia labial no Weave, voz e efeitos no ElevenLabs; a tela é uma gravação real da aplicação ([arquivo no repositório](docs/media/gato_schrodinger_pitch.mp4)).
 
-https://github.com/user-attachments/assets/0955432f-d973-4108-a7c0-3208d6197170
+https://github.com/user-attachments/assets/99e684d4-8707-4134-8d3a-6c77308ec801
 
 **Testar o modelo no Google Colab** (GPU T4 gratuita): <a href="https://colab.research.google.com/github/cslemes/quantum_rag/blob/main/notebooks/qweniskit_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
 
