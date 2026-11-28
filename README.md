@@ -9,6 +9,26 @@ Trabalho apresentado ao curso [GenAI e LLM MASTER](https://ica.ele.puc-rio.br/cu
 
 > **Status: MVP.** O sistema completo funciona (planejador, recuperação, gerador, verificador e interface), mas o modelo de 1,5B foi treinado em 24 contratos de circuito e só é confiável dentro deles. Fora desse escopo, como em Grover, QPE ou QAOA, ele quase sempre falha. Para ser uma ferramenta geral, o projeto precisa de mais famílias de contratos, mais dados destilados e verificados, e de um conjunto de teste selado. Veja as seções 3 e 4.
 
+### Demonstração
+
+<table><tr>
+<td width="300" valign="top">
+<video src="https://github.com/cslemes/quantum_rag/raw/main/docs/media/gato_schrodinger_pitch.mp4" poster="docs/media/gato_schrodinger_poster.jpg" controls width="280"></video>
+<br><a href="docs/media/gato_schrodinger_pitch.mp4"><img src="docs/media/gato_schrodinger_poster.jpg" width="140" alt="Vídeo: o gato de Schrödinger apresenta o projeto"></a>
+</td>
+<td valign="top">
+
+**O gato de Schrödinger apresenta o projeto** (52 s, vertical). Ele abre a aplicação local, escolhe um exemplo, o modelo de 1,5B gera o circuito e o verificador confirma as propriedades declaradas. Vídeo feito com IA: imagem e sincronia labial no Weave, voz e efeitos no ElevenLabs; a tela é uma gravação real da aplicação.
+
+**Testar o modelo no Google Colab** (GPU T4 gratuita):
+
+<a href="https://colab.research.google.com/github/cslemes/quantum_rag/blob/main/notebooks/qweniskit_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+O notebook [`notebooks/qweniskit_colab.ipynb`](notebooks/qweniskit_colab.ipynb) usa só o modelo, sem instalar o agente: baixa o adapter do Hugging Face, roda o planejador e o gerador em enunciados de validação e confere o operador de cada circuito gerado. Sem a documentação recuperada pelo agente, o modelo sozinho acerta 75/120 (contra 102/120 dentro do agente); o notebook mostra essa diferença num exemplo.
+
+</td>
+</tr></table>
+
 - [Link para o código](https://github.com/cslemes/quantum_rag).
 
 - Trabalhos relacionados:
@@ -158,8 +178,6 @@ make index          # indexa a documentação do Qiskit 1.2.4 no Qdrant
 Os pesos dos adapters (74 MB cada) e os conjuntos de treino (até 86 MB por arquivo) não estão no git; os manifests registram o sha256 de cada um. O modelo final está em [cslemes/qweniskit-coder-1.5b](https://huggingface.co/cslemes/qweniskit-coder-1.5b) e os dados em [cslemes/qiskit-composition-1p5b-data](https://huggingface.co/datasets/cslemes/qiskit-composition-1p5b-data). Para treinar e avaliar é preciso a imagem Docker com GPU (`quantum-composition-planner`) e o snapshot do modelo base `Qwen/Qwen2.5-Coder-1.5B-Instruct` no cache do Hugging Face.
 
 ### 7. Como executar
-
-**No Google Colab (GPU T4 gratuita):** [`notebooks/qweniskit_colab.ipynb`](notebooks/qweniskit_colab.ipynb) <a href="https://colab.research.google.com/github/cslemes/quantum_rag/blob/main/notebooks/qweniskit_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a> usa só o modelo, sem instalar o agente: baixa o adapter do Hugging Face, roda o planejador e o gerador em enunciados de validação e confere o operador de cada circuito gerado. Sem a documentação recuperada pelo agente, o modelo sozinho acerta 75/120 (contra 102/120 dentro do agente); o notebook mostra essa diferença num exemplo.
 
 A interface e o `make run` usam por padrão o modelo final (perfil `local-1.5b-qweniskit` em `generator_profiles.yaml`), que faz o planejamento e a geração. Para instalá-lo no Ollama (versão 0.40.16):
 
