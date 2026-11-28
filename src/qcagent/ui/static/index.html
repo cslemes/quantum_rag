@@ -174,6 +174,10 @@
         <button type="button" id="recheck">Re-check</button></div>
       <div class="pstatus" id="pstatus">checking…</div>
 
+      <label for="example">Example <span class="hint">— one statement per contract the 1.5B model was trained on (MVP: outside these 24 contracts it rarely succeeds)</span></label>
+      <div class="pbar"><select id="example"><option value="">— choose a contract to fill the description —</option></select></div>
+      <div class="pstatus" id="exdesc"></div>
+
       <label for="spec">Circuit description</label>
       <textarea id="spec" rows="4" placeholder="A 2-qubit Bell state |Phi+> using H and CNOT."></textarea>
 
@@ -318,6 +322,34 @@ function recheckSelected() {
     })
     .catch(() => { $("pstatus").textContent = "could not re-check this profile"; });
 }
+
+// Examples: one held-out statement per contract of the composition benchmark.
+let examples = [];
+fetch("/api/examples").then(r => r.json()).then(doc => {
+  examples = doc.examples;
+  const sel = $("example");
+  const groups = {};
+  examples.forEach((e, i) => {
+    if (!groups[e.group]) {
+      groups[e.group] = document.createElement("optgroup");
+      groups[e.group].label = e.group;
+      sel.appendChild(groups[e.group]);
+    }
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = `${e.contract_id} · ${e.description}`;
+    groups[e.group].appendChild(o);
+  });
+}).catch(() => { $("exdesc").textContent = "could not load the examples"; });
+
+$("example").onchange = () => {
+  const e = examples[+$("example").value];
+  if ($("example").value === "" || !e) { $("exdesc").textContent = ""; return; }
+  $("spec").value = e.statement;
+  $("nq").value = e.n_qubits;
+  $("nq").dispatchEvent(new Event("input"));
+  $("exdesc").innerHTML = `<span class="state">${e.contract_id}</span> <code>${e.schema_id}</code> · ${e.n_qubits} qubits. Edit the exact parameters in the description to try other instances.`;
+};
 
 $("profile").onchange = recheckSelected;   // re-check on selection
 $("recheck").onclick = () => loadProfiles($("profile").value);   // explicit refresh

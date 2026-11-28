@@ -1,0 +1,221 @@
+{
+ "note": "One held-out validation statement per contract of the composition benchmark (bench/composition). The final model (composition-ft-v4) is specialised in these 24 contracts. solved_in_validation: the final model solved this exact statement end to end (runs/composition-ft-v4/e2e).",
+ "examples": [
+  {
+   "contract_id": "U01",
+   "schema_id": "controlled_ry_then_spectator_rz",
+   "group": "Unitárias com rotações controladas",
+   "description": "CRY(θ) de q0 no último qubit, depois RZ(φ) em q1",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. CRY(theta) q0->q(n-1), depois RZ(phi) em q1; controle e fase disjunta. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 977774, \"theta_den\": 1000003, \"theta_num\": 366015}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "U02",
+   "schema_id": "controlled_rx_then_target_rz",
+   "group": "Unitárias com rotações controladas",
+   "description": "CRX(θ) de q0 no último qubit, depois RZ(φ) no mesmo alvo",
+   "n_qubits": 7,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 7 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. CRX(theta) q0->q(n-1), depois RZ(phi) nesse alvo; controle e fase nao comutante. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 258468, \"theta_den\": 1000003, \"theta_num\": 167981}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "U03",
+   "schema_id": "mixed_control_ry_then_spectator_rx",
+   "group": "Unitárias com rotações controladas",
+   "description": "RY(θ) no último qubit se q0=0 e q1=1, depois RX(φ) em q2",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. RY(theta) no ultimo qubit se q0=0 e q1=1; depois RX(phi) em q2 disjunto; controle misto e rotacao espectadora. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 251595, \"theta_den\": 1000003, \"theta_num\": 11794}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "U04",
+   "schema_id": "controlled_rz_then_target_rx",
+   "group": "Unitárias com rotações controladas",
+   "description": "CRZ(θ) de q0 no último qubit, depois RX(φ) no mesmo alvo",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. CRZ(theta) q0->q(n-1), depois RX(phi) nesse alvo; fase controlada e rotacao nao comutante. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 20502, \"theta_den\": 1000003, \"theta_num\": 527903}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "U05",
+   "schema_id": "two_controls_shared_target_rx_ry",
+   "group": "Unitárias com rotações controladas",
+   "description": "CRX(θ) a partir de q0 e CRY(φ) a partir de q1, no mesmo alvo",
+   "n_qubits": 7,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 7 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. CRX(theta) q0->q(n-1), depois CRY(phi) q1->q(n-1); duas condicoes e rotacoes nao comutantes. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 156248, \"theta_den\": 1000003, \"theta_num\": 418723}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "U06",
+   "schema_id": "controlled_swap_then_target_ry",
+   "group": "Unitárias com rotações controladas",
+   "description": "CSWAP controlado por q0, depois RY(θ) no último qubit",
+   "n_qubits": 3,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 3 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. CSWAP q0 controla q(n-2),q(n-1); depois RY(theta) em q(n-1); troca controlada e rotacao. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 31918, \"theta_den\": 1000003, \"theta_num\": 322743}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "R01",
+   "schema_id": "xor_then_cyclic_permutation",
+   "group": "Aritmética reversível",
+   "description": "y = rotação(x ⊕ máscara)",
+   "n_qubits": 8,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 8 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. y=rotate_n(x XOR mask,s), sem fases relativas; XOR e permutacao de fios. Parametros exatos: {\"mask\": 31, \"shift\": 3}. b=mask; s=shift; rotate_m leva bit j a (j+s) mod m. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "R02",
+   "schema_id": "triangular_affine_then_xor",
+   "group": "Aritmética reversível",
+   "description": "y = A·x ⊕ b sobre GF(2), A triangular inferior",
+   "n_qubits": 4,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 4 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. y=A*x XOR b sobre GF(2); A triangular inferior com diagonal 1 e mistura nao trivial, b nao zero; mistura e mascara. Parametros exatos: {\"lower_rows\": [1, 3, 6, 11], \"mask\": 8}. b=mask; lower_rows codifica em bits as linhas da matriz A. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "R03",
+   "schema_id": "modular_add_then_xor",
+   "group": "Aritmética reversível",
+   "description": "y = ((x + k) mod 2ⁿ) ⊕ b",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. y=((x+k) mod 2^n) XOR b, k,b nao nulos; soma modular e mascara. Parametros exatos: {\"add\": 29, \"mask\": 14}. b=mask; k=add. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "R04",
+   "schema_id": "controlled_add_then_data_rotate",
+   "group": "Aritmética reversível",
+   "description": "soma controlada por q0, depois rotação dos bits",
+   "n_qubits": 6,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 6 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. q0=c preservado; dados q1..q(n-1) recebem rotate_{n-1}((d+c*k) mod 2^(n-1),s); soma controlada e permutacao. Parametros exatos: {\"add\": 2, \"shift\": 4}. k=add; s=shift; rotate_m leva bit j a (j+s) mod m. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "R05",
+   "schema_id": "scaled_register_add_then_xor",
+   "group": "Aritmética reversível",
+   "description": "b += m·a entre partes do registrador, depois XOR",
+   "n_qubits": 6,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 6 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. Separe a=x mod 2^split nos bits baixos e b=floor(x/2^split) nos altos. Primeiro preserve a e produza b_new=(b+multiplier*a) mod 2^(n-split). Depois aplique XOR mask ao inteiro concatenado. 1<=split<=n-2, multiplier positivo impar menor que 2^(n-split), mask nao zero. Parametros exatos: {\"mask\": 4, \"multiplier\": 31, \"split\": 1}. . RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "R06",
+   "schema_id": "odd_multiply_then_xor",
+   "group": "Aritmética reversível",
+   "description": "y = (k·x mod 2ⁿ) ⊕ b, k ímpar",
+   "n_qubits": 7,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 7 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Contrato valido para toda entrada e superposicao. y=(k*x mod 2^n) XOR b, k impar diferente de 1 e b nao zero; multiplicacao reversivel e mascara. Parametros exatos: {\"mask\": 63, \"multiplier\": 97}. b=mask; k=multiplier. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "A01",
+   "schema_id": "parity_rx_target_clean_ancilla",
+   "group": "Predicados com ancilla limpa",
+   "description": "RX(θ) se x0 ⊕ x1 = 1",
+   "n_qubits": 4,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 4 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Ultima ancilla q3 inicia em zero; dados arbitrarios coerentes. x0 XOR x1 controla RX(theta) em q2; ancilla q(n-1) inicia e termina em zero; demais dados preservados, exatamente como piloto. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 570595, \"theta_den\": 1000003, \"theta_num\": 350641}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "A02",
+   "schema_id": "and_ry_clean_ancilla",
+   "group": "Predicados com ancilla limpa",
+   "description": "RY(θ) se todos os bits de dados são 1 (AND)",
+   "n_qubits": 7,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 7 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Ultima ancilla q6 inicia em zero; dados arbitrarios coerentes. AND dos bits q0..q(n-3) controla RY(theta) em q(n-2); ultima ancilla limpa. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 650222, \"theta_den\": 1000003, \"theta_num\": 772582}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "A03",
+   "schema_id": "or_rx_clean_ancilla",
+   "group": "Predicados com ancilla limpa",
+   "description": "RX(θ) se algum bit de dados é 1 (OR)",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Ultima ancilla q4 inicia em zero; dados arbitrarios coerentes. OR dos bits q0..q(n-3) controla RX(theta) em q(n-2); ultima ancilla limpa. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 89890, \"theta_den\": 1000003, \"theta_num\": 288964}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "A04",
+   "schema_id": "exact_weight_ry_clean_ancilla",
+   "group": "Predicados com ancilla limpa",
+   "description": "RY(θ) se exatamente k bits são 1",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Ultima ancilla q4 inicia em zero; dados arbitrarios coerentes. [sum(x_pred)=k] controla RY(theta) em q(n-2); m=n-2 bits predicados, 1<=k<m; ultima ancilla limpa. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 883008, \"theta_den\": 1000003, \"theta_num\": 605941, \"threshold\": 1}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den; k=threshold. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "A05",
+   "schema_id": "threshold_rz_clean_ancilla",
+   "group": "Predicados com ancilla limpa",
+   "description": "RZ(θ) se pelo menos k bits são 1",
+   "n_qubits": 6,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 6 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Ultima ancilla q5 inicia em zero; dados arbitrarios coerentes. [sum(x_pred)>=k] controla RZ(theta) em q(n-2); m=n-2 bits predicados, 2<=k<m; ultima ancilla limpa. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 702705, \"theta_den\": 1000003, \"theta_num\": 486359, \"threshold\": 2}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den; k=threshold. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "A06",
+   "schema_id": "pattern_exchange_rotation_clean_ancilla",
+   "group": "Predicados com ancilla limpa",
+   "description": "rotação de troca |01⟩↔|10⟩ se os dados formam o padrão p",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Ultima ancilla q4 inicia em zero; dados arbitrarios coerentes. Primeiros n-3 bits iguais a p controlam E(theta) nos alvos q(n-3),q(n-2): E|01>=cos(theta)|01>+sin(theta)|10>, E|10>=-sin(theta)|01>+cos(theta)|10>; E preserva |00>,|11>. Par escrito como |bit do alvo alto, bit do alvo baixo>. Ancilla q(n-1) inicia/termina zero. theta racional multiplo de pi nao degenerado. Parametros exatos: {\"pattern\": 1, \"phi_den\": 1000033, \"phi_num\": 278370, \"theta_den\": 1000003, \"theta_num\": 679199}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den; p=pattern. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "S01",
+   "schema_id": "biased_cat_then_relative_phase",
+   "group": "Preparação de estados",
+   "description": "cos(θ/2)|0…0⟩ + e^{iφ}·sin(θ/2)|1…1⟩",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Entrada |0...0>. cos(theta/2)|0^n> + exp(i*phi)sin(theta/2)|1^n>; preparacao enviesada, emaranhamento e fase. Parametros exatos: {\"phi_den\": 1000033, \"phi_num\": 263419, \"theta_den\": 1000003, \"theta_num\": 634614}. theta=pi*theta_num/theta_den; phi=pi*phi_num/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "S02",
+   "schema_id": "weighted_single_excitation",
+   "group": "Preparação de estados",
+   "description": "uma excitação distribuída com pesos e fases",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Entrada |0...0>. Sum_j w_j exp(i*phi_j)|2^j>/sqrt(sum_j w_j^2), pesos positivos; distribuir uma excitacao e fases. Parametros exatos: {\"phase_den\": 1013, \"phase_nums\": [424, 494, 997, 595, 326], \"weights\": [14, 14, 3, 13, 5]}. w_j=weights[j], phi_j=pi*phase_nums[j]/phase_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "S03",
+   "schema_id": "weighted_double_excitation",
+   "group": "Preparação de estados",
+   "description": "duas excitações distribuídas com pesos e fases",
+   "n_qubits": 5,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 5 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Entrada |0...0>. Sum_{j<k} w_jk exp(i*phi_jk)|2^j+2^k>/sqrt(sum w_jk^2), pesos positivos; preparar peso dois e fases. Parametros exatos: {\"phase_den\": 1013, \"phase_nums\": [854, 907, 555, 7, 916, 483, 114, 705, 236, 167], \"weights\": [12, 13, 15, 1, 7, 6, 13, 4, 7, 19]}. w_j=weights[j], phi_j=pi*phase_nums[j]/phase_den; indices dos pesos/fases sao pares (j,k), j<k, ordenados por j e depois k. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "S04",
+   "schema_id": "vacuum_plus_single_excitation",
+   "group": "Preparação de estados",
+   "description": "vácuo + excitação simples com pesos e fases",
+   "n_qubits": 7,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 7 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Entrada |0...0>. a|0^n> + sqrt(1-a^2) Sum_j w_j exp(i*phi_j)|2^j>/sqrt(sum w_j^2), 0<a<1; vacuo, excitacao distribuida e fases. Parametros exatos: {\"a_den\": 19, \"a_num\": 9, \"phase_den\": 1013, \"phase_nums\": [181, 176, 495, 263, 134, 477, 843], \"weights\": [12, 8, 7, 1, 19, 14, 7]}. w_j=weights[j], phi_j=pi*phase_nums[j]/phase_den; a=a_num/a_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "S05",
+   "schema_id": "nonuniform_product_then_path_cz",
+   "group": "Preparação de estados",
+   "description": "RY(θ_j) em cada qubit, depois CZ em cadeia",
+   "n_qubits": 7,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 7 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Entrada |0...0>. Produto de RY(theta_j)|0>, depois CZ nas arestas 0-1-...-(n-1), nenhum theta_j=pi/2; amplitudes nao uniformes e emaranhamento. Parametros exatos: {\"theta_den\": 1009, \"theta_nums\": [907, 336, 820, 594, 540, 649, 525]}. theta_j=pi*theta_nums[j]/theta_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  },
+  {
+   "contract_id": "S06",
+   "schema_id": "product_ry_then_local_rz",
+   "group": "Preparação de estados",
+   "description": "RZ(φ_j)·RY(θ_j) em cada qubit",
+   "n_qubits": 3,
+   "solved_in_validation": true,
+   "statement": "Use Qiskit 1.2.4; defina qc com exatamente 3 qubits, sem medidas e sem qubits extras. Convencao little-endian, q0 e o bit menos significativo. Entrada |0...0>. Tensor_j RZ(phi_j) RY(theta_j)|0>; amplitude e fase locais. Parametros exatos: {\"phi_den\": 1013, \"phi_nums\": [799, 223, 341], \"theta_den\": 1009, \"theta_nums\": [776, 373, 833]}. theta_j=pi*theta_nums[j]/theta_den; phi_j=pi*phi_nums[j]/phi_den. RX(a)=cos(a/2)I-i*sin(a/2)X; RY(a)=[[cos(a/2),-sin(a/2)],[sin(a/2),cos(a/2)]]; RZ(a)=diag(exp(-ia/2),exp(ia/2)). Uma unica fase global e aceita em todas as entradas validas."
+  }
+ ]
+}

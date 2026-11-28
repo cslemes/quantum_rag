@@ -152,6 +152,13 @@ def profile_status(name: str) -> dict:
     return _public(profile, probe(profile), default=load_profiles().default)
 
 
+@app.get("/api/examples")
+def examples() -> dict:
+    """One validation statement per contract of the composition benchmark: the 24 contracts the
+    final model was trained on. Offered as starting points; the run itself is unchanged."""
+    return json.loads((Path(__file__).parent / "examples.json").read_text("utf-8"))
+
+
 @app.get("/api/health")
 def health() -> dict:
     return check_service_health()
