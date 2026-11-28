@@ -1,0 +1,9 @@
+{
+ "what": "ft-v4 = ft-v3 recipe trained on multitask-v3 (kit-based canonical labels for 8 contracts, generated code imports qcagent.kit); same evaluation as runs/composition-ft-v3; same split",
+ "planner_validation": {"ft_v3": "120/120", "ft_v4": "120/120"},
+ "generator_validation_teacher_planner_prompts": {"ft_v3": "90/115", "ft_v4": "100/115"},
+ "end_to_end_own_planner": {"ft_v3": "90/120", "ft_v4": "102/120", "planner_deficits_ft_v4": 0},
+ "end_to_end_changes_vs_ft_v3": {"and_ry_clean_ancilla": "0->4", "controlled_add_then_data_rotate": "1->5", "or_rx_clean_ancilla": "0->3", "pattern_exchange_rotation_clean_ancilla": "0->4", "triangular_affine_then_xor": "0->5", "scaled_register_add_then_xor": "5->1", "vacuum_plus_single_excitation": "5->2", "weighted_double_excitation": "2->1"},
+ "end_to_end_rejections_ft_v4": {"static_failed": 15, "analytic_mismatch": 3},
+ "final_val_loss": {"ft_v4": 0.1774, "note": "not comparable with ft-v3 0.1717: validation labels of 8 contracts changed"}
+}
