@@ -11,6 +11,8 @@ Trabalho apresentado ao curso [GenAI e LLM MASTER](https://ica.ele.puc-rio.br/cu
 
 ### Demonstração
 
+**Usar a aplicação online:** **[qweniskit.cris.run](https://qweniskit.cris.run)** (alternativo: [qcagent-4luagkb2ka-uc.a.run.app](https://qcagent-4luagkb2ka-uc.a.run.app)). Nada para instalar: escolha um exemplo e clique em *Build circuit*. A interface e o verificador rodam no Google Cloud Run, e o modelo final (bf16) no RunPod Serverless. A GPU desliga quando ninguém usa, então a primeira execução depois de um tempo parado leva de 2 a 3 minutos; as seguintes, cerca de 12 segundos. Limite de 30 execuções por hora. Infraestrutura em [`deploy/gcp/`](deploy/gcp/) (Terraform).
+
 **O gato de Schrödinger apresenta o projeto** (52 s, vertical). Ele abre a aplicação local, escolhe um exemplo, o modelo de 1,5B gera o circuito e o verificador confirma as propriedades declaradas. Vídeo feito com IA: imagem e sincronia labial no Weave, voz e efeitos no ElevenLabs; a tela é uma gravação real da aplicação ([arquivo no repositório](docs/media/gato_schrodinger_pitch.mp4)).
 
 https://github.com/user-attachments/assets/99e684d4-8707-4134-8d3a-6c77308ec801
