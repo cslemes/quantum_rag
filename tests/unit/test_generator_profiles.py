@@ -240,6 +240,26 @@ def test_the_openai_probe_authenticates_server_side_and_reports_a_rejected_key(
     assert SECRET not in repr(status) and SECRET not in (status.refusal() or "")
 
 
+def test_a_serverless_profile_probes_its_health_url_not_models(monkeypatch) -> None:
+    """RunPod routes /models through a worker (a cold start); its /health answers at once."""
+    monkeypatch.setenv("FRONTIER_KEY", SECRET)
+    monkeypatch.setenv("FRONTIER_HEALTH", "https://api.example/v2/abc/health")
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url.path)
+        assert request.headers["Authorization"] == f"Bearer {SECRET}"
+        return httpx.Response(200, json={"workers": {"idle": 0}})
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    status = probe(_openai(probe_url_env="FRONTIER_HEALTH"), client=http)
+    assert status.state == "reachable" and seen == ["/v2/abc/health"]
+
+    monkeypatch.delenv("FRONTIER_HEALTH")
+    missing = probe(_openai(probe_url_env="FRONTIER_HEALTH"), client=http)
+    assert missing.state == "not_configured" and "FRONTIER_HEALTH" in (missing.reason or "")
+
+
 def test_reachability_is_live_every_time_never_cached() -> None:
     """App first, pod later: a status read once at boot must not stick."""
     calls: list[str] = []

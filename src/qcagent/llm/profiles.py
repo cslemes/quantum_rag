@@ -133,8 +133,12 @@ class Profile(BaseModel):
     max_tokens_headroom: int = Field(default=0, ge=0)
     # Shown when the backend is unreachable: what must already be up.
     setup_hint: str | None = None
+    # openai_compatible only: a health URL (named by this env variable) probed INSTEAD of
+    # `{base_url}/models`. A serverless endpoint (RunPod) routes /models through a worker, so with
+    # no worker up the probe waits for a cold start and times out; its /health answers at once.
+    probe_url_env: str | None = None
 
-    @field_validator("base_url_env", "credential_env")
+    @field_validator("base_url_env", "credential_env", "probe_url_env")
     @classmethod
     def _is_an_env_name(cls, value: str | None) -> str | None:
         if value is not None and not _ENV_NAME.fullmatch(value):
@@ -384,9 +388,19 @@ def probe(
                     reason=f"the server is up but model {profile.model!r} is not pulled on it",
                 )
             return ProfileStatus(**common, state="reachable", model_digest=match.get("digest"))
-        # openai_compatible: authenticated model listing, credential server-side only
+        # openai_compatible: authenticated model listing (or the profile's health URL), credential
+        # server-side only
         secret = _resolve_credential(profile, env_file)
-        http.get(f"{url}/models", headers={"Authorization": f"Bearer {secret}"}).raise_for_status()
+        target = f"{url}/models"
+        if profile.probe_url_env:
+            target = (_env(profile.probe_url_env, env_file) or "").rstrip("/")
+            if not target:
+                return ProfileStatus(
+                    **base, state="not_configured",
+                    reason=f"the health URL variable {profile.probe_url_env} is not set in the "
+                    "server's environment",
+                )
+        http.get(target, headers={"Authorization": f"Bearer {secret}"}).raise_for_status()
         return ProfileStatus(**base, state="reachable", version_gate="not_applicable")
     except httpx.HTTPStatusError as exc:
         reason = (

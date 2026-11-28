@@ -53,6 +53,23 @@ profiles:
       num_ctx: 16384                     # pinned, never inherited (D10b)
 
   # Scale control: identical to local-7b in every field but the model (same re-pin).
+  # FINAL MODEL served from RunPod Serverless (vLLM worker, scale to zero): the merged bf16 weights
+  # published as cslemes/qweniskit-coder-1.5b-merged, i.e. the same precision as the evaluation
+  # (102/120). For hosting the app where there is no local GPU. The endpoint URL and the API key come
+  # from the environment, never from this file.
+  - name: runpod-serverless-qweniskit
+    label: "RunPod Serverless — Qweniskit-Coder 1.5B (modelo final, bf16, vLLM)"
+    client_type: openai_compatible
+    base_url_env: RUNPOD_QWENISKIT_BASE_URL   # https://api.runpod.ai/v2/<endpoint id>/openai/v1
+    credential_env: RUNPOD_API_KEY
+    probe_url_env: RUNPOD_QWENISKIT_HEALTH_URL  # https://api.runpod.ai/v2/<endpoint id>/health: answers without waking a worker
+    model: cslemes/qweniskit-coder-1.5b-merged
+    setup_hint: "create a RunPod Serverless vLLM endpoint for cslemes/qweniskit-coder-1.5b-merged and set RUNPOD_QWENISKIT_BASE_URL and RUNPOD_API_KEY; the first call after idle waits for a cold start"
+    determinism:
+      reset_strategy: none
+      temperature: 0.0
+      num_ctx: null
+
   - name: local-1.5b
     label: "Local — qwen2.5-coder 1.5B (host GPU)"
     client_type: ollama
