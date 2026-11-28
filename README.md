@@ -22,11 +22,11 @@ Modelos de linguagem geram código Qiskit plausível, mas frequentemente errado:
 
 O agente é um grafo LangGraph com quatro etapas: planejador (extrai requisitos verificáveis do enunciado), recuperador (RAG híbrido sobre a documentação do Qiskit 1.2.4, num índice Qdrant com versão fixada), gerador e verificador. A restrição central do projeto é usar o menor modelo possível: Qwen2.5-Coder-1.5B-Instruct, ajustado com QLoRA numa GPU de 8 GB.
 
-Num conjunto de 120 enunciados de validação (24 contratos de circuito, 5 enunciados cada, nunca vistos no treino), o modelo base de 1,5B não produz nenhum circuito correto de ponta a ponta (0/120; o planejador recusa 70 enunciados). O mesmo modelo, ajustado por destilação de um professor verificado, chega a 90/120 (ft-v3; a rodada ft-v4 está em avaliação), usando o próprio planejador, o recuperador e o gerador. Os ganhos vieram tanto de dados quanto de código: respostas canônicas determinísticas para os contratos difíceis, uma pequena biblioteca de blocos reversíveis importável pelo código gerado e recuperação da largura do circuito a partir do texto do planejador.
+Num conjunto de 120 enunciados de validação (24 contratos de circuito, 5 enunciados cada, nunca vistos no treino), o modelo base de 1,5B não produz nenhum circuito correto de ponta a ponta (0/120; o planejador recusa 70 enunciados). O mesmo modelo, ajustado por destilação de um professor verificado, chega a 102/120 (ft-v4), usando o próprio planejador, o recuperador e o gerador. Os ganhos vieram tanto de dados quanto de código: respostas canônicas determinísticas para os contratos difíceis, uma pequena biblioteca de blocos reversíveis importável pelo código gerado e recuperação da largura do circuito a partir do texto do planejador.
 
 ### Abstract
 
-Language models write plausible but often wrong Qiskit code: deprecated APIs and circuits that run without implementing the requested operation. This work builds an agent (`qcagent`) that turns a natural-language statement into a Qiskit 1.2.4 circuit and accepts it only after deterministic verification (sandboxed execution, transpilation, and analytic comparison of the circuit operator with the requested operation); no language model takes part in the verdict. The agent is a LangGraph pipeline (planner, versioned hybrid RAG over the Qiskit 1.2.4 documentation, generator, verifier) running on the smallest practical model, Qwen2.5-Coder-1.5B-Instruct, fine-tuned with QLoRA on an 8 GB GPU. On 120 held-out validation statements (24 circuit contracts), the base 1.5B model solves 0/120 end to end; the distilled model solves 90/120 (ft-v3; the ft-v4 round is being evaluated).
+Language models write plausible but often wrong Qiskit code: deprecated APIs and circuits that run without implementing the requested operation. This work builds an agent (`qcagent`) that turns a natural-language statement into a Qiskit 1.2.4 circuit and accepts it only after deterministic verification (sandboxed execution, transpilation, and analytic comparison of the circuit operator with the requested operation); no language model takes part in the verdict. The agent is a LangGraph pipeline (planner, versioned hybrid RAG over the Qiskit 1.2.4 documentation, generator, verifier) running on the smallest practical model, Qwen2.5-Coder-1.5B-Instruct, fine-tuned with QLoRA on an 8 GB GPU. On 120 held-out validation statements (24 circuit contracts), the base 1.5B model solves 0/120 end to end; the distilled model solves 102/120 (107/120 when served as an 8-bit GGUF through Ollama).
 
 ### 1. Introdução
 
@@ -96,10 +96,14 @@ Validação: 120 enunciados nunca usados no treino. Ponta a ponta = o próprio m
 | Base, sem ajuste | 50/120 | 2/115 | **0/120** |
 | ft-v2 (multitarefa) | 120/120* | 78/115 | **83/120** |
 | ft-v3 (respostas canônicas) | 120/120 | 90/115 | **90/120** |
-| ft-v4 (kit de blocos reversíveis) | em avaliação | em avaliação | **em avaliação** |
+| **ft-v4 (kit de blocos reversíveis), modelo final** | **120/120** | **100/115** | **102/120** |
+| ft-v4 servido em GGUF Q8_0 (Ollama) | — | — | **107/120** |
+| ft-v4 servido em GGUF Q4_K_M (Ollama) | — | — | 90/120 |
 | Professor (referência) | — | 115/115 | — |
 
 \* 105/120 antes da correção de código da largura.
+
+Do ft-v3 para o ft-v4, os 8 contratos com respostas baseadas no `qcagent.kit` (aritmética reversível e predicados com ancilla) passaram de 16 para 36 acertos em 40 de ponta a ponta. Três contratos pioraram: `scaled_register_add_then_xor` (de 5 para 1), `vacuum_plus_single_excitation` (de 5 para 2) e `weighted_double_excitation` (de 2 para 1). Nas versões GGUF, o mesmo modelo foi servido pelo Ollama com os mesmos prompts. O Q8_0 fica no nível do bf16; a diferença é ruído da decodificação gulosa. O Q4_K_M perde 12 pontos. O modelo publicado é o [cslemes/qweniskit-coder-1.5b](https://huggingface.co/cslemes/qweniskit-coder-1.5b) (adapter, GGUF Q8_0 e Q4_K_M, Modelfile do Ollama).
 
 Na suíte original de 120 tarefas abertas (Bell, GHZ, QFT, Grover, QPE, QAOA, Hamiltonianos e topologia restrita), com loop de reparo, os modelos locais sem ajuste específico ficaram perto do piso: 7B com 4 a 7/120 e 1,5B com 0 a 1/120. Um ajuste genérico anterior (ft-v1) levou a primeira tentativa que compila de 18 para 109/120, mas o sucesso funcional ficou em 1/120. Os detalhes estão em `docs/relatorio/05-resultados.md`.
 
@@ -107,12 +111,12 @@ Na suíte original de 120 tarefas abertas (Bell, GHZ, QFT, Grover, QPE, QAOA, Ha
 
 - Os 120 enunciados de validação também orientaram a escolha das iterações, então o número final é um pouco otimista. Uma medição única num conjunto novo, gerado com outra semente dos mesmos contratos, está planejada.
 - Os contratos de validação são os mesmos do treino, com parâmetros e enunciados novos. O resultado mede generalização dentro da família de contratos, não para tarefas quânticas arbitrárias.
-- A avaliação usa os pesos via transformers. A versão servida (GGUF/Ollama) ainda não foi medida.
+- A quantização em 4 bits (Q4_K_M) custa 12 pontos neste modelo. Para servir, use o Q8_0.
 - O código gerado com `qcagent.kit` depende desse módulo para rodar fora do agente.
 
 ### 4. Conclusões
 
-A verificação determinística tornou possível iterar com segurança: cada mudança foi medida pelo mesmo critério objetivo, sem juiz humano nem LLM. Com ela, um modelo de 1,5B, que sem ajuste não resolvia nenhum enunciado, passou a resolver 90 de 120 de ponta a ponta, rodando numa GPU de consumo.
+A verificação determinística tornou possível iterar com segurança: cada mudança foi medida pelo mesmo critério objetivo, sem juiz humano nem LLM. Com ela, um modelo de 1,5B, que sem ajuste não resolvia nenhum enunciado, passou a resolver 102 de 120 de ponta a ponta, rodando numa GPU de consumo.
 
 Os maiores ganhos não vieram de mais dados nem de um modelo maior. Vieram de tornar a tarefa mais fácil de aprender: uma única forma canônica por contrato, aritmética binária feita pelo Python em vez do modelo, e auxiliares reutilizáveis numa biblioteca em vez de copiadas a cada resposta. A lição prática é que, para modelos pequenos, a consistência dos dados de treino pesa mais que a quantidade.
 
@@ -142,7 +146,7 @@ docker compose up -d qdrant
 make index          # indexa a documentação do Qiskit 1.2.4 no Qdrant
 ```
 
-Os pesos dos adapters (74 MB cada) e os conjuntos de treino (até 86 MB por arquivo) não estão no git; os manifests registram o sha256 de cada um. Para treinar e avaliar é preciso a imagem Docker com GPU (`quantum-composition-planner`) e o snapshot do modelo base `Qwen/Qwen2.5-Coder-1.5B-Instruct` no cache do Hugging Face.
+Os pesos dos adapters (74 MB cada) e os conjuntos de treino (até 86 MB por arquivo) não estão no git; os manifests registram o sha256 de cada um. O modelo final está em [cslemes/qweniskit-coder-1.5b](https://huggingface.co/cslemes/qweniskit-coder-1.5b) e os dados em [cslemes/qiskit-composition-1p5b-data](https://huggingface.co/datasets/cslemes/qiskit-composition-1p5b-data). Para treinar e avaliar é preciso a imagem Docker com GPU (`quantum-composition-planner`) e o snapshot do modelo base `Qwen/Qwen2.5-Coder-1.5B-Instruct` no cache do Hugging Face.
 
 ### 7. Como executar
 
