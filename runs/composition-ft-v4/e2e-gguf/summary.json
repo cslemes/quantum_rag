@@ -1,0 +1,8 @@
+{
+ "what": "ft-v4 end to end served as GGUF through Ollama 0.40.16: same 120 prompts as runs/composition-ft-v4/e2e/prompts-tuned, temperature 0, num_ctx 16384, num_predict 2048 (scripts/composition_ollama_generate.py), same judge",
+ "conversion": "adapter-best merged into bf16 base on CPU (scripts/serve_adapter.py merge), base tokenizer files restored, llama.cpp convert_hf_to_gguf f16, llama-quantize (ghcr.io/ggml-org/llama.cpp:full)",
+ "gguf_sha256": {"Q8_0": "7b523f6ac3fc8e0bfa9a33b905ace5c925bb88c788e79ef186d2cd123fd685ce", "Q4_K_M": "6e1d53b4cb0e37fc5a89d47a306feb1e22a464ddc52db87d223fe9646e638511"},
+ "end_to_end": {"bf16_transformers": "102/120", "gguf_Q8_0": "107/120", "gguf_Q4_K_M": "90/120"},
+ "files": {"gen-q8.jsonl": "Q8_0", "gen-tuned.jsonl": "Q4_K_M"},
+ "published": "https://huggingface.co/cslemes/qweniskit-coder-1.5b"
+}
