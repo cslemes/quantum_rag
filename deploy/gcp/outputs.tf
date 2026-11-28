@@ -7,3 +7,8 @@ output "image" {
   description = "Image the service runs."
   value       = local.image
 }
+
+output "custom_url" {
+  description = "Custom-domain URL (works once the managed certificate is issued, 15-60 min after apply)."
+  value       = local.domain_enabled ? "https://${var.custom_domain}" : null
+}

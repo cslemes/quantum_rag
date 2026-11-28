@@ -145,6 +145,12 @@ resource "google_cloud_run_v2_service" "qcagent" {
     google_project_service.apis,
     google_secret_manager_secret_iam_member.run_reads_runpod_key,
   ]
+
+  lifecycle {
+    # The API reports a service-level scaling block this configuration never sets (scaling lives
+    # in the template); without this every plan shows a no-op change.
+    ignore_changes = [scaling]
+  }
 }
 
 # Public demo: anyone with the URL can open it (the hourly run limit caps GPU spend).

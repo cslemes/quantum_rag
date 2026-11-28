@@ -58,3 +58,21 @@ variable "labels" {
     purpose = "tcc-demo"
   }
 }
+
+variable "custom_domain" {
+  description = "Hostname that serves the demo (a CNAME in the Cloudflare zone). Empty disables it."
+  type        = string
+  default     = "qweniskit.cris.run"
+}
+
+variable "cloudflare_zone_id" {
+  description = "Cloudflare zone id of the custom domain's apex (cris.run)."
+  type        = string
+  default     = "8387031ff63ecdf9300cdd1aa5aad49d"
+}
+
+variable "google_site_verification" {
+  description = "TXT value from Search Console (google-site-verification=...) proving ownership of the apex domain to Google; required once for the Cloud Run domain mapping."
+  type        = string
+  default     = ""
+}

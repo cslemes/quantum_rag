@@ -7,6 +7,10 @@ navegador ──► Cloud Run (qcagent-web)            ──► RunPod Serverle
               UI + verificador + Qdrant (1020 pts)     qweniskit-coder-1.5b-merged
 ```
 
+## Credenciais
+
+Use `.	f.ps1 <comando>` no lugar de `terraform <comando>`: o script passa ao Terraform um token temporário da conta ativa do `gcloud` (as Application Default Credentials podem ser de outra conta) e o `CLOUDFLARE_API_TOKEN` do `.env`, só para aquela execução.
+
 ## Passos
 
 1. **Imagem.** Construir e enviar ao Artifact Registry (o repositório `qcagent` é criado/importado pelo Terraform):
@@ -24,9 +28,9 @@ navegador ──► Cloud Run (qcagent-web)            ──► RunPod Serverle
    ```
 4. **Deploy.**
    ```bash
-   terraform plan
-   terraform apply
-   terraform output url
+   .\tf.ps1 plan
+   .\tf.ps1 apply
+   .\tf.ps1 output url
    ```
 
 Nova versão da aplicação: construir e enviar com outra tag (`v2`), `terraform apply -var image_tag=v2`.
@@ -37,3 +41,9 @@ Nova versão da aplicação: construir e enviar com outra tag (`v2`), `terraform
 - Artifact Registry: armazenamento da imagem (a política de limpeza mantém só as 2 mais recentes).
 - RunPod: segundos de GPU por execução. A URL é pública; `run_limit_per_hour` (30) limita o gasto.
 - Para desligar tudo: `terraform destroy` (as APIs continuam habilitadas).
+
+## Domínio próprio (qweniskit.cris.run)
+
+1. Verificar a posse de `cris.run` no Google: `gcloud domains verify cris.run` (Search Console, verificação por registro TXT).
+2. Colocar o valor no `terraform.tfvars`: `google_site_verification = "google-site-verification=..."` e rodar `.\tf.ps1 apply -target=cloudflare_record.google_site_verification`; clicar em Verificar no Search Console.
+3. `.\tf.ps1 apply`: cria o mapeamento no Cloud Run e o CNAME `qweniskit` → `ghs.googlehosted.com` (sem proxy). O certificado gerenciado leva de 15 a 60 min.
